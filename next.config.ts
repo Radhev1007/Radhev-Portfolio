@@ -32,7 +32,14 @@ const nextConfig: NextConfig = {
   },
   ...(STATIC
     ? { output: "export" as const, images: { unoptimized: true } }
-    : { images: { formats: ["image/avif" as const, "image/webp" as const], qualities: [75, 90] } }),
+    : {
+        images: {
+          formats: ["image/avif" as const, "image/webp" as const],
+          qualities: [75, 90],
+          // pictures uploaded in Sanity Studio (project covers, post images)
+          remotePatterns: [{ protocol: "https" as const, hostname: "cdn.sanity.io" }],
+        },
+      }),
 };
 
 export default nextConfig;

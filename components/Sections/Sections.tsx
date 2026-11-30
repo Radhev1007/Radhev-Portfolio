@@ -3,15 +3,11 @@ import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
 import { CopySection } from "@/components/Section/Parts";
 import { Section } from "@/components/Section/Section";
 import { ApproachList } from "./ApproachList";
-import {
-  about,
-  aboutClosing,
-  aboutSection,
-  approach,
-  approachSection,
-} from "@/lib/content";
+import { approach, approachSection, type SectionCopy } from "@/lib/content";
 
-export function About() {
+type AboutProps = { aboutSection: SectionCopy; about: readonly string[]; aboutClosing: string };
+
+export function About({ aboutSection, about, aboutClosing }: AboutProps) {
   return (
     <Section id="about" title={aboutSection.label}>
       {/* the headline reads itself in as you scroll (React Bits' ScrollReveal, with the usage example's settings) */}

@@ -119,6 +119,16 @@ export function Navigation() {
                   </Link>
                 </li>
               ))}
+              {/* the blog is a page of its own, not a section to scroll to */}
+              <li className="border-b border-line md:border-0">
+                <Link
+                  href="/blog"
+                  onClick={() => { setMenuOpen(false); lenis?.start(); }}
+                  className="block py-5 text-[length:var(--text-h1)] leading-none tracking-[-0.033em] text-soft transition-colors duration-300 hover:text-bone focus-visible:text-bone md:py-0 md:text-[13px] md:font-bold md:uppercase md:leading-[1.35] md:tracking-[0.03em]"
+                >
+                  Writing
+                </Link>
+              </li>
               <li className="md:mt-3">
                 <a href={`mailto:${site.email}`} className="block py-5 text-[length:var(--text-ui)] text-mute transition-colors duration-300 hover:text-bone md:py-0">
                   {site.email}

@@ -2,7 +2,7 @@ import { Reveal } from "@/components/Animations/Reveal";
 import Magnet from "@/components/Magnet/Magnet";
 import { TextReveal } from "@/components/Animations/TextReveal";
 import { Ext } from "@/components/Section/Section";
-import { site } from "@/lib/content";
+import type { SiteContent } from "@/lib/cms";
 import { Portrait } from "@/components/Sections/Portrait";
 import StarBorder from "@/components/StarBorder/StarBorder";
 import { SocialLinks } from "./SocialLinks";
@@ -26,7 +26,7 @@ const star = {
   hover: "lap",
 } as const;
 
-export function Hero() {
+export function Hero({ site }: { site: SiteContent }) {
   return (
     <section
       id="home"

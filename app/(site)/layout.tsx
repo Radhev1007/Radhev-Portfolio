@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Host_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
 import { GlassCursor } from "@/components/Cursor/GlassCursor";
 import { Footer } from "@/components/Footer/Footer";
@@ -58,6 +59,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Vercel Web Analytics: visits, pages, referrers, countries and devices, without cookies (vercel.com →
             project → Analytics). Sends nothing outside Vercel, e.g. on localhost or the static build. */}
         <Analytics />
+        {/* Vercel Speed Insights: real visitors' loading and responsiveness scores (vercel.com → project → Speed Insights) */}
+        <SpeedInsights />
       </body>
     </html>
   );

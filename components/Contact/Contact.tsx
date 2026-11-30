@@ -1,10 +1,11 @@
 import { Reveal } from "@/components/Animations/Reveal";
 import { Headline, Lead } from "@/components/Section/Parts";
 import { Ext, Section } from "@/components/Section/Section";
-import { contactSection, site } from "@/lib/content";
+import type { Content } from "@/lib/cms";
+import { ContactForm } from "./ContactForm";
 
 /** Connect: the closing statement, then the ways to reach me below it. */
-export function Contact() {
+export function Contact({ site, contactSection }: Pick<Content, "site" | "contactSection">) {
   const social = (label: string) => site.socials.find((s) => s.label === label)!.href;
   const links = [
     { label: "Connect on LinkedIn", href: social("LinkedIn") },
@@ -21,7 +22,10 @@ export function Contact() {
           ))}
         </div>
       </Reveal>
-      <div className="mt-12">
+      <div className="mt-12 max-w-[760px]">
+        <ContactForm email={site.email} />
+      </div>
+      <div className="mt-16">
         <ul className="grid grid-cols-1 gap-x-5 text-[length:var(--text-ui)] leading-[1.7] sm:grid-cols-2">
           {[{ label: "Send an Email", href: `mailto:${site.email}`, external: false }, ...links.map((l) => ({ ...l, external: true }))].map(
             (l) => (

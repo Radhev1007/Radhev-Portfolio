@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/Animations/Reveal";
 import { Chip, Ext } from "@/components/Section/Section";
 import { Headline, Lead, linkClass } from "@/components/Section/Parts";
-import { projects, site, workPath, workSection, type Project } from "@/lib/content";
+import { site, workPath, workSection, type Project } from "@/lib/content";
 import { ProjectImage } from "./ProjectImage";
 
 /** The profiles shown as pills under the intro, where the rest of the work lives. */
@@ -13,7 +13,7 @@ const profiles = site.socials.filter((s) => s.label === "Behance" || s.label ===
  * wide column beside it, each a cover with its title, description, details, tags and links underneath.
  * All text uses the site's existing type styles.
  */
-export function Projects() {
+export function Projects({ projects }: { projects: Project[] }) {
   return (
     <section id="work" aria-labelledby="work-title" className="scroll-mt-[67px] border-t border-line">
       <div className="gutter mx-auto grid max-w-[1920px] grid-cols-1 gap-x-5 gap-y-14 py-20 lg:grid-cols-[28.5%_1fr] lg:py-24">

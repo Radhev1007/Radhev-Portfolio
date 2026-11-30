@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { Reveal } from "@/components/Animations/Reveal";
 import { CopySection } from "@/components/Section/Parts";
-import { experience, experienceSection } from "@/lib/content";
+import { experienceSection, type Role } from "@/lib/content";
 
 /**
  * Work experience as an accordion: each role is a row of company, title and dates; opening it shows the
  * summary and key contributions. The current role starts open, and any number can be open at once.
  */
-export function Experience() {
+export function Experience({ experience }: { experience: Role[] }) {
   const [open, setOpen] = useState<Set<string>>(
     () => new Set([experience[0].company]),
   );
