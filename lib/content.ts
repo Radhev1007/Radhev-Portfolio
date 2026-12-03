@@ -58,20 +58,16 @@ export const site = {
   ],
 } as const;
 
-export type SocialLabel = (typeof site.socials)[number]["label"];
-
-/** A profile's URL by its label, e.g. `socialHref("LinkedIn")`. */
-export const socialHref = (label: SocialLabel) => site.socials.find((s) => s.label === label)!.href;
-
 /** A phone number as a `tel:` link: digits and the leading +, nothing else. */
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
+/** The menu's sections, in order; each one's word is in `labels`. */
 export const navItems = [
-  { id: "about", label: "About" },
-  { id: "work", label: "Selected Work" },
-  { id: "approach", label: "Approach" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
+  { id: "about", labelKey: "navAbout" },
+  { id: "work", labelKey: "navWork" },
+  { id: "approach", labelKey: "navApproach" },
+  { id: "experience", labelKey: "navExperience" },
+  { id: "contact", labelKey: "navContact" },
 ] as const;
 
 /**
@@ -589,8 +585,11 @@ export const experience: Role[] = [
   },
 ];
 
-/** The tools shown under the hero. `mark` keys into components/Hero/ToolStrip. */
-export const tools = [
+/** A tool under the hero: a built-in logo (`mark`, drawn in components/Hero/ToolStrip) or an uploaded one (`logo`). */
+export type Tool = { name: string; mark?: string; logo?: string };
+
+/** The tools shown under the hero. */
+export const tools: Tool[] = [
   { name: "Figma", mark: "figma" },
   { name: "Photoshop", mark: "photoshop" },
   { name: "Jitter", mark: "jitter" },
@@ -601,7 +600,7 @@ export const tools = [
   { name: "HTML", mark: "html5" },
   { name: "CSS", mark: "css" },
   { name: "React", mark: "react" },
-] as const;
+];
 
 /* Contact */
 export const contactSection = {
@@ -614,10 +613,136 @@ export const contactSection = {
 } as const;
 
 /* Footer */
+/** The footer's section links, in order; each one's word is in `labels`. */
 export const footerNav = [
-  { label: "Home", target: "home" },
-  { label: "Selected Work", target: "work" },
-  { label: "About", target: "about" },
-  { label: "Experience", target: "experience" },
-  { label: "Contact", target: "contact" },
+  { target: "home", labelKey: "footerHome" },
+  { target: "work", labelKey: "footerWork" },
+  { target: "about", labelKey: "footerAbout" },
+  { target: "experience", labelKey: "footerExperience" },
+  { target: "contact", labelKey: "footerContact" },
 ] as const;
+
+/* ── Everything else the pages show ─────────────────────────── */
+
+/** The hero portrait, dithered in the browser (components/Hero/Portrait). */
+export const portrait = { src: "/radhev.webp", alt: "Portrait of Radhev R" };
+
+/** The line drawn in stars before Contact, how it breaks on phones, and the call link under it. */
+export const band = { line: "Let's work together", narrowLines: ["Let's work", "together"], cta: "Let's Talk" };
+
+/** A link in one of the editable link lists (contact, footer, the work section's profile pills). */
+export type LinkItem = { label: string; href: string };
+
+/**
+ * The link lists as built in: the profile pills beside Selected Work, the ways to reach me under the contact form,
+ * and the footer's Connect column. They are worked out from the email, résumé and profiles given, so that changing
+ * those in the Studio carries into any list not written there.
+ */
+export function defaultLinks(from: { email: string; resume: string; socials: readonly { label: string; href: string }[] }) {
+  const profile = (label: string) => from.socials.find((s) => s.label === label)?.href ?? "";
+  const work: LinkItem[] = [
+    { label: "Behance", href: profile("Behance") },
+    { label: "Dribbble", href: profile("Dribbble") },
+  ];
+  const contact: LinkItem[] = [
+    { label: "Send an Email", href: `mailto:${from.email}` },
+    { label: "Connect on LinkedIn", href: profile("LinkedIn") },
+    { label: "View My Behance", href: profile("Behance") },
+    { label: "Download Resume", href: from.resume },
+  ];
+  const footer: LinkItem[] = [
+    { label: "Email", href: `mailto:${from.email}` },
+    { label: "LinkedIn", href: profile("LinkedIn") },
+    { label: "Behance", href: profile("Behance") },
+  ];
+  return { work, contact, footer };
+}
+
+/** Search and share text. lib/seo.ts builds the structured data around it. */
+export const seoCopy = {
+  title: "Radhev R | Senior UI/UX Designer & Product Designer Portfolio",
+  description:
+    "Explore Radhev R's portfolio, a UI/UX and Product Designer with 5 years of experience designing enterprise SaaS, fintech, government platforms, dashboards, and scalable design systems.",
+  keywords: [
+    "Senior UI/UX Designer",
+    "UI/UX Designer Portfolio",
+    "Product Designer",
+    "Senior Product Designer",
+    "UX Designer India",
+    "UI Designer India",
+    "Enterprise UX Designer",
+    "SaaS Product Designer",
+    "Dashboard UI/UX Designer",
+    "Figma Design Systems",
+    "UX Research and Prototyping",
+    "Responsive Web Design",
+    "Mobile App UI/UX Design",
+    "Fintech Product Design",
+    "Government Website Design",
+    "Design System Designer",
+    "Radhev R",
+  ],
+  /** The line of tags along the bottom of the share image. */
+  shareTags: "Enterprise SaaS · Government platforms · Dashboards · Fintech · Design systems",
+};
+
+/**
+ * Every other word the interface shows: menu and footer labels, buttons, form fields, the fixed headings of a
+ * project page, the blog and the 404. Each one is editable in the Studio (Website → Labels); an empty field keeps
+ * the word here. `{title}` in caseBehanceLead is replaced by the project's title.
+ */
+export const labels = {
+  menu: "Menu",
+  navAbout: "About",
+  navWork: "Selected Work",
+  navApproach: "Approach",
+  navExperience: "Experience",
+  navContact: "Contact",
+  navWriting: "Writing",
+  footerHome: "Home",
+  footerWork: "Selected Work",
+  footerAbout: "About",
+  footerExperience: "Experience",
+  footerContact: "Contact",
+  footerNavTitle: "Navigation",
+  footerConnectTitle: "Connect",
+  backToTop: "Back to top",
+  rights: "All rights reserved.",
+  resumeCta: "Download Resume",
+  exploreProject: "Explore project",
+  behanceLink: "Behance",
+  keyContributions: "Key contributions",
+  formName: "Name",
+  formEmail: "Email",
+  formMessage: "Message",
+  formSend: "Send message",
+  formSending: "Sending…",
+  formSent: "Thanks, your message is on its way. I'll reply soon.",
+  caseBack: "Selected work",
+  caseProject: "Project",
+  caseRole: "Role",
+  casePublished: "Published",
+  caseDiscipline: "Discipline",
+  caseTools: "Tools",
+  caseAllScreens: "All screens on Behance",
+  caseOverview: "Overview",
+  caseContribution: "My contribution",
+  caseScreens: "What the design covers",
+  caseDecisions: "Design decisions",
+  caseBehanceTitle: "On Behance",
+  caseBehanceHeadline: "Every screen, on Behance.",
+  caseBehanceLead: "The full {title} case study, with the complete set of screens and flows.",
+  caseBehanceLink: "View on Behance",
+  caseNext: "Next project",
+  blogLabel: "Writing",
+  blogHeadline: "Notes on design, process and the work behind the work.",
+  blogDescription: "Articles and case studies by Radhev R on UX, product design and design systems.",
+  blogEmpty: "Nothing published yet. Check back soon.",
+  notFoundLabel: "Page not found",
+  notFoundHeadline: "This page doesn't exist, or it has moved.",
+  notFoundLead: "The link may be mistyped or out of date.",
+  notFoundHome: "Back to the homepage",
+  notFoundWork: "Selected work",
+};
+
+export type Labels = typeof labels;

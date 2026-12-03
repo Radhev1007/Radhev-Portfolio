@@ -2,16 +2,13 @@ import { Reveal } from "@/components/Animations/Reveal";
 import { Headline, Lead } from "@/components/Section/Parts";
 import { Ext, Section } from "@/components/Section/Section";
 import type { Content } from "@/lib/cms";
-import { socialHref } from "@/lib/content";
-import { ContactForm } from "./ContactForm";
+import type { LinkItem } from "@/lib/content";
+import { ContactForm, type FormLabels } from "./ContactForm";
 
-/** Connect: the closing statement, then the ways to reach me below it. */
-export function Contact({ site, contactSection }: Pick<Content, "site" | "contactSection">) {
-  const links = [
-    { label: "Connect on LinkedIn", href: socialHref("LinkedIn") },
-    { label: "View My Behance", href: socialHref("Behance") },
-    { label: "Download Resume", href: site.resume },
-  ];
+type Props = Pick<Content, "contactSection"> & { links: LinkItem[]; email: string; formLabels: FormLabels };
+
+/** Connect: the closing statement, the form, then the ways to reach me below it (Studio → Website → Contact). */
+export function Contact({ contactSection, links, email, formLabels }: Props) {
   return (
     <Section id="contact" title={contactSection.label}>
       <Reveal>
@@ -23,11 +20,11 @@ export function Contact({ site, contactSection }: Pick<Content, "site" | "contac
         </div>
       </Reveal>
       <div className="mt-12 max-w-[760px]">
-        <ContactForm email={site.email} />
+        <ContactForm email={email} labels={formLabels} />
       </div>
       <div className="mt-16">
         <ul className="grid grid-cols-1 gap-x-5 text-ui leading-[1.7] sm:grid-cols-2">
-          {[{ label: "Send an Email", href: `mailto:${site.email}`, external: false }, ...links.map((l) => ({ ...l, external: true }))].map(
+          {links.map((l) => ({ ...l, external: /^https?:\/\//.test(l.href) })).map(
             (l) => (
               <li key={l.label} className="border-t border-line">
                 <a

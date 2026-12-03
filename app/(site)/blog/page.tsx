@@ -2,16 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Lead } from "@/components/Section/Parts";
-import { getPosts, postImage } from "@/lib/cms";
+import { getContent, getPosts, postImage } from "@/lib/cms";
 import { formatDate } from "@/lib/format";
-import { fullName } from "@/lib/seo";
 
 /** Kept out of search results while nothing is published, so an empty page is never what someone finds. */
 export async function generateMetadata(): Promise<Metadata> {
-  const posts = await getPosts();
+  const [posts, { labels }] = await Promise.all([getPosts(), getContent()]);
   return {
-    title: "Writing",
-    description: `Articles and case studies by ${fullName} on UX, product design and design systems.`,
+    title: labels.blogLabel,
+    description: labels.blogDescription,
     alternates: { canonical: "/blog" },
     ...(posts.length === 0 ? { robots: { index: false, follow: true } } : {}),
   };
@@ -19,17 +18,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Every published post and case study, newest first, in the homepage's rail-and-column layout. */
 export default async function BlogPage() {
-  const posts = await getPosts();
+  const [posts, { labels }] = await Promise.all([getPosts(), getContent()]);
   return (
     <main id="main">
       <section className="frame rail gap-y-8 pb-24 pt-page-top">
-        <h1 className="label">Writing</h1>
+        <h1 className="label">{labels.blogLabel}</h1>
         <div>
           <p className="max-w-[28ch] headline">
-            Notes on design, process and the work behind the work.
+            {labels.blogHeadline}
           </p>
           {posts.length === 0 ? (
-            <Lead className="mt-12">Nothing published yet. Check back soon.</Lead>
+            <Lead className="mt-12">{labels.blogEmpty}</Lead>
           ) : (
             <ul className="mt-14 border-b border-line text-ui leading-[1.7]">
               {posts.map((p) => {

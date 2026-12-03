@@ -17,7 +17,10 @@ The code is ready; three accounts connect it. Until each is set up, that part of
    npx sanity login
    npx sanity dataset import sanity/seed.ndjson production --replace
    ```
-5. Redeploy. Open **radhev.in/studio**, sign in, and edit **Site settings**, **Projects**, **Experience** and **Posts**.
+5. Redeploy. Open **radhev.in/studio**, sign in, and edit **Website**, **Projects**, **Experience** and **Posts**.
+
+Run step 4 once. Running it again later puts the seed back with `--replace`, overwriting the Website document,
+projects and experience as edited in the Studio (posts are not in the seed).
 
 ### Instant updates (recommended)
 
@@ -44,11 +47,33 @@ scores from real visitors). Enable each once in the dashboard if it asks.
 
 ## What is editable
 
+Every word and image the site shows. **Website** is one document with a tab per part of the page:
+
 | Studio | On the site |
 | --- | --- |
-| Site settings | Hero greeting, tagline, intro, figures, resume link; About text; Contact text, email, phone, location |
+| Website → Identity | Name, role, footer tagline, email, phone, location, résumé link, social profiles (Behance, Dribbble, Pinterest, LinkedIn icons) |
+| Website → Hero | Greeting, tagline, intro, the four figures, the button, the portrait |
+| Website → About | Section label, headline, paragraphs, closing line |
+| Website → Selected work | Section label, headline, description, the links under it |
+| Website → Approach | Section label, headline, description, the steps with their images |
+| Website → Tools | The strip of tool logos: a built-in mark or an uploaded logo |
+| Website → Experience | Section label, headline, description |
+| Website → Band | The "Let's work together" line (and its two-line phone version), its button |
+| Website → Contact | Section label, headline, paragraphs, the contact links |
+| Website → Footer | The Connect links |
+| Website → Labels | The small words: menu and footer links, buttons, form fields and messages, case study headings, blog and page-not-found text |
+| Website → Search & sharing | Page title, description, keywords, share tags |
 | Projects | Selected work and each `/work/...` page, with cover images |
 | Experience | The Experience accordion |
 | Posts | `/blog` and `/blog/...` (articles and case studies) |
 
-Empty fields keep the built-in text from `lib/content.ts`. Approach, tools and the nav stay in code.
+How the built-in content and the Studio combine:
+
+- An **empty field** keeps the built-in text from `lib/content.ts`; the Studio shows that text greyed out in the field.
+- A **list** (profiles, links, figures, steps, tools) replaces the built-in one as a whole once it has one complete
+  item. The seed fills every list, so each starts as the site shows it today.
+- A new **email** (Identity) shows up everywhere it is used: the menu, the email links (while those link lists are
+  left to the built-in ones), and where the form sends messages.
+
+Still in code: the design (colours, type, layout, motion), the game, the site's address (`site.url` in
+`lib/content.ts`), and the form's destination when `CONTACT_TO_EMAIL` is set.

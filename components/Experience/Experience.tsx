@@ -3,16 +3,18 @@
 import { useState } from "react";
 import { Reveal } from "@/components/Animations/Reveal";
 import { CopySection } from "@/components/Section/Parts";
-import { experienceSection, type Role } from "@/lib/content";
+import type { Role, SectionCopy } from "@/lib/content";
+
+/** A role's identity: two roles at the same company (a promotion, a return) must open and close on their own. */
+const roleKey = (r: Role) => `${r.company}|${r.from}`;
+
+type Props = { experience: Role[]; section: SectionCopy; contributionsLabel: string };
 
 /**
  * Work experience as an accordion: each role is a row of company, title and dates; opening it shows the
  * summary and key contributions. The current role starts open, and any number can be open at once.
  */
-/** A role's identity: two roles at the same company (a promotion, a return) must open and close on their own. */
-const roleKey = (r: Role) => `${r.company}|${r.from}`;
-
-export function Experience({ experience }: { experience: Role[] }) {
+export function Experience({ experience, section, contributionsLabel }: Props) {
   const [open, setOpen] = useState<Set<string>>(() => new Set(experience[0] ? [roleKey(experience[0])] : []));
   const toggle = (key: string) =>
     setOpen((prev) => {
@@ -22,7 +24,7 @@ export function Experience({ experience }: { experience: Role[] }) {
     });
 
   return (
-    <CopySection id="experience" copy={experienceSection}>
+    <CopySection id="experience" copy={section}>
       <Reveal>
         <ul className="border-b border-line text-ui leading-[1.7]">
           {experience.map((r, i) => {
@@ -71,7 +73,7 @@ export function Experience({ experience }: { experience: Role[] }) {
                           <p key={p}>{p}</p>
                         ))}
                       </div>
-                      <p className="label mt-8">Key contributions</p>
+                      <p className="label mt-8">{contributionsLabel}</p>
                       <ul className="mt-4 flex max-w-[640px] list-disc flex-col gap-2.5 pl-5 lg:gap-1.5 text-soft marker:text-mute">
                         {r.points.map((pt) => (
                           <li key={pt}>{pt}</li>

@@ -2,33 +2,39 @@ import Link from "next/link";
 import { Reveal } from "@/components/Animations/Reveal";
 import { Chip, Ext } from "@/components/Section/Section";
 import { Headline, Lead, linkClass } from "@/components/Section/Parts";
-import { site, workPath, workSection, type Project } from "@/lib/content";
-// `site` here is the built-in content on purpose: profile links are not edited in the Studio
+import { workPath, type LinkItem, type Project, type SectionCopy } from "@/lib/content";
 import { ProjectImage } from "./ProjectImage";
 
-/** The profiles shown as pills under the intro, where the rest of the work lives. */
-const profiles = site.socials.filter((s) => s.label === "Behance" || s.label === "Dribbble");
+type Labels = { explore: string; behance: string };
 
 /**
  * Selected work: the section label, headline and intro and the profile pills in a left column that stays in view (from desktop up); the projects stacked in the
  * wide column beside it, each a cover with its title, description, details, tags and links underneath.
  * All text uses the site's existing type styles.
  */
-export function Projects({ projects }: { projects: Project[] }) {
+type Props = {
+  projects: Project[];
+  section: SectionCopy;
+  /** The profile pills under the intro, where the rest of the work lives (Studio → Website → Selected work). */
+  links: LinkItem[];
+  labels: Labels;
+};
+
+export function Projects({ projects, section, links, labels }: Props) {
   return (
     <section id="work" aria-labelledby="work-title" className="scroll-mt-header border-t border-line">
       <div className="frame rail gap-y-14 py-20 lg:py-24">
         <div className="lg:sticky lg:top-[calc(var(--spacing-header)+40px)] lg:self-start lg:pr-8">
           <Reveal>
             <h2 id="work-title" className="label">
-              {workSection.label}
+              {section.label}
             </h2>
             <div className="mt-8">
-              <Headline>{workSection.headline}</Headline>
-              <Lead className="mt-5">{workSection.description}</Lead>
+              <Headline>{section.headline}</Headline>
+              {section.description && <Lead className="mt-5">{section.description}</Lead>}
             </div>
             <ul aria-label="More work on" className="mt-8 flex flex-wrap gap-2.5">
-              {profiles.map((s) => (
+              {links.map((s) => (
                 <li key={s.label}>
                   <a
                     href={s.href}
@@ -48,7 +54,7 @@ export function Projects({ projects }: { projects: Project[] }) {
         <ul className="flex flex-col gap-20 lg:gap-24">
           {projects.map((p, i) => (
             <li key={p.slug}>
-              <ProjectCard p={p} first={i === 0} />
+              <ProjectCard p={p} first={i === 0} labels={labels} />
             </li>
           ))}
         </ul>
@@ -57,7 +63,7 @@ export function Projects({ projects }: { projects: Project[] }) {
   );
 }
 
-function ProjectCard({ p, first }: { p: Project; first: boolean }) {
+function ProjectCard({ p, first, labels }: { p: Project; first: boolean; labels: Labels }) {
   const [discipline, kind, industry] = p.categories;
   const meta = [p.client, industry].filter(Boolean).join(" · ");
   return (
@@ -99,11 +105,11 @@ function ProjectCard({ p, first }: { p: Project; first: boolean }) {
           </ul>
           <p className="mt-3 flex flex-wrap gap-x-5">
             <Link href={workPath(p)} className={linkClass}>
-              Explore project
+              {labels.explore}
             </Link>
             {p.href && (
               <a href={p.href} target="_blank" rel="noreferrer" className={linkClass}>
-                Behance
+                {labels.behance}
                 <Ext />
               </a>
             )}

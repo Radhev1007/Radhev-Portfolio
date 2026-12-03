@@ -13,7 +13,10 @@ const field =
  * Write to me from the page: name, email and message, sent to /api/contact (Resend). Errors are shown under the
  * button and announced to screen readers; after sending, the form is replaced by a thank-you line.
  */
-export function ContactForm({ email }: { email: string }) {
+/** The form's words (Studio → Website → Labels → Contact form). */
+export type FormLabels = { name: string; email: string; message: string; send: string; sending: string; sent: string };
+
+export function ContactForm({ email, labels }: { email: string; labels: FormLabels }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const startedAt = useRef(Date.now());
 
@@ -39,7 +42,7 @@ export function ContactForm({ email }: { email: string }) {
   if (status.kind === "sent") {
     return (
       <p role="status" className="text-ui leading-[1.7] text-bone">
-        Thanks, your message is on its way. I&apos;ll reply soon.
+        {labels.sent}
       </p>
     );
   }
@@ -48,15 +51,15 @@ export function ContactForm({ email }: { email: string }) {
     // method="post": if the script has not loaded, a submit must not put the name, email and message in the URL
     <form method="post" onSubmit={onSubmit} className="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2">
       <label className="flex flex-col">
-        <span className="label">Name</span>
+        <span className="label">{labels.name}</span>
         <input name="name" required maxLength={100} autoComplete="name" className={field} />
       </label>
       <label className="flex flex-col">
-        <span className="label">Email</span>
+        <span className="label">{labels.email}</span>
         <input name="email" type="email" required maxLength={200} autoComplete="email" className={field} />
       </label>
       <label className="flex flex-col sm:col-span-2">
-        <span className="label">Message</span>
+        <span className="label">{labels.message}</span>
         <textarea name="message" required maxLength={5000} rows={4} className={`${field} resize-y`} />
       </label>
       {/* hidden from people; bots fill it in and are quietly ignored */}
@@ -66,7 +69,7 @@ export function ContactForm({ email }: { email: string }) {
       </label>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
         <StarBorder type="submit" disabled={status.kind === "sending"} {...pillStar} className={pillClass}>
-          {status.kind === "sending" ? "Sending…" : "Send message"}
+          {status.kind === "sending" ? labels.sending : labels.send}
           <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
             ↗
           </span>

@@ -5,7 +5,7 @@ import StarBorder from "@/components/effects/StarBorder/StarBorder";
 import { pillClass, pillStar } from "@/components/Section/cta";
 import { Lead } from "@/components/Section/Parts";
 import { Ext } from "@/components/Section/Section";
-import type { SiteContent } from "@/lib/cms";
+import type { Content, SiteContent } from "@/lib/cms";
 import { Portrait } from "./Portrait";
 import { SocialLinks } from "./SocialLinks";
 import { ToolStrip } from "./ToolStrip";
@@ -18,7 +18,9 @@ const star = { ...pillStar, duration: 4, glow: 0.6, hover: "lap" } as const;
  * figures in the wide column, then the tools I work in. From desktop up it fills the viewport, and the portrait
  * and the tool strip both sit on its bottom edge.
  */
-export function Hero({ site }: { site: SiteContent }) {
+type Props = { site: SiteContent; portrait: Content["portrait"]; tools: Content["tools"]; resumeLabel: string };
+
+export function Hero({ site, portrait, tools, resumeLabel }: Props) {
   return (
     <section
       id="home"
@@ -30,10 +32,10 @@ export function Hero({ site }: { site: SiteContent }) {
             icons, and the portrait drops below the tools instead of pushing the headline off the first screen. */}
         <div className="max-lg:contents lg:row-span-2 lg:flex lg:flex-col">
           <Reveal delay={0.85} className="max-lg:order-2">
-            <SocialLinks />
+            <SocialLinks profiles={site.socials} />
           </Reveal>
           <Reveal delay={0.95} className="max-lg:order-5 max-lg:mt-4 lg:mt-auto lg:pt-10">
-            <Portrait className="max-w-[240px] lg:max-w-[300px]" />
+            <Portrait src={portrait.src} alt={portrait.alt} className="max-w-[240px] lg:max-w-[300px]" />
           </Reveal>
         </div>
         <div className="max-lg:order-3 max-lg:mt-4">
@@ -64,7 +66,7 @@ export function Hero({ site }: { site: SiteContent }) {
               </Magnet>
               <Magnet padding={100} magnetStrength={2}>
                 <StarBorder as="a" href={site.resume} target="_blank" rel="noreferrer" {...star} direction="counterclockwise" className={pillClass}>
-                  Download Resume
+                  {resumeLabel}
                   <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
                   <Ext />
                 </StarBorder>
@@ -73,7 +75,7 @@ export function Hero({ site }: { site: SiteContent }) {
           </Reveal>
         </div>
         <Reveal delay={0.7} className="self-end max-lg:order-4 max-lg:mt-4">
-          <ToolStrip />
+          <ToolStrip tools={tools} />
         </Reveal>
       </div>
     </section>

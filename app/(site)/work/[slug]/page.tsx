@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/CaseStudy/CaseStudy";
 import { getContent, getProjectBySlug } from "@/lib/cms";
 import { site, workPath } from "@/lib/content";
-import { fullName, jsonLdString, workJsonLd } from "@/lib/seo";
+import { fullNameOf, jsonLdString, workJsonLd } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -20,7 +20,7 @@ export async function generateStaticParams() {
  * project's cover.
  */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const project = await getProjectBySlug((await params).slug);
+  const [project, { site: content }] = await Promise.all([getProjectBySlug((await params).slug), getContent()]);
   if (!project) notFound(); // the 404 page then keeps its own title
   const { seoTitle: title, seoDescription: description } = project.story;
   const url = workPath(project);
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: "article", url, siteName: fullName, locale: "en_IN", title, description, authors: [site.url], images },
+    openGraph: { type: "article", url, siteName: fullNameOf(content), locale: "en_IN", title, description, authors: [site.url], images },
     twitter: { card: "summary_large_image", title, description, images },
   };
 }
@@ -39,14 +39,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function WorkPage({ params }: Params) {
   const project = await getProjectBySlug((await params).slug);
   if (!project) notFound();
-  const { projects } = await getContent();
+  const { projects, site: content, labels } = await getContent();
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (
     <>
       {/* structured data for search engines: the page, the work and its creator (lib/seo.ts) */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(workJsonLd(project)) }} />
-      <CaseStudy project={project} next={next} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(workJsonLd(project, content)) }} />
+      <CaseStudy project={project} next={next} labels={labels} />
     </>
   );
 }

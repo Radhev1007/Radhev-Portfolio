@@ -9,15 +9,15 @@ const DitherVeil = dynamic(() => import("@/components/effects/DitherVeil/DitherV
  * My portrait as a 1-bit dither (React Bits' DitherVeil). The pointer opens a full-colour window that knits
  * back into the dither as it moves on; a click or tap sends a ring of colour across it.
  */
-export function Portrait({ className = "" }: { className?: string }) {
+export function Portrait({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
     <div
       role="img"
-      aria-label="Portrait of Radhev R"
+      aria-label={alt}
       className={`relative aspect-[1181/1331] w-full overflow-hidden rounded-card bg-[#e9e9e9] ${className}`}
     >
       <DitherVeil
-        src="/radhev.webp"
+        src={src}
         fit="cover"
         pattern="floyd"
         pixelSize={2}

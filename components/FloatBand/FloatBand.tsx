@@ -12,14 +12,14 @@ const SpiralGalaxy = dynamic(() => import("@/components/effects/SpiralGalaxy/Spi
   loading: () => null,
 });
 
-const LINE = "Let's work together";
+type Band = { line: string; narrowLines: string[]; cta: string };
 
 /**
  * The display line before the contact section, written in stars: vgpu's Spiral Galaxy example with its stars
  * gathering out of the sky into the words as the band comes into view. Where WebGPU is unavailable the line
  * rises in letter by letter instead (React Bits' ScrollFloat, with the usage example's settings).
  */
-function Fallback() {
+function Fallback({ line }: { line: string }) {
   return (
     <div className="flex h-full items-center justify-center">
       <ScrollFloat
@@ -39,28 +39,28 @@ function Fallback() {
         containerClassName="!my-0 text-bone"
         textClassName="!leading-[1.1] tracking-[-0.04em]"
       >
-        {LINE}
+        {line}
       </ScrollFloat>
     </div>
   );
 }
 
 /** `phone` is the contact number from the content (the Studio's when set), so the call link follows it. */
-export function FloatBand({ phone }: { phone: string }) {
+export function FloatBand({ phone, band }: { phone: string; band: Band }) {
   return (
     <div className="relative h-[70svh] min-h-[420px] overflow-hidden border-t border-line bg-ink lg:h-[80svh]">
       <div className="frame h-full text-center">
         <SpiralGalaxy
-          lines={[LINE]}
-          narrowLines={["Let's work", "together"]}
-          heading={<h2 className="sr-only">{LINE}</h2>}
-          fallback={<Fallback />}
+          lines={[band.line]}
+          narrowLines={band.narrowLines}
+          heading={<h2 className="sr-only">{band.line}</h2>}
+          fallback={<Fallback line={band.line} />}
         />
       </div>
       {/* the call to action under the starry line, the same star-bordered pill as the hero's buttons */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[14%] z-10 flex justify-center lg:bottom-[18%]">
         <StarBorder as="a" href={telHref(phone)} {...pillStar} className={`${pillClass} pointer-events-auto`}>
-          Let&apos;s Talk
+          {band.cta}
           <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
         </StarBorder>
       </div>

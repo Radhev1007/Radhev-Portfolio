@@ -1,38 +1,19 @@
-import type { Content } from "@/lib/cms";
-import { site, specialisms, workPath, type Project } from "@/lib/content";
+import type { Content, SiteContent } from "@/lib/content-merge";
+import { site as builtInSite, specialisms, workPath, type Project } from "@/lib/content";
 
 /**
- * Search and share copy, kept beside the content it describes.
+ * Search and share data built from the content the pages show (lib/cms.ts), so search engines read what visitors
+ * see once the Studio is in use. The title, description and keywords themselves are edited in the Studio
+ * (Website → Search & sharing); their built-in text is `seoCopy` in lib/content.ts.
  *
- * The title leads with the name (what people search for) and the role; the
- * description is the positioning statement with the name and region in front,
- * about 155 characters so it is not cut in results.
+ * The site's address is configuration, not content: it stays `site.url` in lib/content.ts.
  */
-export const fullName = `${site.name.first} ${site.name.last}`;
-export const seoTitle = `${fullName} | Senior UI/UX Designer & Product Designer Portfolio`;
-export const seoDescription = `Explore ${fullName}'s portfolio, a UI/UX and Product Designer with 5 years of experience designing enterprise SaaS, fintech, government platforms, dashboards, and scalable design systems.`;
-export const seoKeywords = [
-  "Senior UI/UX Designer",
-  "UI/UX Designer Portfolio",
-  "Product Designer",
-  "Senior Product Designer",
-  "UX Designer India",
-  "UI Designer India",
-  "Enterprise UX Designer",
-  "SaaS Product Designer",
-  "Dashboard UI/UX Designer",
-  "Figma Design Systems",
-  "UX Research and Prototyping",
-  "Responsive Web Design",
-  "Mobile App UI/UX Design",
-  "Fintech Product Design",
-  "Government Website Design",
-  "Design System Designer",
-  fullName,
-];
 
-const abs = (path: string) => new URL(path, site.url).toString();
-const personId = `${site.url}/#person`;
+/** "Radhev R": the first and last name as set in the Studio (Website → Identity). */
+export const fullNameOf = (s: Pick<SiteContent, "name">) => `${s.name.first} ${s.name.last}`;
+
+const abs = (path: string) => new URL(path, builtInSite.url).toString();
+const personId = `${builtInSite.url}/#person`;
 
 /** The project as a CreativeWork, shared by the home page's `workExample` and the project's own page. */
 const creativeWork = (p: Project) => ({
@@ -43,41 +24,40 @@ const creativeWork = (p: Project) => ({
   url: abs(workPath(p)),
   ...(p.image ? { image: abs(p.image) } : {}),
   genre: p.categories,
-  datePublished: p.story.year,   // when it was published on Behance
+  datePublished: p.story.year, // when it was published on Behance
   creator: { "@id": personId },
   // the full case study on Behance is the same work (left out when the project has no Behance link)
   ...(p.href ? { sameAs: p.href } : {}),
 });
 
 /**
- * Structured data for the home page: the site, the profile page, and the
- * person it is about — role, region, current employer, skills, profiles
- * elsewhere (`sameAs`) and the selected work. Search engines use it to tie
- * the name to this site and to those profiles.
- *
- * It takes the content the page shows (lib/cms.ts), so what search engines
- * read matches the page once the Studio is in use.
+ * Structured data for the home page: the site, the profile page, and the person it is about — role, region,
+ * current employer, skills, profiles elsewhere (`sameAs`) and the selected work. Search engines use it to tie the
+ * name to this site and to those profiles.
  */
-export function homeJsonLd({ site: content, projects, experience }: Pick<Content, "site" | "projects" | "experience">) {
+export function homeJsonLd({ site, seo, portrait, projects, experience }: Pick<Content, "site" | "seo" | "portrait" | "projects" | "experience">) {
+  const fullName = fullNameOf(site);
   const current = experience.find((r) => r.to === "Present");
+  // the colour portrait kept for search, unless one has been uploaded in the Studio
+  const image = /^https?:\/\//.test(portrait.src) ? portrait.src : abs("/radhev-portrait.webp");
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": `${site.url}/#website`,
+        "@id": `${builtInSite.url}/#website`,
         url: abs("/"),
         name: fullName,
-        description: seoDescription,
+        description: seo.description,
         inLanguage: "en",
         publisher: { "@id": personId },
       },
       {
         "@type": "ProfilePage",
-        "@id": `${site.url}/#profile`,
+        "@id": `${builtInSite.url}/#profile`,
         url: abs("/"),
-        name: seoTitle,
-        isPartOf: { "@id": `${site.url}/#website` },
+        name: seo.title,
+        isPartOf: { "@id": `${builtInSite.url}/#website` },
         mainEntity: { "@id": personId },
         inLanguage: "en",
       },
@@ -86,10 +66,10 @@ export function homeJsonLd({ site: content, projects, experience }: Pick<Content
         "@id": personId,
         name: fullName,
         url: abs("/"),
-        image: abs("/radhev-portrait.webp"),
+        image,
         jobTitle: site.role,
         description: site.statement,
-        email: `mailto:${content.email}`,
+        email: `mailto:${site.email}`,
         address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
         ...(current ? { worksFor: { "@type": "Organization", name: current.company } } : {}),
         knowsAbout: [...specialisms.map((s) => s.title), "UI design", "UX design", "Figma", "Enterprise SaaS", "Dashboard design", "Usability testing", "Fintech"],
@@ -101,11 +81,11 @@ export function homeJsonLd({ site: content, projects, experience }: Pick<Content
 }
 
 /**
- * Structured data for a project's page: the page, the work it is about
- * (made by the Person defined on the home page, linked by `@id`), and the
- * breadcrumb back to the home page.
+ * Structured data for a project's page: the page, the work it is about (made by the Person defined on the home
+ * page, linked by `@id`), and the breadcrumb back to the home page.
  */
-export function workJsonLd(p: Project) {
+export function workJsonLd(p: Project, site: Pick<SiteContent, "name">) {
+  const fullName = fullNameOf(site);
   const url = abs(workPath(p));
   return {
     "@context": "https://schema.org",
@@ -116,7 +96,7 @@ export function workJsonLd(p: Project) {
         url,
         name: p.story.seoTitle,
         description: p.story.seoDescription,
-        isPartOf: { "@id": `${site.url}/#website` },
+        isPartOf: { "@id": `${builtInSite.url}/#website` },
         mainEntity: { "@id": `${url}#work` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
         ...(p.image ? { primaryImageOfPage: abs(p.image) } : {}),

@@ -20,6 +20,7 @@ npm run dev        # http://localhost:3000
 npm run build && npm start
 npm run typecheck
 npm run test:game  # RC Crawler unit tests
+npm run test:content  # how Studio content and the built-in content combine
 ```
 
 Node was installed locally at `~/.local/node` for this project. Add it to your PATH with `export PATH=$HOME/.local/node/bin:$PATH`.
@@ -54,7 +55,8 @@ components/
                           SpiralGalaxy. Lowercase because it is a group, not a component; site code stays outside it.
 lib/
   content.ts              the built-in content and its types
-  cms.ts                  reads Sanity, falling back to content.ts field by field
+  content-merge.ts        combines Studio content with content.ts, field by field (no I/O, tested)
+  cms.ts                  reads Sanity and hands it to content-merge.ts
   seo.ts                  titles, descriptions and JSON-LD
   format.ts               dates as the site writes them
   motion.ts hooks.ts
@@ -133,7 +135,8 @@ rocks and ground are one baked mesh and aren't used). The game credits them in C
 
 ## Editing the content
 
-Once Sanity is connected (`SANITY.md`), edit at **/studio**: site settings (hero, about, contact details), projects,
-experience and posts. Any field left empty keeps the built-in text from **`lib/content.ts`**, which is also where the
-nav, approach, tools and section labels live. Project covers go in `public/projects/` for built-in projects, or are
+Once Sanity is connected (`SANITY.md`), edit at **/studio**: the **Website** document (every section's words and
+images, the tools strip, the menu, footer and form labels, search and sharing), projects, experience and posts. Any
+field left empty keeps the built-in text from **`lib/content.ts`**; `lib/content-merge.ts` combines the two field by
+field and `npm run test:content` checks it. Project covers go in `public/projects/` for built-in projects, or are
 uploaded in the Studio.

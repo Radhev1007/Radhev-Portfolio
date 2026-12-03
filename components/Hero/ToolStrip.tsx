@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Magnet from "@/components/effects/Magnet/Magnet";
-import { tools } from "@/lib/content";
+import type { Tool } from "@/lib/content";
 import { iconPaths } from "./toolMarks";
 
 type Tip = { name: string; x: number; y: number } | null;
@@ -23,7 +23,7 @@ const REACH = 220;
  * logos grow; the tiles keep their size. Each logo also leans toward the pointer inside its tile (React Bits'
  * Magnet). Skipped for visitors who ask for reduced motion.
  */
-export function ToolStrip() {
+export function ToolStrip({ tools }: { tools: Tool[] }) {
   const [tip, setTip] = useState<Tip>(null);
   const show = (name: string) => (e: React.SyntheticEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -82,7 +82,7 @@ export function ToolStrip() {
                   >
                     <Magnet padding={30} magnetStrength={3} maxOffset={12}>
                       <span data-mag className="inline-flex transition-transform duration-200 ease-out will-change-transform">
-                        <Mark mark={t.mark} />
+                        <Mark tool={t} />
                       </span>
                     </Magnet>
                   </span>
@@ -107,7 +107,10 @@ export function ToolStrip() {
 }
 
 /** Each tool in its own real colours. */
-function Mark({ mark }: { mark: string }) {
+function Mark({ tool }: { tool: Tool }) {
+  // an uploaded logo (Studio → Website → Tools) wins over a built-in one
+  if (tool.logo) return <img src={tool.logo} alt="" width={32} height={32} className="size-8 rounded-[7px] object-contain" />;
+  const mark = tool.mark ?? "";
   if (mark === "photoshop") {
     // the set's path is the navy tile with "Ps" cut out; the cyan behind it shows through the cut-out
     return (
@@ -143,7 +146,9 @@ function Mark({ mark }: { mark: string }) {
       </svg>
     );
   }
-  const { d, color, viewBox } = iconPaths[mark];
+  const icon = iconPaths[mark];
+  if (!icon) return null; // a name the site has no logo for
+  const { d, color, viewBox } = icon;
   return (
     <svg viewBox={viewBox ?? "0 0 24 24"} className="size-8" aria-hidden>
       <path d={d} fill={color} />

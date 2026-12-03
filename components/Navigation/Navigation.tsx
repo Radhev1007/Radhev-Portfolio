@@ -5,14 +5,19 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { GarageLauncher } from "@/components/Garage/Garage";
 import { useLenis } from "@/components/Providers/SmoothScroll";
-import { navItems, site, type SectionId } from "@/lib/content";
+import type { SectionId } from "@/lib/content";
 import { ease } from "@/lib/motion";
 import { Logo } from "./Logo";
 import { useSectionNav } from "./useSectionNav";
 
 type Props = {
+  /** The name as shown, for the logo's label. */
+  brand: string;
   /** The contact email, from the Studio when set there (lib/cms.ts). */
   email: string;
+  /** The menu's sections in order, with their words (Studio → Website → Labels). */
+  items: { id: SectionId; label: string }[];
+  labels: { menu: string; writing: string };
   /** Whether anything is published on /blog; the Writing link is left out until something is. */
   hasPosts: boolean;
 };
@@ -22,7 +27,7 @@ type Props = {
  * links on the right. On the homepage the links scroll smoothly to their section and the current one turns white;
  * on a case study they go to the homepage section. Below `md` the links move into a full-screen menu.
  */
-export function Navigation({ email, hasPosts }: Props) {
+export function Navigation({ brand, email, items, labels, hasPosts }: Props) {
   const { isHome, href, onClick: sectionClick } = useSectionNav();
   const lenis = useLenis();
   const [active, setActive] = useState<SectionId>("home");
@@ -35,14 +40,14 @@ export function Navigation({ email, hasPosts }: Props) {
   // which section is under the reading line
   useEffect(() => {
     if (!isHome) return;
-    const els = navItems.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
+    const els = items.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id as SectionId)),
       { rootMargin: "-35% 0px -60% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [isHome]);
+  }, [isHome, items]);
 
   // the open menu pauses smooth scrolling, closes on Escape and hands focus back to its button. On phones it covers
   // the page, so it is a modal: Tab cycles between the menu button and the menu's links, and never reaches the
@@ -97,7 +102,7 @@ export function Navigation({ email, hasPosts }: Props) {
   return (
     <header ref={header} className="fixed inset-x-0 top-0 z-50 h-header border-b border-line bg-ink">
       <nav aria-label="Primary" className="frame flex h-full items-center justify-between text-ui leading-[1.7]">
-        <Link href="/" onClick={go("home")} aria-label={`${site.brand}, home`} className="flex items-center gap-3 text-bone">
+        <Link href="/" onClick={go("home")} aria-label={`${brand}, home`} className="flex items-center gap-3 text-bone">
           <Logo className="h-[22px] w-auto" />
         </Link>
 
@@ -111,7 +116,7 @@ export function Navigation({ email, hasPosts }: Props) {
             onClick={() => setMenuOpen((o) => !o)}
             className="group -mr-2 flex items-center gap-2 px-2 py-3 text-[13px] font-bold uppercase leading-none tracking-[0.03em] text-bone"
           >
-            Menu
+            {labels.menu}
             <DotGrid open={menuOpen} />
           </button>
         </div>
@@ -121,7 +126,7 @@ export function Navigation({ email, hasPosts }: Props) {
         {menuOpen && (
           <motion.div
             id="site-menu"
-            {...(fullScreen ? { role: "dialog", "aria-modal": true, "aria-label": "Menu" } : {})}
+            {...(fullScreen ? { role: "dialog", "aria-modal": true, "aria-label": labels.menu } : {})}
             className="fixed inset-x-0 bottom-0 top-header z-40 overflow-y-auto bg-ink md:absolute md:inset-x-auto md:bottom-auto md:right-[var(--gutter)] md:top-full md:overflow-visible md:border md:border-t-0 md:border-line md:px-6 md:py-5"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -130,7 +135,7 @@ export function Navigation({ email, hasPosts }: Props) {
           >
             {/* phones: a full-screen list; from tablet up, a compact right-aligned stack under the button */}
             <ul className="gutter flex flex-col pt-6 md:items-end md:gap-1.5 md:p-0">
-              {navItems.map((n, i) => (
+              {items.map((n, i) => (
                 <li key={n.id} className="border-b border-line md:border-0">
                   <Link
                     ref={i === 0 ? firstLink : undefined}
@@ -151,7 +156,7 @@ export function Navigation({ email, hasPosts }: Props) {
                     onClick={() => { setMenuOpen(false); lenis?.start(); }}
                     className="block py-5 text-h1 leading-none tracking-[-0.033em] text-soft transition-colors duration-300 hover:text-bone focus-visible:text-bone md:py-0 md:text-[13px] md:font-bold md:uppercase md:leading-[1.35] md:tracking-[0.03em]"
                   >
-                    Writing
+                    {labels.writing}
                   </Link>
                 </li>
               )}

@@ -9,8 +9,8 @@ import { Footer } from "@/components/Footer/Footer";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { SmoothScroll } from "@/components/Providers/SmoothScroll";
 import { getContent, getPosts } from "@/lib/cms";
-import { site } from "@/lib/content";
-import { fullName, seoDescription, seoKeywords, seoTitle } from "@/lib/seo";
+import { site as builtInSite } from "@/lib/content";
+import { fullNameOf } from "@/lib/seo";
 import { THEME_COLOR } from "@/lib/theme-config";
 import "@/styles/globals.css";
 
@@ -18,24 +18,29 @@ const sans = Host_Grotesk({ subsets: ["latin"], variable: "--font-host-grotesk",
 
 /* One typeface, Host Grotesk, self-hosted through next/font. Hierarchy comes from size and colour. */
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: seoTitle, template: `%s — ${fullName}` },
-  description: seoDescription,
-  keywords: seoKeywords,
-  authors: [{ name: fullName, url: site.url }],
-  creator: fullName,
-  applicationName: fullName,
-  category: "design",
-  alternates: { canonical: "/" },
-  // the share image comes from app/opengraph-image.tsx
-  openGraph: { type: "profile", url: "/", siteName: fullName, locale: "en_IN", title: seoTitle, description: seoDescription, firstName: site.name.first, lastName: site.name.last },
-  twitter: { card: "summary_large_image", title: seoTitle, description: seoDescription },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
-  formatDetection: { telephone: false, email: false, address: false },
-  // Google Search Console ownership (URL-prefix property https://www.radhev.in/); keep it, or the property unverifies
-  verification: { google: "YifXl9A4K9ljMZd9yQOb6AVcJcJu_xLoIV0ysDQIWpM" },
-};
+/** The site-wide title, description and share text, from the Studio (Website → Search & sharing, and Identity). */
+export async function generateMetadata(): Promise<Metadata> {
+  const { site, seo } = await getContent();
+  const fullName = fullNameOf(site);
+  return {
+    metadataBase: new URL(builtInSite.url),
+    title: { default: seo.title, template: `%s — ${fullName}` },
+    description: seo.description,
+    keywords: seo.keywords,
+    authors: [{ name: fullName, url: builtInSite.url }],
+    creator: fullName,
+    applicationName: fullName,
+    category: "design",
+    alternates: { canonical: "/" },
+    // the share image comes from app/(site)/opengraph-image.tsx
+    openGraph: { type: "profile", url: "/", siteName: fullName, locale: "en_IN", title: seo.title, description: seo.description, firstName: site.name.first, lastName: site.name.last },
+    twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+    formatDetection: { telephone: false, email: false, address: false },
+    // Google Search Console ownership (URL-prefix property https://www.radhev.in/); keep it, or the property unverifies
+    verification: { google: "YifXl9A4K9ljMZd9yQOb6AVcJcJu_xLoIV0ysDQIWpM" },
+  };
+}
 
 export const viewport: Viewport = { themeColor: THEME_COLOR, colorScheme: "dark" };
 
@@ -46,9 +51,9 @@ export const viewport: Viewport = { themeColor: THEME_COLOR, colorScheme: "dark"
 const NO_SCRIPT_CSS = `[style*="opacity:0"]{opacity:1!important}[style*="translateY(105%)"],[style*="translateY(14px)"]{transform:none!important}`;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  // the same cached reads the pages make: the header and footer follow the email set in the Studio, and the
-  // Writing link appears once a post is published
-  const [{ site: content }, posts] = await Promise.all([getContent(), getPosts()]);
+  // the same cached reads the pages make: the header and footer show the Studio's words and links, and the Writing
+  // link appears once a post is published
+  const [c, posts] = await Promise.all([getContent(), getPosts()]);
   return (
     <html lang="en" className={sans.variable} suppressHydrationWarning>
       <body suppressHydrationWarning>
@@ -64,9 +69,22 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           Skip to content
         </a>
         <SmoothScroll>
-            <Navigation email={content.email} hasPosts={posts.length > 0} />
+            <Navigation
+              brand={c.site.brand}
+              email={c.site.email}
+              items={c.nav}
+              labels={{ menu: c.labels.menu, writing: c.labels.navWriting }}
+              hasPosts={posts.length > 0}
+            />
             {children}
-            <Footer email={content.email} />
+            <Footer
+              brand={c.site.brand}
+              role={c.site.role}
+              tagline={c.site.tagline}
+              nav={c.footerNav}
+              links={c.footerLinks}
+              labels={{ navTitle: c.labels.footerNavTitle, connectTitle: c.labels.footerConnectTitle, backToTop: c.labels.backToTop, rights: c.labels.rights }}
+            />
             <GlassCursor />
         </SmoothScroll>
         {/* Vercel Web Analytics: visits, pages, referrers, countries and devices, without cookies (vercel.com →

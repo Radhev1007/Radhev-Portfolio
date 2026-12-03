@@ -4,9 +4,10 @@ import { Arrow } from "@/components/Animations/Arrow";
 import { BackLink } from "@/components/Section/BackLink";
 import { Lead, linkClass } from "@/components/Section/Parts";
 import { Chip, Ext, Section } from "@/components/Section/Section";
-import { workPath, type Project } from "@/lib/content";
+import { workPath, type Labels, type Project } from "@/lib/content";
 
-type Props = { project: Project; next: Project };
+/** The page's fixed words come from the content (Studio → Website → Labels → Project pages). */
+type Props = { project: Project; next: Project; labels: Labels };
 
 /**
  * A project's own page, set in the homepage's system: a grey label in the left rail and the content in the
@@ -20,14 +21,14 @@ type Props = { project: Project; next: Project };
  * A project written in the Studio may leave parts empty; an empty fact, section or Behance link is left out rather
  * than shown as a heading with nothing under it.
  */
-export function CaseStudy({ project, next }: Props) {
+export function CaseStudy({ project, next, labels }: Props) {
   const { story } = project;
   const facts = (
     [
-      ["Role", project.role],
-      ["Published", story.published],
-      ["Discipline", project.categories.join(", ")],
-      ["Tools", story.tools.join(", ")],
+      [labels.caseRole, project.role],
+      [labels.casePublished, story.published],
+      [labels.caseDiscipline, project.categories.join(", ")],
+      [labels.caseTools, story.tools.join(", ")],
     ] as [string, string][]
   ).filter(([, v]) => v);
 
@@ -36,10 +37,10 @@ export function CaseStudy({ project, next }: Props) {
       <article>
         <header className="frame pb-12 pt-page-top">
           <div className="rail gap-y-5">
-            <BackLink href="/#work">Selected work</BackLink>
+            <BackLink href="/#work">{labels.caseBack}</BackLink>
             <div>
               <p className="label flex items-center gap-2">
-                Project {project.number}
+                {`${labels.caseProject} ${project.number}`}
                 {project.status && <Chip>{project.status}</Chip>}
               </p>
               <h1 className="mt-3 max-w-[26ch] headline">
@@ -63,7 +64,7 @@ export function CaseStudy({ project, next }: Props) {
             {project.href && (
               <p className="mt-5">
                 <a href={project.href} target="_blank" rel="noreferrer" className={linkClass}>
-                  All screens on Behance
+                  {labels.caseAllScreens}
                   <Ext />
                 </a>
               </p>
@@ -86,7 +87,7 @@ export function CaseStudy({ project, next }: Props) {
         </div>
 
         {story.overview.length > 0 && (
-          <Section id="overview" title="Overview">
+          <Section id="overview" title={labels.caseOverview}>
             <div className="flex max-w-[640px] flex-col gap-4 text-ui leading-[1.7]">
               {story.overview.map((para, i) => (
                 <p key={i} className={i === 0 ? "text-bone" : "text-soft"}>
@@ -98,7 +99,7 @@ export function CaseStudy({ project, next }: Props) {
         )}
 
         {project.contribution.length > 0 && (
-          <Section id="contribution" title="My contribution">
+          <Section id="contribution" title={labels.caseContribution}>
             <ul className="max-w-[640px] list-disc pl-5 text-ui leading-[1.7] text-soft marker:text-mute">
               {project.contribution.map((c) => (
                 <li key={c}>{c}</li>
@@ -108,7 +109,7 @@ export function CaseStudy({ project, next }: Props) {
         )}
 
         {story.screens.length > 0 && (
-          <Section id="screens" title="What the design covers">
+          <Section id="screens" title={labels.caseScreens}>
             <dl className="text-ui leading-[1.7]">
               {story.screens.map((sc) => (
                 <div
@@ -124,7 +125,7 @@ export function CaseStudy({ project, next }: Props) {
         )}
 
         {(story.decisions.length > 0 || story.scope) && (
-          <Section id="decisions" title="Design decisions">
+          <Section id="decisions" title={labels.caseDecisions}>
             {story.decisions.length > 0 && (
               <ol className="flex max-w-[640px] list-none flex-col gap-3 text-ui leading-[1.7] text-soft">
                 {story.decisions.map((d, i) => (
@@ -144,14 +145,14 @@ export function CaseStudy({ project, next }: Props) {
         )}
 
         {project.href && (
-          <Section id="behance" title="On Behance">
-            <p className="max-w-[26ch] headline">Every screen, on Behance.</p>
+          <Section id="behance" title={labels.caseBehanceTitle}>
+            <p className="max-w-[26ch] headline">{labels.caseBehanceHeadline}</p>
             <Lead className="mt-3">
-              The full {project.title} case study, with the complete set of screens and flows.
+              {labels.caseBehanceLead.replace("{title}", project.title)}
             </Lead>
             <p className="mt-5 text-ui leading-[1.7]">
               <a href={project.href} target="_blank" rel="noreferrer" className={linkClass}>
-                View on Behance
+                {labels.caseBehanceLink}
                 <Ext />
               </a>
             </p>
@@ -159,8 +160,8 @@ export function CaseStudy({ project, next }: Props) {
         )}
       </article>
 
-      <nav aria-label="Next project">
-        <Section id="next" title={`Next project · ${next.number}`}>
+      <nav aria-label={labels.caseNext}>
+        <Section id="next" title={`${labels.caseNext} · ${next.number}`}>
           <Link href={workPath(next)} className="group flex items-center justify-between gap-6">
             <span className="max-w-[26ch] headline transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-2">
               {next.title}

@@ -94,7 +94,7 @@ export function ApproachList({ items }: { items: readonly Item[] }) {
               show ? "scale-100 opacity-100" : "scale-90 opacity-0"
             }`}
           >
-            {items.map((it, i) => (
+            {items.map((it, i) => it.image && (
               <Image
                 key={it.image}
                 src={it.image}

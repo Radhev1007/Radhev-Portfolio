@@ -33,7 +33,7 @@ export default defineConfig({
         S.list()
           .title("Content")
           .items([
-            S.listItem().title("Site settings").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
+            S.listItem().title("Website").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
             S.divider(),
             S.documentTypeListItem("project").title("Projects"),
             S.documentTypeListItem("role").title("Experience"),

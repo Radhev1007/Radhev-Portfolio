@@ -1,18 +1,16 @@
 import Magnet from "@/components/effects/Magnet/Magnet";
-import { site } from "@/lib/content";
-import { SocialGlyph, type SocialIcon } from "./SocialIcons";
+import { SOCIAL_ICONS, SocialGlyph, type SocialIcon } from "./SocialIcons";
 
-/** The profiles that carry an icon, in the order the content lists them. */
-const profiles = site.socials.flatMap((s) =>
-  "icon" in s ? [{ ...s, icon: s.icon as SocialIcon }] : [],
-);
+type Profile = { label: string; href: string; icon: string };
 
 /**
  * Profile links as round hairline buttons that fill with the primary colour on hover, set at the top of the hero's left rail:
  * stacked in a column from desktop up, in a row on phones so the headline stays on the first screen. Each one
  * leans toward a nearby pointer (React Bits' Magnet).
  */
-export function SocialLinks() {
+export function SocialLinks({ profiles: all }: { profiles: Profile[] }) {
+  // only the profiles with an icon the site can draw, in the order the content lists them
+  const profiles = all.flatMap((p) => (p.icon in SOCIAL_ICONS ? [{ ...p, icon: p.icon as SocialIcon }] : []));
   return (
     <ul aria-label="Profiles" className="flex items-center gap-2.5 lg:flex-col lg:items-start">
       {profiles.map((p) => (

@@ -1,12 +1,14 @@
 import { CopySection } from "@/components/Section/Parts";
-import { approach, approachSection } from "@/lib/content";
+import type { SectionCopy } from "@/lib/content";
 import { ApproachList } from "./ApproachList";
 
-/** How I work: the section headline, then the six steps, each with its picture on hover. */
-export function Approach() {
+type Step = { title: string; body: string; image: string };
+
+/** How I work: the section headline, then the steps, each with its picture on hover (Studio → Website → Approach). */
+export function Approach({ section, steps }: { section: SectionCopy; steps: Step[] }) {
   return (
-    <CopySection id="approach" copy={approachSection}>
-      <ApproachList items={approach} />
+    <CopySection id="approach" copy={section}>
+      <ApproachList items={steps} />
     </CopySection>
   );
 }

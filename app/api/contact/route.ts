@@ -1,12 +1,12 @@
 import { Resend } from "resend";
-import { site } from "@/lib/content";
+import { getContent } from "@/lib/cms";
 
 /**
  * The contact form's endpoint: checks the message, then emails it to me through Resend.
  *
  * Environment (Vercel → project → Settings → Environment Variables):
  *   RESEND_API_KEY      required; from resend.com → API Keys
- *   CONTACT_TO_EMAIL    where messages go; defaults to the site's email
+ *   CONTACT_TO_EMAIL    where messages go; defaults to the email in the Studio (or the built-in one)
  *   CONTACT_FROM_EMAIL  the sender; defaults to Resend's test sender, which can only deliver to the email the
  *                       Resend account was made with. Verify radhev.in in Resend to send from, e.g.
  *                       "Portfolio <hello@radhev.in>".
@@ -84,6 +84,9 @@ export async function POST(request: Request) {
 
   const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
   if (limited(ip)) return fail("Too many messages in a short time. Please try again later.", 429);
+
+  // the email set in the Studio (Website → Identity), unless CONTACT_TO_EMAIL overrides it
+  const { site } = await getContent();
 
   const key = process.env.RESEND_API_KEY;
   if (!key) {

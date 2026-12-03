@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "build:static": "STATIC_EXPORT=1 next build",
     "test:game": "node --import ./tools/rc-crawler-tests/register.mjs --test \"tools/rc-crawler-tests/*.test.mjs\"",
-    "sanity:seed": "node --experimental-strip-types scripts/sanity-seed.mts"
+    "sanity:seed": "node --experimental-strip-types scripts/sanity-seed.mts",
+    "test:content": "node --experimental-strip-types --no-warnings --test \"tools/content-tests/*.test.mts\""
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.4.0",

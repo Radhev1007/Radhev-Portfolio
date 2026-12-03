@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { PostBody } from "@/components/Blog/PostBody";
 import { BackLink } from "@/components/Section/BackLink";
 import { Lead } from "@/components/Section/Parts";
-import { getPost, getPosts, postImage } from "@/lib/cms";
+import { getContent, getPost, getPosts, postImage } from "@/lib/cms";
 import { site } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { fullName } from "@/lib/seo";
+import { fullNameOf } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const post = await getPost((await params).slug);
+  const [post, { site: content }] = await Promise.all([getPost((await params).slug), getContent()]);
   if (!post) notFound(); // the 404 page then keeps its own title
   const url = `/blog/${post.slug}`;
   const cover = postImage(post.cover, 1200);
@@ -26,20 +26,20 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: url },
-    openGraph: { type: "article", url, siteName: fullName, title: post.title, description: post.excerpt, publishedTime: post.publishedAt, authors: [site.url], images },
+    openGraph: { type: "article", url, siteName: fullNameOf(content), title: post.title, description: post.excerpt, publishedTime: post.publishedAt, authors: [site.url], images },
     twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images },
   };
 }
 
 export default async function PostPage({ params }: Params) {
-  const post = await getPost((await params).slug);
+  const [post, { labels }] = await Promise.all([getPost((await params).slug), getContent()]);
   if (!post) notFound();
   const cover = postImage(post.cover, 2000);
 
   return (
     <main id="main">
       <article className="frame rail gap-y-8 pb-24 pt-page-top">
-        <BackLink href="/blog">Writing</BackLink>
+        <BackLink href="/blog">{labels.blogLabel}</BackLink>
         <div>
           <p className="label">
             {post.kind} · <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, "long")}</time>
