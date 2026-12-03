@@ -1,9 +1,10 @@
 /**
  * ─────────────────────────────────────────────────────────────
  *  SITE CONTENT
- *  All site copy lives in this file. The site carries no personal
- *  data (no location, years or employers). Placeholders: the hero
- *  name (`site.name`), contact email and profile links.
+ *  The built-in copy. When Sanity is connected (SANITY.md), lib/cms.ts
+ *  reads the editable parts from the Studio and falls back to these
+ *  values field by field; nav items, approach, tools and section
+ *  labels always come from here.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -31,12 +32,9 @@ export const site = {
   role: "Senior UI/UX & Product Designer",
   /** The live address: canonical URL, sitemap, share cards and structured data are built on it. */
   url: "https://www.radhev.in",
-  available: true,
-  availabilityLabel: "Open to Senior UI/UX Designer and Product Designer opportunities",
   email: "radhev1999@gmail.com",
+  /** Also the "Let's Talk" call link above the contact section. */
   phone: "+91 808 982 1700",
-  /** The nav's "Let's talk" opens a WhatsApp chat with this number. */
-  whatsapp: "https://wa.me/918089821700",
   /** Hosted on Drive, so the CV can be updated without a deploy. */
   resume: "https://drive.google.com/file/d/1aZVd8yCqh1uFCw_0ubPjlkxiKlwqtgYv/view?usp=sharing",
   location: "Kerala, India",
@@ -60,6 +58,14 @@ export const site = {
   ],
 } as const;
 
+export type SocialLabel = (typeof site.socials)[number]["label"];
+
+/** A profile's URL by its label, e.g. `socialHref("LinkedIn")`. */
+export const socialHref = (label: SocialLabel) => site.socials.find((s) => s.label === label)!.href;
+
+/** A phone number as a `tel:` link: digits and the leading +, nothing else. */
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+
 export const navItems = [
   { id: "about", label: "About" },
   { id: "work", label: "Selected Work" },
@@ -75,8 +81,6 @@ export const navItems = [
 export type SectionId = (typeof navItems)[number]["id"] | "home";
 
 /* ── Projects ───────────────────────────────────────────────── */
-
-export type VisualKind = "dashboard" | "analytics" | "web" | "tablet" | "system";
 
 /**
  * The write-up on a project's own page (/work/[slug]).
@@ -122,18 +126,15 @@ export type Project = {
   /** What I did on it, as a short list. */
   contribution: string[];
   story: CaseStudy;
-  /** Optional real cover image in /public. When omitted, a generated interface composition is shown. */
+  /** The cover: a file in /public/projects, or a Sanity image URL. Without one, the card keeps an empty frame. */
   image?: string;
   imageAlt?: string;
-  visual: VisualKind;
-  /** Two-stop palette used for the project's visual and hover atmosphere. */
-  palette: { from: string; to: string; ink: string };
 };
 
 const conceptScope =
   "A self-initiated concept, published on Behance.";
 
-const baseProjects: Omit<Project, "contribution">[] = [
+export const projects: Project[] = [
   {
     slug: "dilmon-property-dashboard",
     client: "Dilmon",
@@ -145,8 +146,9 @@ const baseProjects: Omit<Project, "contribution">[] = [
       year: "2026",
       tools: ["Figma"],
       overview: [
-        "A tablet admin dashboard for Dilmon, a real-estate investment portfolio: the place to see what the portfolio is worth, how it is financed and where it sits, then drill into any one asset.",
-        "Three screens carry it: an overview of the whole portfolio, an explorer that lists and filters every asset, and an asset page with its performance, debt facilities and location. The interface switches between Arabic and English.",
+        "Dilmon is a property management dashboard concept designed to simplify the way real estate investment portfolios are monitored and managed.",
+        "The experience brings essential investment information into a centralised interface, helping users understand portfolio value, capital structure, geographic exposure, asset performance, and associated loans.",
+        "The dashboard focuses on presenting complex financial and property information through a structured, accessible interface.",
       ],
       screens: [
         { title: "Overview", body: "Four insight cards, portfolio value, debt outstanding, equity value and number of assets, over portfolio allocation by sector, capital structure, a revenue, EBITDA and NOI snapshot, and a world map of geographic exposure." },
@@ -171,11 +173,15 @@ const baseProjects: Omit<Project, "contribution">[] = [
     number: "01",
     title: "Dilmon Property Management Dashboard",
     categories: ["UI/UX Design", "Dashboard", "Real Estate"],
-    description:
-      "A tablet admin dashboard for a real-estate investment portfolio: value, capital structure and geographic exposure, down to each asset's loans and performance.",
+    description: "Bringing real estate investment data into one clear, connected experience.",
+    contribution: [
+      "Dashboard interface design.",
+      "Information hierarchy.",
+      "Data visualisation.",
+      "Portfolio overview experience.",
+      "Responsive interface considerations.",
+    ],
     role: "UI/UX Designer",
-    visual: "analytics",
-    palette: { from: "#1E1A0F", to: "#E0A82E", ink: "#FFF1D1" },
   },
   {
     slug: "kia-landing-page",
@@ -189,8 +195,9 @@ const baseProjects: Omit<Project, "contribution">[] = [
       year: "2024",
       tools: ["Figma"],
       overview: [
-        "A concept landing page for the Kuwait Investment Authority, the sovereign wealth fund of the State of Kuwait: the page that has to explain an institution most visitors know only by name.",
-        "It moves from what KIA is, to why the visitor has come, to the two funds it manages, its history, the questions people ask and the ways to work with it.",
+        "A landing page concept for Kuwait Investment Authority, designed to communicate the organisation's identity, history, investment structure, and institutional information through a clear digital experience.",
+        "The concept brings important information together, including its two funds, history spanning seven decades, and opportunities to engage with the organisation.",
+        "The content structure focuses on making institutional information easier to discover while maintaining a professional digital presence.",
       ],
       screens: [
         { title: "Hero", body: "“Safeguarding Kuwait's Wealth for Future Generations” over the Kuwait Towers, with Explore our Investments and a note that it is the world's first sovereign wealth fund, established in 1953." },
@@ -214,11 +221,15 @@ const baseProjects: Omit<Project, "contribution">[] = [
     number: "02",
     title: "Kuwait Investment Authority Landing Page",
     categories: ["UI/UX Design", "Website", "Government"],
-    description:
-      "A landing page concept for Kuwait's sovereign wealth fund: what it is, its two funds, seven decades of history and the ways to work with it.",
+    description: "A digital introduction to one of Kuwait's most significant investment institutions.",
+    contribution: [
+      "Website interface design.",
+      "Content hierarchy.",
+      "Information organisation.",
+      "Visual design.",
+      "Responsive layout considerations.",
+    ],
     role: "UI/UX Designer",
-    visual: "web",
-    palette: { from: "#07163A", to: "#3D7BFF", ink: "#DDE8FF" },
   },
   {
     slug: "university-admin-dashboard",
@@ -232,8 +243,9 @@ const baseProjects: Omit<Project, "contribution">[] = [
       year: "2024",
       tools: ["Figma"],
       overview: [
-        "A concept for Kuwait University in two parts: a mobile app where students follow their classes, credits, courses and requests, and a desktop dashboard where academic staff review, decide on and audit the certificate requests those students send.",
-        "It starts from one problem: a student's academic life is spread across portals, email and group chats, so the schedule, credit progress and the status of a request each live somewhere different, and dense academic data is hard to read on a phone between lectures.",
+        "An education platform concept designed around two connected experiences: a student-facing mobile application and an administrative dashboard.",
+        "The student application provides access to classes, credits, courses, and certificate requests. The administrative experience supports staff in reviewing and approving requests through structured workflows.",
+        "The concept also explores AI-assisted pre-checks and audit trails to support a more organised request management process.",
       ],
       screens: [
         { title: "Brand", body: "A new mark and wordmark built on one set of guides, shown as an app icon, a notification, a profile, a store listing and a student ID card." },
@@ -259,11 +271,16 @@ const baseProjects: Omit<Project, "contribution">[] = [
     number: "03",
     title: "KW University Admin Dashboard & Student App",
     categories: ["UI/UX Design", "Dashboard & Mobile", "Education"],
-    description:
-      "A student app for classes, credits, courses and certificate requests, and the staff dashboard that approves them, with AI pre-checks and an audit trail.",
+    description: "Connecting the student experience with streamlined academic administration.",
+    contribution: [
+      "Student application interface design.",
+      "Administrative dashboard design.",
+      "User flow organisation.",
+      "Request management workflows.",
+      "Information architecture.",
+      "Interface consistency across platforms.",
+    ],
     role: "UI/UX Designer",
-    visual: "dashboard",
-    palette: { from: "#0A1B2A", to: "#0CACE2", ink: "#DDF5FF" },
   },
   {
     slug: "stride-fitness-dashboard",
@@ -277,8 +294,9 @@ const baseProjects: Omit<Project, "contribution">[] = [
       year: "2023",
       tools: ["Figma", "Photoshop"],
       overview: [
-        "Stride is a concept dashboard for gym trainers and fitness coaches: one place to monitor client health, track workout performance and decide who to follow up with, instead of reading those things off separate apps.",
-        "The problem it answers is fragmented data. Health readings, workout activity and progress live in different places and arrive without context, so monitoring takes time and a trainer has little visibility into how a client is actually moving. The design pulls the metrics, the alerts and the follow-up list into one screen.",
+        "Stride is a health and fitness dashboard concept designed for gym trainers and fitness coaches who need a clearer view of their clients' health information and progress.",
+        "The dashboard brings together health alerts, workout analytics, and weekly compliance information, helping trainers monitor multiple clients from a centralised workspace.",
+        "The experience prioritises clear data presentation and a structured overview of the information trainers need during their daily work.",
       ],
       screens: [
         { title: "Overview dashboard", body: "Four KPI cards across the top: total clients, activity today, health metrics recorded this week, and how many clients need attention. Below them the day's fitness insight, the heart-rate chart and weekly workout compliance." },
@@ -304,11 +322,15 @@ const baseProjects: Omit<Project, "contribution">[] = [
     number: "04",
     title: "Stride Health & Fitness Dashboard",
     categories: ["UI/UX Design", "Dashboard", "Health & Fitness"],
-    description:
-      "A dashboard concept for gym trainers: client health alerts ranked by severity, workout analytics and weekly compliance for a whole roster on one screen.",
+    description: "Helping fitness trainers understand client progress through meaningful health insights.",
+    contribution: [
+      "Dashboard UX/UI design.",
+      "Health information hierarchy.",
+      "Data visualisation.",
+      "Client monitoring experience.",
+      "Workout analytics presentation.",
+    ],
     role: "UI/UX Designer",
-    visual: "analytics",
-    palette: { from: "#2B1310", to: "#F35746", ink: "#FFE3DD" },
   },
   {
     slug: "dashboard-concept",
@@ -321,8 +343,9 @@ const baseProjects: Omit<Project, "contribution">[] = [
       year: "2023",
       tools: ["Figma", "Photoshop", "Jitter"],
       overview: [
-        "A desktop dashboard concept for an employee self-service portal: the page an employee lands on to see where they stand and start a request.",
-        "It brings together the day's first entry, loan and leave balances, absences, uncovered working hours, recent requests and every request form, with an AI assistant one click away.",
+        "An employee self-service dashboard concept designed to bring essential workplace information and employee requests into a single interface.",
+        "The home screen provides an overview of leave balances, uncovered hours, recent requests, and commonly used request forms.",
+        "The goal is to create a more organised employee experience by making frequently needed information and actions accessible from one place.",
       ],
       screens: [
         { title: "My inquiries", body: "The first entry of the day, the loan balance and the leave balance as tiles, a + tile beside them, and absences this month against this year." },
@@ -344,11 +367,15 @@ const baseProjects: Omit<Project, "contribution">[] = [
     number: "05",
     title: "Employee Self-Service Dashboard",
     categories: ["UI Design", "Dashboard", "HR"],
-    description:
-      "A concept home screen for an employee self-service portal: balances, uncovered hours, recent requests and every request form in one view.",
+    description: "Making everyday employee tasks and workplace information easier to access.",
+    contribution: [
+      "Dashboard UI design.",
+      "Information hierarchy.",
+      "Employee request interface.",
+      "Data presentation.",
+      "Interface organisation.",
+    ],
     role: "UI/UX Designer",
-    visual: "system",
-    palette: { from: "#2E2718", to: "#C9A96A", ink: "#FFF3DA" },
   },
   {
     slug: "thuna-mobile-ui",
@@ -361,8 +388,9 @@ const baseProjects: Omit<Project, "contribution">[] = [
       year: "2021",
       tools: ["Figma", "Photoshop"],
       overview: [
-        "Mobile UI for Thuna.Care, an elder-care app for families whose parents live at home: in its own words, trusted local companions who care for your parents like family, helping daily, monitoring vitals and giving you peace of mind.",
-        "The design covers two people: the elder, whose home screen is built around getting help, and the emergency responder, who takes a call from dispatch through to the family.",
+        "Thuna Care is a mobile application concept focused on supporting elderly individuals and their caregivers.",
+        "The experience explores two important interactions: a simple daily check-in and a one-tap SOS feature for the elderly user, alongside an emergency response flow for the responder.",
+        "The concept focuses on making essential actions straightforward and reducing friction during situations where clarity and accessibility matter.",
       ],
       screens: [
         { title: "Elder's home", body: "A welcome with the elder's name, age and area; a large SOS button (“Emergency help needed?”); blood pressure across the week; the next companion visit and the days it happens; and two actions, I am okay and Call attender." },
@@ -384,92 +412,22 @@ const baseProjects: Omit<Project, "contribution">[] = [
     number: "06",
     title: "Thuna Care Mobile App",
     categories: ["UI/UX Design", "Mobile", "Healthcare"],
-    description:
-      "An elder-care mobile app: a one-tap SOS and daily check-in for the elder, and an emergency dispatch flow for the responder.",
+    description: "Making everyday elder care and emergency assistance more connected.",
+    contribution: [
+      "Mobile application UX/UI.",
+      "User flow design.",
+      "Emergency interaction design.",
+      "Daily check-in experience.",
+      "Interface design.",
+    ],
     role: "UI/UX Designer",
-    visual: "tablet",
-    palette: { from: "#101C33", to: "#4F8BD6", ink: "#DCEAFF" },
   },
 ];
-
-/** The wording shown on the homepage and at the top of each project page. */
-const projectCopy: Record<string, { description: string; overview: string[]; contribution: string[] }> = {
-  "dilmon-property-dashboard": {
-    description: "Bringing real estate investment data into one clear, connected experience.",
-    overview: [
-      "Dilmon is a property management dashboard concept designed to simplify the way real estate investment portfolios are monitored and managed.",
-      "The experience brings essential investment information into a centralised interface, helping users understand portfolio value, capital structure, geographic exposure, asset performance, and associated loans.",
-      "The dashboard focuses on presenting complex financial and property information through a structured, accessible interface.",
-    ],
-    contribution: ["Dashboard interface design.", "Information hierarchy.", "Data visualisation.", "Portfolio overview experience.", "Responsive interface considerations."],
-  },
-  "kia-landing-page": {
-    description: "A digital introduction to one of Kuwait's most significant investment institutions.",
-    overview: [
-      "A landing page concept for Kuwait Investment Authority, designed to communicate the organisation's identity, history, investment structure, and institutional information through a clear digital experience.",
-      "The concept brings important information together, including its two funds, history spanning seven decades, and opportunities to engage with the organisation.",
-      "The content structure focuses on making institutional information easier to discover while maintaining a professional digital presence.",
-    ],
-    contribution: ["Website interface design.", "Content hierarchy.", "Information organisation.", "Visual design.", "Responsive layout considerations."],
-  },
-  "university-admin-dashboard": {
-    description: "Connecting the student experience with streamlined academic administration.",
-    overview: [
-      "An education platform concept designed around two connected experiences: a student-facing mobile application and an administrative dashboard.",
-      "The student application provides access to classes, credits, courses, and certificate requests. The administrative experience supports staff in reviewing and approving requests through structured workflows.",
-      "The concept also explores AI-assisted pre-checks and audit trails to support a more organised request management process.",
-    ],
-    contribution: [
-      "Student application interface design.",
-      "Administrative dashboard design.",
-      "User flow organisation.",
-      "Request management workflows.",
-      "Information architecture.",
-      "Interface consistency across platforms.",
-    ],
-  },
-  "stride-fitness-dashboard": {
-    description: "Helping fitness trainers understand client progress through meaningful health insights.",
-    overview: [
-      "Stride is a health and fitness dashboard concept designed for gym trainers and fitness coaches who need a clearer view of their clients' health information and progress.",
-      "The dashboard brings together health alerts, workout analytics, and weekly compliance information, helping trainers monitor multiple clients from a centralised workspace.",
-      "The experience prioritises clear data presentation and a structured overview of the information trainers need during their daily work.",
-    ],
-    contribution: ["Dashboard UX/UI design.", "Health information hierarchy.", "Data visualisation.", "Client monitoring experience.", "Workout analytics presentation."],
-  },
-  "dashboard-concept": {
-    description: "Making everyday employee tasks and workplace information easier to access.",
-    overview: [
-      "An employee self-service dashboard concept designed to bring essential workplace information and employee requests into a single interface.",
-      "The home screen provides an overview of leave balances, uncovered hours, recent requests, and commonly used request forms.",
-      "The goal is to create a more organised employee experience by making frequently needed information and actions accessible from one place.",
-    ],
-    contribution: ["Dashboard UI design.", "Information hierarchy.", "Employee request interface.", "Data presentation.", "Interface organisation."],
-  },
-  "thuna-mobile-ui": {
-    description: "Making everyday elder care and emergency assistance more connected.",
-    overview: [
-      "Thuna Care is a mobile application concept focused on supporting elderly individuals and their caregivers.",
-      "The experience explores two important interactions: a simple daily check-in and a one-tap SOS feature for the elderly user, alongside an emergency response flow for the responder.",
-      "The concept focuses on making essential actions straightforward and reducing friction during situations where clarity and accessibility matter.",
-    ],
-    contribution: ["Mobile application UX/UI.", "User flow design.", "Emergency interaction design.", "Daily check-in experience.", "Interface design."],
-  },
-};
-
-export const projects: Project[] = baseProjects.map((p) => {
-  const c = projectCopy[p.slug];
-  return { ...p, description: c.description, contribution: c.contribution, story: { ...p.story, overview: c.overview } };
-});
 
 /* ── Case study ─────────────────────────────────────────────── */
 
 /** A project's own page on this site. */
 export const workPath = (p: Project) => `/work/${p.slug}`;
-
-export function getProject(slug: string) {
-  return projects.find((p) => p.slug === slug);
-}
 
 /* ── Section copy ───────────────────────────────────────────── */
 

@@ -2,26 +2,33 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Logo } from "@/components/Chrome/Logo";
 import { GarageLauncher } from "@/components/Garage/Garage";
-import { useLenis, useScrollTo } from "@/components/Providers/SmoothScroll";
+import { useLenis } from "@/components/Providers/SmoothScroll";
 import { navItems, site, type SectionId } from "@/lib/content";
 import { ease } from "@/lib/motion";
+import { Logo } from "./Logo";
+import { useSectionNav } from "./useSectionNav";
+
+type Props = {
+  /** The contact email, from the Studio when set there (lib/cms.ts). */
+  email: string;
+  /** Whether anything is published on /blog; the Writing link is left out until something is. */
+  hasPosts: boolean;
+};
 
 /**
- * The reference's header: a 67px black bar with a hairline, the name on the left and the links on the
- * right. On the homepage the links scroll smoothly to their section and the current one turns white;
+ * The reference's header: a black bar `--spacing-header` tall (67px) with a hairline, the name on the left and the
+ * links on the right. On the homepage the links scroll smoothly to their section and the current one turns white;
  * on a case study they go to the homepage section. Below `md` the links move into a full-screen menu.
  */
-export function Navigation() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-  const scrollTo = useScrollTo();
+export function Navigation({ email, hasPosts }: Props) {
+  const { isHome, href, onClick: sectionClick } = useSectionNav();
   const lenis = useLenis();
   const [active, setActive] = useState<SectionId>("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [fullScreen, setFullScreen] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const firstLink = useRef<HTMLAnchorElement>(null);
 
@@ -37,14 +44,36 @@ export function Navigation() {
     return () => io.disconnect();
   }, [isHome]);
 
-  // the open menu pauses smooth scrolling, closes on Escape and hands focus back to its button
+  // the open menu pauses smooth scrolling, closes on Escape and hands focus back to its button. On phones it covers
+  // the page, so it is a modal: Tab cycles between the menu button and the menu's links, and never reaches the
+  // page hidden underneath.
   useEffect(() => {
     if (!menuOpen) return;
     const fullScreen = !window.matchMedia("(min-width: 768px)").matches;
+    setFullScreen(fullScreen);
     if (fullScreen) lenis?.stop();
     firstLink.current?.focus();
     const button = menuButton.current;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const trap = (e: KeyboardEvent) => {
+      if (!fullScreen || e.key !== "Tab" || !header.current) return;
+      const stops = [button, ...header.current.querySelectorAll<HTMLElement>("#site-menu a, #site-menu button")].filter(
+        (el): el is HTMLElement => !!el,
+      );
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey && (at === first || !header.current.contains(at))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (at === last || !header.current.contains(at))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+      else trap(e);
+    };
     // the desktop menu is a small drop-down, so a press anywhere outside the header closes it
     const onPress = (e: PointerEvent) => {
       if (!fullScreen && !(e.target as Element).closest("header")) setMenuOpen(false);
@@ -59,21 +88,15 @@ export function Navigation() {
     };
   }, [menuOpen, lenis]);
 
-  const go = (id: SectionId) => (e: React.MouseEvent) => {
-    if (!isHome) return; // the link itself navigates to /#id
-    e.preventDefault();
-    setMenuOpen(false);
-    lenis?.start();
-    scrollTo(id);
-    history.replaceState(null, "", id === "home" ? "/" : `/#${id}`);
-  };
-
-  const linkClass = (id: SectionId) =>
-    `transition-colors duration-300 hover:text-bone focus-visible:text-bone ${active === id ? "text-bone" : "text-mute"}`;
+  const go = (id: SectionId) =>
+    sectionClick(id, () => {
+      setMenuOpen(false);
+      lenis?.start();
+    });
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-[67px] border-b border-line bg-ink">
-      <nav aria-label="Primary" className="gutter mx-auto flex h-full max-w-[1920px] items-center justify-between text-[length:var(--text-ui)] leading-[1.7]">
+    <header ref={header} className="fixed inset-x-0 top-0 z-50 h-header border-b border-line bg-ink">
+      <nav aria-label="Primary" className="frame flex h-full items-center justify-between text-ui leading-[1.7]">
         <Link href="/" onClick={go("home")} aria-label={`${site.brand}, home`} className="flex items-center gap-3 text-bone">
           <Logo className="h-[22px] w-auto" />
         </Link>
@@ -98,7 +121,8 @@ export function Navigation() {
         {menuOpen && (
           <motion.div
             id="site-menu"
-            className="fixed inset-x-0 bottom-0 top-[67px] z-40 overflow-y-auto bg-ink md:absolute md:inset-x-auto md:bottom-auto md:right-[var(--gutter)] md:top-full md:overflow-visible md:border md:border-t-0 md:border-line md:px-6 md:py-5"
+            {...(fullScreen ? { role: "dialog", "aria-modal": true, "aria-label": "Menu" } : {})}
+            className="fixed inset-x-0 bottom-0 top-header z-40 overflow-y-auto bg-ink md:absolute md:inset-x-auto md:bottom-auto md:right-[var(--gutter)] md:top-full md:overflow-visible md:border md:border-t-0 md:border-line md:px-6 md:py-5"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -110,28 +134,30 @@ export function Navigation() {
                 <li key={n.id} className="border-b border-line md:border-0">
                   <Link
                     ref={i === 0 ? firstLink : undefined}
-                    href={`/#${n.id}`}
+                    href={href(n.id)}
                     onClick={go(n.id)}
                     aria-current={active === n.id ? "location" : undefined}
-                    className={`block py-5 text-[length:var(--text-h1)] leading-none tracking-[-0.033em] transition-colors duration-300 hover:text-bone focus-visible:text-bone md:py-0 md:text-[13px] md:font-bold md:uppercase md:leading-[1.35] md:tracking-[0.03em] ${active === n.id ? "text-bone" : "text-soft"}`}
+                    className={`block py-5 text-h1 leading-none tracking-[-0.033em] transition-colors duration-300 hover:text-bone focus-visible:text-bone md:py-0 md:text-[13px] md:font-bold md:uppercase md:leading-[1.35] md:tracking-[0.03em] ${active === n.id ? "text-bone" : "text-soft"}`}
                   >
                     {n.label}
                   </Link>
                 </li>
               ))}
-              {/* the blog is a page of its own, not a section to scroll to */}
-              <li className="border-b border-line md:border-0">
-                <Link
-                  href="/blog"
-                  onClick={() => { setMenuOpen(false); lenis?.start(); }}
-                  className="block py-5 text-[length:var(--text-h1)] leading-none tracking-[-0.033em] text-soft transition-colors duration-300 hover:text-bone focus-visible:text-bone md:py-0 md:text-[13px] md:font-bold md:uppercase md:leading-[1.35] md:tracking-[0.03em]"
-                >
-                  Writing
-                </Link>
-              </li>
+              {/* the blog is a page of its own, not a section to scroll to; shown once something is published */}
+              {hasPosts && (
+                <li className="border-b border-line md:border-0">
+                  <Link
+                    href="/blog"
+                    onClick={() => { setMenuOpen(false); lenis?.start(); }}
+                    className="block py-5 text-h1 leading-none tracking-[-0.033em] text-soft transition-colors duration-300 hover:text-bone focus-visible:text-bone md:py-0 md:text-[13px] md:font-bold md:uppercase md:leading-[1.35] md:tracking-[0.03em]"
+                  >
+                    Writing
+                  </Link>
+                </li>
+              )}
               <li className="md:mt-3">
-                <a href={`mailto:${site.email}`} className="block py-5 text-[length:var(--text-ui)] text-mute transition-colors duration-300 hover:text-bone md:py-0">
-                  {site.email}
+                <a href={`mailto:${email}`} className="block py-5 text-ui text-mute transition-colors duration-300 hover:text-bone md:py-0">
+                  {email}
                 </a>
               </li>
             </ul>

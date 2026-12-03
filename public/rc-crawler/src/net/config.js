@@ -1,15 +1,27 @@
 // Where the multiplayer server lives. The game is static files, so the URL comes from (first match wins):
-//   1. ?mp=wss://... on the game URL (the portfolio passes NEXT_PUBLIC_RC_MULTIPLAYER_URL this way)
+//   1. ?mp=wss://... on the game URL, honoured only when the portfolio frames the game on its own origin (it passes
+//      NEXT_PUBLIC_RC_MULTIPLAYER_URL this way) or in local development. A link straight to the game with its own
+//      ?mp= must not choose the server: that server's messages are shown in the page, so it would run on this origin.
 //   2. window.RC_CONFIG.multiplayerUrl (set by a host page before the game loads)
 //   3. ws://<this host>:2567 when the game is served from localhost (local development)
 // No URL = multiplayer is shown as unavailable; single player is unaffected either way.
 // The LiveKit voice URL is not configured here: the multiplayer server hands it out with each voice token.
+const isLocal = () => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.hostname.endsWith('.localhost');
+
+function framedBySite() {
+  try {
+    return window.top !== window.self && window.top.location.origin === location.origin;
+  } catch {
+    return false; // a cross-origin parent: not the portfolio
+  }
+}
+
 export function multiplayerUrl() {
   const q = new URLSearchParams(location.search).get('mp');
-  if (q && /^wss?:\/\//.test(q)) return q;
+  if (q && /^wss?:\/\//.test(q) && (framedBySite() || isLocal())) return q;
   const w = window.RC_CONFIG?.multiplayerUrl;
   if (w) return w;
-  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.hostname.endsWith('.localhost')) return `ws://${location.hostname}:2567`;
+  if (isLocal()) return `ws://${location.hostname}:2567`;
   return '';
 }
 

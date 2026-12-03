@@ -342,9 +342,15 @@ export class UI {
     $$('.ch-item').forEach((b) => (b.onclick = () => this.emit('challenge', b.dataset.id)));
   }
 
+  // Text only: toasts carry player names, room codes and server notices, so nothing in them is read as HTML.
   toast(title, sub) {
     const t = $('#toast');
-    t.innerHTML = title + (sub ? `<small>${sub}</small>` : '');
+    t.textContent = String(title ?? '');
+    if (sub) {
+      const small = document.createElement('small');
+      small.textContent = String(sub);
+      t.append(small);
+    }
     t.classList.add('show');
     clearTimeout(this.toastT);
     this.toastT = setTimeout(() => t.classList.remove('show'), 2400);

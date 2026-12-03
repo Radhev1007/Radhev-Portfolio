@@ -74,7 +74,6 @@ export function GarageLauncher({ className }: { className?: string }) {
         onClick={() => setOpen(true)}
         aria-label="Open my garage — drive the RC crawler"
         title="My garage"
-        data-cursor="cta"
         className={`group grid h-8 w-9 place-items-center text-bone transition-opacity duration-300 hover:opacity-100 ${className ?? ""}`}
       >
         <RcIcon />
@@ -271,7 +270,6 @@ function GameFrame({ src, onExit }: { src: string; onExit: () => void }) {
         type="button"
         onClick={() => setConfirming(true)}
         aria-label="Back to portfolio"
-        data-cursor="hover"
         className="absolute left-3 top-3 z-10 flex size-10 items-center justify-center gap-3 whitespace-nowrap border border-white/25 bg-black/60 font-medium tabular-nums text-caption uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors duration-300 hover:border-accent-strong hover:bg-accent-strong md:left-1/2 md:top-4 md:size-auto md:-translate-x-1/2 md:px-4 md:py-2"
       >
         <span aria-hidden>←</span>
@@ -299,7 +297,6 @@ function GameFrame({ src, onExit }: { src: string; onExit: () => void }) {
                 type="button"
                 autoFocus
                 onClick={keepDriving}
-                data-cursor="hover"
                 className="flex-1 border border-white/25 px-4 py-2.5 font-medium tabular-nums text-caption uppercase tracking-[0.12em] transition-colors duration-300 hover:border-white/60"
               >
                 Keep driving
@@ -307,7 +304,6 @@ function GameFrame({ src, onExit }: { src: string; onExit: () => void }) {
               <button
                 type="button"
                 onClick={onExit}
-                data-cursor="hover"
                 className="flex-1 border border-accent-strong bg-accent-strong px-4 py-2.5 font-medium tabular-nums text-caption uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-accent-strong/90"
               >
                 Leave

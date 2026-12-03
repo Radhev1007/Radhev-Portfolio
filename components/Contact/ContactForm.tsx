@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import StarBorder from "@/components/StarBorder/StarBorder";
+import StarBorder from "@/components/effects/StarBorder/StarBorder";
+import { pillClass, pillStar } from "@/components/Section/cta";
 
 type Status = { kind: "idle" | "sending" | "sent" | "error"; message?: string };
 
 const field =
-  "w-full border-0 border-b border-line bg-transparent py-3 text-[length:var(--text-ui)] leading-[1.7] text-bone outline-none transition-colors duration-300 placeholder:text-mute hover:border-line-strong focus:border-bone";
+  "w-full border-0 border-b border-line bg-transparent py-3 text-ui leading-[1.7] text-bone outline-none transition-colors duration-300 placeholder:text-mute hover:border-line-strong focus:border-bone";
 
 /**
  * Write to me from the page: name, email and message, sent to /api/contact (Resend). Errors are shown under the
@@ -37,14 +38,15 @@ export function ContactForm({ email }: { email: string }) {
 
   if (status.kind === "sent") {
     return (
-      <p role="status" className="text-[length:var(--text-ui)] leading-[1.7] text-bone">
+      <p role="status" className="text-ui leading-[1.7] text-bone">
         Thanks, your message is on its way. I&apos;ll reply soon.
       </p>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2">
+    // method="post": if the script has not loaded, a submit must not put the name, email and message in the URL
+    <form method="post" onSubmit={onSubmit} className="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2">
       <label className="flex flex-col">
         <span className="label">Name</span>
         <input name="name" required maxLength={100} autoComplete="name" className={field} />
@@ -63,22 +65,13 @@ export function ContactForm({ email }: { email: string }) {
         <input name="company" tabIndex={-1} autoComplete="off" />
       </label>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
-        <StarBorder
-          type="submit"
-          disabled={status.kind === "sending"}
-          radius={999}
-          color="var(--color-bone)"
-          backgroundColor="var(--color-ink)"
-          textColor="var(--color-bone)"
-          borderColor="var(--color-line-strong)"
-          className="group h-11 gap-2.5 !px-6 !py-0 text-[length:var(--text-ui)] !leading-none"
-        >
+        <StarBorder type="submit" disabled={status.kind === "sending"} {...pillStar} className={pillClass}>
           {status.kind === "sending" ? "Sending…" : "Send message"}
           <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
             ↗
           </span>
         </StarBorder>
-        <p role="alert" aria-live="polite" className="text-[length:var(--text-ui)] leading-[1.7] text-soft">
+        <p role="alert" className="text-ui leading-[1.7] text-soft">
           {status.kind === "error" ? status.message : ""}
         </p>
       </div>

@@ -9,32 +9,34 @@ import { experienceSection, type Role } from "@/lib/content";
  * Work experience as an accordion: each role is a row of company, title and dates; opening it shows the
  * summary and key contributions. The current role starts open, and any number can be open at once.
  */
+/** A role's identity: two roles at the same company (a promotion, a return) must open and close on their own. */
+const roleKey = (r: Role) => `${r.company}|${r.from}`;
+
 export function Experience({ experience }: { experience: Role[] }) {
-  const [open, setOpen] = useState<Set<string>>(
-    () => new Set([experience[0].company]),
-  );
-  const toggle = (company: string) =>
+  const [open, setOpen] = useState<Set<string>>(() => new Set(experience[0] ? [roleKey(experience[0])] : []));
+  const toggle = (key: string) =>
     setOpen((prev) => {
       const next = new Set(prev);
-      if (!next.delete(company)) next.add(company);
+      if (!next.delete(key)) next.add(key);
       return next;
     });
 
   return (
     <CopySection id="experience" copy={experienceSection}>
       <Reveal>
-        <ul className="border-b border-line text-[length:var(--text-ui)] leading-[1.7]">
+        <ul className="border-b border-line text-ui leading-[1.7]">
           {experience.map((r, i) => {
-            const isOpen = open.has(r.company);
+            const key = roleKey(r);
+            const isOpen = open.has(key);
             const panel = `role-${i}`;
             return (
-              <li key={r.company} className="border-t border-line">
+              <li key={key} className="border-t border-line">
                 <h4>
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panel}
-                    onClick={() => toggle(r.company)}
+                    onClick={() => toggle(key)}
                     className="group grid w-full cursor-pointer grid-cols-[1fr_auto] items-start gap-x-5 py-7 text-left sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_13rem_1rem]"
                   >
                     <span className="text-bone">{r.company}</span>

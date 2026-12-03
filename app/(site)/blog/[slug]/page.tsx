@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Arrow } from "@/components/Animations/Button";
 import { PostBody } from "@/components/Blog/PostBody";
+import { BackLink } from "@/components/Section/BackLink";
+import { Lead } from "@/components/Section/Parts";
 import { getPost, getPosts, postImage } from "@/lib/cms";
 import { site } from "@/lib/content";
+import { formatDate } from "@/lib/format";
 import { fullName } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -34,23 +35,17 @@ export default async function PostPage({ params }: Params) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
   const cover = postImage(post.cover, 2000);
-  const date = new Date(post.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <main id="main">
-      <article className="gutter mx-auto grid max-w-[1920px] grid-cols-1 gap-x-5 gap-y-8 pb-24 pt-[calc(67px+clamp(64px,12svh,120px))] lg:grid-cols-[28.5%_1fr]">
-        <Link
-          href="/blog"
-          className="label inline-flex items-center gap-2 self-start transition-colors duration-300 hover:text-bone focus-visible:text-bone"
-        >
-          <Arrow className="size-3 rotate-180" /> Writing
-        </Link>
+      <article className="frame rail gap-y-8 pb-24 pt-page-top">
+        <BackLink href="/blog">Writing</BackLink>
         <div>
           <p className="label">
-            {post.kind} · <time dateTime={post.publishedAt}>{date}</time>
+            {post.kind} · <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, "long")}</time>
           </p>
-          <h1 className="mt-3 max-w-[26ch] text-[length:var(--text-h1)] leading-[1.1] tracking-[-0.033em] text-bone">{post.title}</h1>
-          {post.excerpt && <p className="mt-3 max-w-[56ch] text-[length:var(--text-ui)] leading-[1.7] text-mute">{post.excerpt}</p>}
+          <h1 className="mt-3 max-w-[26ch] headline">{post.title}</h1>
+          {post.excerpt && <Lead className="mt-3">{post.excerpt}</Lead>}
           {cover && (
             <figure className="relative mt-10 aspect-[16/10] overflow-hidden rounded-card bg-ink-2">
               <Image src={cover} alt={post.cover?.alt || ""} fill preload sizes="(min-width: 1024px) 70vw, 100vw" className="object-cover" />

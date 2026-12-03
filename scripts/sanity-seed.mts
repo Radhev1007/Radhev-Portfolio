@@ -56,8 +56,6 @@ projects.forEach((p, i) => {
       ? { cover: { _type: "image", alt: p.imageAlt, _sanityAsset: `image@${pathToFileURL(resolve(root, "public", p.image.replace(/^\//, ""))).href}` } }
       : {}),
     story: { ...p.story, screens: keyed(p.story.screens.map((s) => ({ _type: "screen", ...s }))) },
-    visual: p.visual,
-    palette: p.palette,
   });
 });
 

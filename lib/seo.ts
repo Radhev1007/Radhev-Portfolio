@@ -1,4 +1,5 @@
-import { experience, projects, site, specialisms, workPath, type Project } from "@/lib/content";
+import type { Content } from "@/lib/cms";
+import { site, specialisms, workPath, type Project } from "@/lib/content";
 
 /**
  * Search and share copy, kept beside the content it describes.
@@ -44,8 +45,8 @@ const creativeWork = (p: Project) => ({
   genre: p.categories,
   datePublished: p.story.year,   // when it was published on Behance
   creator: { "@id": personId },
-  // the full case study on Behance is the same work
-  sameAs: p.href,
+  // the full case study on Behance is the same work (left out when the project has no Behance link)
+  ...(p.href ? { sameAs: p.href } : {}),
 });
 
 /**
@@ -53,8 +54,11 @@ const creativeWork = (p: Project) => ({
  * person it is about — role, region, current employer, skills, profiles
  * elsewhere (`sameAs`) and the selected work. Search engines use it to tie
  * the name to this site and to those profiles.
+ *
+ * It takes the content the page shows (lib/cms.ts), so what search engines
+ * read matches the page once the Studio is in use.
  */
-export function homeJsonLd() {
+export function homeJsonLd({ site: content, projects, experience }: Pick<Content, "site" | "projects" | "experience">) {
   const current = experience.find((r) => r.to === "Present");
   return {
     "@context": "https://schema.org",
@@ -85,7 +89,7 @@ export function homeJsonLd() {
         image: abs("/radhev-portrait.webp"),
         jobTitle: site.role,
         description: site.statement,
-        email: `mailto:${site.email}`,
+        email: `mailto:${content.email}`,
         address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
         ...(current ? { worksFor: { "@type": "Organization", name: current.company } } : {}),
         knowsAbout: [...specialisms.map((s) => s.title), "UI design", "UX design", "Figma", "Enterprise SaaS", "Dashboard design", "Usability testing", "Fintech"],

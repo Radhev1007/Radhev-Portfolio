@@ -44,8 +44,10 @@ a.star-border {
   cursor: pointer;
 }
 
+/* The text colour, not the track: the track is a near-black hairline (#262626 on black, about 1.4:1), so a focus
+   ring in it was close to invisible for keyboard users. */
 .star-border:focus-visible {
-  outline: 2px solid var(--star-border-track);
+  outline: 2px solid var(--star-border-text);
   outline-offset: 3px;
 }
 

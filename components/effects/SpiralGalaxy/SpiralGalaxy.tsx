@@ -64,11 +64,14 @@ export function SpiralGalaxy({ lines, narrowLines, fallback, heading, className 
   return (
     <>
       {heading}
+      {/* focusable for the arrow keys, so it shows the site's focus ring when reached by keyboard (inset: the band
+          clips anything drawn outside it); role="img" so its label is announced */}
       <canvas
         ref={canvasRef}
         tabIndex={0}
+        role="img"
         aria-label="Star field: drag or use the arrow keys to rotate the words; hover to scatter the stars."
-        className={`block h-full w-full outline-none ${className}`}
+        className={`block h-full w-full outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${className}`}
       />
     </>
   );

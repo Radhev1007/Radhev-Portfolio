@@ -12,7 +12,6 @@ import {
   site as builtInSite,
   type Project,
   type Role,
-  type VisualKind,
 } from "@/lib/content";
 
 /**
@@ -44,10 +43,9 @@ type SettingsDoc = Partial<{
   location: string;
 }>;
 
-type ProjectDoc = Partial<Omit<Project, "story" | "image" | "imageAlt" | "number" | "palette">> & {
+type ProjectDoc = Partial<Omit<Project, "story" | "image" | "imageAlt" | "number">> & {
   cover?: SanityImage;
   story?: Partial<Project["story"]>;
-  palette?: Partial<Project["palette"]>;
 };
 
 type RoleDoc = Partial<Role>;
@@ -60,12 +58,10 @@ const text = (v: string | undefined | null, fallback: string) => (v && v.trim() 
 const imageUrl = (img: SanityImage, width: number) => (img?.asset ? urlFor(img).width(width).fit("max").url() : undefined);
 
 const SETTINGS_Q = `*[_type == "siteSettings"][0]{greeting, tagline, intro, highlights[]{value, label}, resume, aboutHeadline, about, aboutClosing, contactHeadline, contactDescription, email, phone, location}`;
-const PROJECTS_Q = `*[_type == "project" && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt asc){title, "slug": slug.current, client, status, categories, description, role, contribution, href, cover, story, visual, palette}`;
+const PROJECTS_Q = `*[_type == "project" && defined(slug.current)] | order(coalesce(order, 999) asc, _createdAt asc){title, "slug": slug.current, client, status, categories, description, role, contribution, href, cover, story}`;
 const ROLES_Q = `*[_type == "role"] | order(coalesce(order, 999) asc, _createdAt desc){company, title, location, from, to, summary, points}`;
 const POSTS_Q = `*[_type == "post" && defined(slug.current) && publishedAt <= now()] | order(publishedAt desc){title, "slug": slug.current, "kind": coalesce(kind, "Article"), publishedAt, excerpt, cover}`;
 const POST_Q = `*[_type == "post" && slug.current == $slug][0]{title, "slug": slug.current, "kind": coalesce(kind, "Article"), publishedAt, excerpt, cover, body}`;
-
-const DEFAULT_PALETTE = { from: "#1a1a1a", to: "#0a0a0a", ink: "#ffffff" };
 
 function toProject(d: ProjectDoc, i: number): Project {
   const s = d.story ?? {};
@@ -94,8 +90,6 @@ function toProject(d: ProjectDoc, i: number): Project {
     },
     image: imageUrl(d.cover ?? null, 2000),
     imageAlt: d.cover?.alt || title,
-    visual: (d.visual as VisualKind) || "dashboard",
-    palette: { ...DEFAULT_PALETTE, ...(d.palette ?? {}) },
   };
 }
 

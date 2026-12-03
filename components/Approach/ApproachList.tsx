@@ -55,7 +55,7 @@ export function ApproachList({ items }: { items: readonly Item[] }) {
 
   return (
     <div onPointerMove={onMove} onPointerLeave={() => setActive(null)}>
-      <ol className="text-[length:var(--text-ui)] leading-[1.7]">
+      <ol className="text-ui leading-[1.7]">
         {items.map((it, i) => {
           const on = active === i;
           return (
