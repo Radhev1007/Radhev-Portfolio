@@ -21,7 +21,7 @@ export async function generateStaticParams() {
  */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = await getProjectBySlug((await params).slug);
-  if (!project) return {};
+  if (!project) notFound(); // the 404 page then keeps its own title
   const { seoTitle: title, seoDescription: description } = project.story;
   const url = workPath(project);
   const images = project.image
