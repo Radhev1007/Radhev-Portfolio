@@ -5,12 +5,11 @@
 @source "../components";
 @source "../lib";
 
-
-
 /* ── Design tokens ─────────────────────────────────────────────
    Measured from the reference (nickclement.com): a pure black ground, white text, three greys and one
-   raised surface. It has no accent colour, so neither does this site: hierarchy comes from the greys.
-   Typography: Host Grotesk throughout (self-hosted through next/font, see app/layout.tsx). */
+   raised surface. Hierarchy comes from the greys; the one hue is the primary, #d1fe17, kept for the brand mark and
+   the social icons' hover, so it stays a signature rather than a theme.
+   Typography: Host Grotesk throughout (self-hosted through next/font, see app/(site)/layout.tsx). */
 @theme {
   --color-ink: #000000;          /* page ground */
   --color-ink-2: #080808;        /* tile surface: client names */
@@ -18,84 +17,40 @@
   --color-bone: #ffffff;         /* primary text */
   --color-soft: #adadad;         /* secondary text: taglines, list items */
   --color-mute: #8c8c8c;         /* labels, meta (6:1 on black, so it passes AA at 14px) */
-  --color-faint: #7a7a7a;        /* decoration only: never the only carrier of meaning */
   --color-line: #1f1f1f;         /* hairline rules */
   --color-line-strong: #262626;  /* hover and focus borders */
-  --color-accent: #ffffff;       /* no hue: the active state is white */
-  --color-accent-inverse: #000000;
-  --color-accent-strong: #262626; /* filled button behind white text */
-  --color-cool: #8c8c8c;
+  --color-primary: #d1fe17;      /* the brand colour: the logo's foot, the social icons' hover (mirrored in lib/theme-config.ts) */
+  --color-accent: #ffffff;       /* no hue: the active state (and the focus ring) is white */
+  --color-accent-strong: #262626; /* filled button behind white text (the garage's controls) */
 
   --font-sans: var(--font-host-grotesk), Arial, Helvetica, sans-serif;
   --font-display: var(--font-sans);
-  --font-mono: var(--font-sans);
+
+  /* The fixed header's height (components/Navigation): `h-header`, `top-header`, and `scroll-mt-header` so a section
+     scrolled to lands just below it. `pt-page-top` is the space above a page's opening heading (blog, case study,
+     404): the header plus a breathing room that grows with the screen's height. */
+  --spacing-header: 67px;
+  --spacing-page-top: calc(var(--spacing-header) + clamp(64px, 12svh, 120px));
 
   /* Corners: square, except media, which the reference rounds by 4px. */
   --radius-card: 4px;
-  --radius-inner: 0;
-  --radius-control: 0;
-  --radius-nested: 0;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 
   /* The reference's own scale: 14px body at 1.7 (15px on phones, where 14 reads cramped), a 30px headline,
      10px chips. */
   --text-ui: 0.9375rem;
   --text-h1: 1.5rem;       /* 24 → 30 */
   --text-chip: 0.625rem;
-
-  /* Case-study scale (unchanged). Each role starts at its phone size and steps up at the breakpoints below. */
-  --text-hero: 2rem;
-  --text-display: 3rem;
-  --text-headline: 2rem;
-  --text-title: 2rem;
-  --text-subtitle: 1.5rem;
-  --text-item: 1.5rem;
-  --text-lead: 1.125rem;
-  --text-body: 1rem;
-  --text-small: 0.875rem;
+  /* The garage's small uppercase labels (components/Garage/Garage.tsx). */
   --text-caption: 0.875rem;
-  --text-micro: 0.875rem;
 }
 
-/* Type-scale steps. Unlayered, so they override the theme defaults above. */
+/* Type-scale step. Unlayered, so it overrides the theme defaults above. */
 @media (min-width: 48rem) {
   :root {
     --text-ui: 0.875rem;
     --text-h1: 1.875rem;
-    --text-display: 4rem;
-    --text-headline: 3rem;
-    --text-title: 2.5rem;
-  }
-}
-@media (min-width: 64rem) {
-  :root {
-    --text-hero: 3rem;
-    --text-display: 4.5rem;
-    --text-headline: 3.5rem;
-    --text-title: 3rem;
-    --text-subtitle: 2rem;
-    --text-item: 2rem;
-    --text-lead: 1.5rem;
-  }
-}
-@media (min-width: 80rem) {
-  :root {
-    --text-hero: 4rem;
-    --text-display: 5rem;
-    --text-headline: 4rem;
-    --text-subtitle: 2.5rem;
-  }
-}
-@media (min-width: 90rem) {
-  :root {
-    --text-hero: 4.5rem;
-  }
-}
-@media (min-width: 96rem) {
-  :root {
-    --text-headline: 4.5rem;
   }
 }
 
@@ -159,17 +114,31 @@ html.lenis body {
   overflow: clip;
 }
 
-/* Hide the native cursor only when the custom cursor is active */
-html.has-custom-cursor,
-html.has-custom-cursor * {
-  cursor: none !important;
-}
-
 /* ── Utilities ───────────────────────────────────────────────── */
 @utility gutter {
   padding-inline: var(--gutter);
 }
 
+/* The page frame: the gutter either side, centred, up to 1920px wide. */
+@utility frame {
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  max-width: 1920px;
+}
+
+/* The reference's one repeating layout: a left rail (28.5%) beside the wide column from desktop up, stacked below.
+   Row gaps and padding stay at the call site, since they differ from place to place. Naming: `rail` is this whole
+   two-column grid; "the rail" in the components' comments is its left column, where the grey label sits. */
+@utility rail {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  column-gap: calc(var(--spacing) * 5);
+  @variant lg {
+    grid-template-columns: 28.5% 1fr;
+  }
+}
+
+/* The grey rail label every section and page carries (the reference's section titles). */
 @utility label {
   font-family: var(--font-sans);
   font-size: var(--text-ui);
@@ -179,119 +148,21 @@ html.has-custom-cursor * {
   color: var(--color-mute);
 }
 
-/* ── Section rhythm ─────────────────────────────────────────────
-   Every section shares one title size, one intro style and one vertical
-   padding, so the page reads as a single system. Header → title is
-   mt-8 / md:mt-12 and title → content is mt-12 / md:mt-16 at the call site. */
-@utility section-title {
-  font-family: var(--font-display);
-  font-size: var(--text-headline);
-  /* Light, like the hero headline: every title on the site shares its voice. */
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
-
-@utility section-intro {
-  max-width: 46ch;
-  font-size: var(--text-body);   /* 16px at every size */
-  line-height: 1.625;   /* as every body paragraph (leading-relaxed) */
-  letter-spacing: -0.01em;
-  color: var(--color-mute);
-}
-
-@utility section-y {
-  padding-block: 6rem;
-  @media (min-width: 48rem) {
-    padding-block: 8rem;
-  }
-}
-
-/* Frosted chip for use ON media (project covers are always dark), so it is
-   theme-independent: dark glass + fixed off-white text. */
-@utility glass {
-  background: rgb(0 0 0 / 0.6);
-  color: #ffffff;
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgb(255 255 255 / 0.12);
-}
-
-/* The light display voice, against the regular body copy. */
-@utility font-accent {
-  font-family: var(--font-sans);
-  font-weight: 300;
-  letter-spacing: -0.03em;
-}
-
-/* Display setting: tight tracking and leading, as on the reference sites. */
-@utility font-display-tight {
-  font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
-}
-
-/* ── Section surfaces ─────────────────────────────────────────────
-   Both utilities re-declare the palette tokens on the section itself,
-   so every descendant using bg-ink / text-bone / border-line follows
-   automatically — no per-child overrides, and light mode still flips. */
-
-/* One subtle step off the page ground. */
-@utility surface-alt {
-  --color-ink: #0a0a0a;
-  --color-ink-2: #101010;
-  --color-ink-3: #1a1a1a;
-  --ill-ink: #0a0a0a;
-  --ill-surface: #101010;
-  --ill-surface2: #181818;
-  --ill-surface3: #222222;
-  background-color: var(--color-ink);
-}
-
-/* Full inversion: a cream block between the dark ones. */
-@utility surface-invert {
-  --color-ink: #ffffff;
-  --color-ink-2: #f4f4f4;
-  --color-ink-3: #e8e8e8;
-  --color-bone: #000000;
-  --color-mute: #5f5f5f;
-  --color-faint: #a3a09a;
-  --color-line: rgb(0 0 0 / 0.14);
-  --color-accent: #c62f00;
-  --color-accent-inverse: #f43c00;
-  --color-cool: #5f5f5f;
-
-  --ill-ink: #ffffff;
-  --ill-surface: #ffffff;
-  --ill-surface2: #f0f0f0;
-  --ill-surface3: #e0e0e0;
-  --ill-paper: #000000;
-  --ill-grey: #6e6e6e;
-  --ill-line: rgb(0 0 0 / 0.16);
-  --ill-faint: rgb(0 0 0 / 0.3);
-  --ill-cyan: #c62f00;
-  --ill-cyan-soft: rgb(198 47 0 / 0.08);
-
-  background-color: var(--color-ink);
+/* The headline every section, page and project card opens with: 24px on phones, 30px from tablet up. */
+@utility headline {
+  font-size: var(--text-h1);
+  line-height: 1.1;
+  letter-spacing: -0.033em;
   color: var(--color-bone);
 }
 
-@utility no-scrollbar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
+/* ── Keyframes ───────────────────────────────────────────────── */
 
-@keyframes pulse-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(2.6);
+/* Each page's entrance (app/(site)/template.tsx): only a start state, so it ends on the element's own style. */
+@keyframes page-in {
+  from {
     opacity: 0;
+    transform: translateY(10px);
   }
 }
 
@@ -306,32 +177,10 @@ html.has-custom-cursor * {
   }
 }
 
+/* The hero's tool strip. */
 @keyframes marquee {
   to {
     transform: translateX(-50%);
-  }
-}
-
-/* Loading sweep for image placeholders. */
-@keyframes shimmer {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-
-/* Indeterminate progress: a short bar that travels the track. */
-@keyframes load-bar {
-  0% {
-    transform: translateX(-100%) scaleX(0.3);
-  }
-  50% {
-    transform: translateX(40%) scaleX(0.6);
-  }
-  100% {
-    transform: translateX(110%) scaleX(0.3);
   }
 }
 

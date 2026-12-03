@@ -3,6 +3,7 @@ import { Reveal } from "@/components/Animations/Reveal";
 import { Chip, Ext } from "@/components/Section/Section";
 import { Headline, Lead, linkClass } from "@/components/Section/Parts";
 import { site, workPath, workSection, type Project } from "@/lib/content";
+// `site` here is the built-in content on purpose: profile links are not edited in the Studio
 import { ProjectImage } from "./ProjectImage";
 
 /** The profiles shown as pills under the intro, where the rest of the work lives. */
@@ -15,9 +16,9 @@ const profiles = site.socials.filter((s) => s.label === "Behance" || s.label ===
  */
 export function Projects({ projects }: { projects: Project[] }) {
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-[67px] border-t border-line">
-      <div className="gutter mx-auto grid max-w-[1920px] grid-cols-1 gap-x-5 gap-y-14 py-20 lg:grid-cols-[28.5%_1fr] lg:py-24">
-        <div className="lg:sticky lg:top-[calc(67px+40px)] lg:self-start lg:pr-8">
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-header border-t border-line">
+      <div className="frame rail gap-y-14 py-20 lg:py-24">
+        <div className="lg:sticky lg:top-[calc(var(--spacing-header)+40px)] lg:self-start lg:pr-8">
           <Reveal>
             <h2 id="work-title" className="label">
               {workSection.label}
@@ -33,7 +34,7 @@ export function Projects({ projects }: { projects: Project[] }) {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block rounded-full border border-line-strong px-4 py-2 text-[length:var(--text-ui)] leading-none text-soft transition-colors duration-300 hover:border-bone hover:text-bone focus-visible:border-bone focus-visible:text-bone"
+                    className="inline-block rounded-full border border-line-strong px-4 py-2 text-ui leading-none text-soft transition-colors duration-300 hover:border-bone hover:text-bone focus-visible:border-bone focus-visible:text-bone"
                   >
                     {s.label}
                     <Ext />
@@ -63,14 +64,21 @@ function ProjectCard({ p, first }: { p: Project; first: boolean }) {
     <Reveal>
       <article>
         <Link href={workPath(p)} aria-label={`Read the case study: ${p.title}`} className="block">
-          <ProjectImage src={p.image ?? ""} alt={p.imageAlt ?? p.title} priority={first} />
+          {/* a project from the Studio may not have a cover yet: keep the frame, without an image that has no source */}
+          {p.image ? (
+            <ProjectImage src={p.image} alt={p.imageAlt ?? p.title} priority={first} />
+          ) : (
+            <div aria-hidden className="aspect-[808/632] rounded-card bg-ink-2" />
+          )}
         </Link>
-        <div className="mt-7 flex flex-col gap-2 text-[length:var(--text-ui)] leading-[1.7]">
+        <div className="mt-7 flex flex-col gap-2 text-ui leading-[1.7]">
           <div className="flex items-start justify-between gap-5">
-            <h3 className="mb-1 max-w-[22ch] text-[length:var(--text-h1)] leading-[1.1] tracking-[-0.033em] text-bone">{p.title}</h3>
-            <span className="mt-1 shrink-0">
-              <Chip>{p.story.year}</Chip>
-            </span>
+            <h3 className="mb-1 max-w-[22ch] headline">{p.title}</h3>
+            {p.story.year && (
+              <span className="mt-1 shrink-0">
+                <Chip>{p.story.year}</Chip>
+              </span>
+            )}
           </div>
           <p className="max-w-[60ch] text-soft">{p.description}</p>
           <p className="text-mute">
@@ -93,10 +101,12 @@ function ProjectCard({ p, first }: { p: Project; first: boolean }) {
             <Link href={workPath(p)} className={linkClass}>
               Explore project
             </Link>
-            <a href={p.href} target="_blank" rel="noreferrer" className={linkClass}>
-              Behance
-              <Ext />
-            </a>
+            {p.href && (
+              <a href={p.href} target="_blank" rel="noreferrer" className={linkClass}>
+                Behance
+                <Ext />
+              </a>
+            )}
           </p>
         </div>
       </article>

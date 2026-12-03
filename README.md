@@ -1,16 +1,16 @@
 # Portfolio
 
-A minimal, flat-vector portfolio for a UI/UX designer, built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion and Lenis. There is no WebGL or 3D: every visual is crisp SVG artwork.
+The portfolio of Radhev R (www.radhev.in), built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion,
+GSAP and Lenis. Content comes from Sanity when it is connected and from `lib/content.ts` otherwise; the contact form
+sends through Resend; Vercel hosts it. A few visuals run on the GPU, all loaded only in the browser and skipped for
+touch screens or reduced motion where noted: the glass cursor and the project-cover ripple (WebGL), the dithered
+portrait (WebGL), the "Let's work together" star field (WebGPU, with a text fallback), and the RC Crawler game
+(three.js, in its own frame).
 
 ## Typography
 
-Three self-hosted families, all wired through `next/font` in `app/layout.tsx` — no external font requests at runtime:
-
-| Role | Family | Source |
-| --- | --- | --- |
-| Display (`h1`–`h3`, `font-accent`) | Cabinet Grotesk 500/700/800 | `public/fonts/cabinet-grotesk/`, Fontshare, ITF Free Font License |
-| UI and body | Geist | `next/font/google` |
-| Meta labels (`label` utility, status bar) | Geist Mono | `next/font/google` |
+One typeface, Host Grotesk, self-hosted through `next/font` in `app/(site)/layout.tsx`. Hierarchy comes from size and
+the greys in `styles/globals.css`, not from weights or other families.
 
 ## Run
 
@@ -18,9 +18,79 @@ Three self-hosted families, all wired through `next/font` in `app/layout.tsx` �
 npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
+npm run typecheck
+npm run test:game  # RC Crawler unit tests
 ```
 
 Node was installed locally at `~/.local/node` for this project. Add it to your PATH with `export PATH=$HOME/.local/node/bin:$PATH`.
+
+Settings and secrets are listed in `.env.example`; the one-time setup of Sanity, Resend and Vercel Analytics is in
+`SANITY.md`. Without them the site runs on its built-in content and the form asks visitors to email instead.
+
+## Architecture
+
+```
+app/
+  (site)/                 the public site: layout (header, footer, cursor), home, /work/[slug], /blog, 404
+  studio/                 Sanity Studio at /studio (its own root layout)
+  api/contact/            the contact form → Resend, with spam and rate guards
+  api/revalidate/         Sanity's publish webhook → refreshes the cached content
+  robots.ts, sitemap.ts
+components/
+  Navigation/             header and menu, Logo, useSectionNav (section links shared with the footer)
+  Footer/
+  Hero/                   the opening screen: Portrait, SocialLinks, ToolStrip
+  About/ Projects/ Approach/ Experience/ FloatBand/ Contact/
+                          the homepage sections, in page order
+  CaseStudy/ Blog/        the /work/[slug] page and the post body
+  Section/                shared building blocks: Section (rail-and-column section), Parts (Headline, Lead,
+                          CopySection, linkClass), BackLink, cta.ts (the CTA pill's StarBorder settings)
+  Animations/             Reveal, TextReveal, Arrow
+  Cursor/                 the glass cursor (wraps effects/FluidGlass)
+  Providers/SmoothScroll  Lenis, and scrolling to sections below the fixed header
+  Garage/                 the RC Crawler launcher and full-screen frame
+  effects/                third-party visual components, adapted: React Bits (StarBorder, SlingButton, Magnet,
+                          ScrollReveal, ScrollFloat, FluidGlass, DitherVeil, RippleDistortion) and vgpu's
+                          SpiralGalaxy. Lowercase because it is a group, not a component; site code stays outside it.
+lib/
+  content.ts              the built-in content and its types
+  cms.ts                  reads Sanity, falling back to content.ts field by field
+  seo.ts                  titles, descriptions and JSON-LD
+  format.ts               dates as the site writes them
+  motion.ts hooks.ts
+sanity/                   Sanity client, image URLs and schemas
+styles/globals.css        design tokens and the site's own utilities (below)
+public/rc-crawler/        the game (static files); multiplayer-server/ is its separately deployed server
+```
+
+### Styles
+
+Tokens live in the `@theme` block of `styles/globals.css`, so Tailwind turns each into utilities:
+
+| Token | Utilities | What it is |
+| --- | --- | --- |
+| `--color-primary` | `bg-primary`, `fill-primary`, `border-primary`… | the brand colour, #d1fe17: the logo's foot and the social icons' hover (also `PRIMARY` in `lib/theme-config.ts`, and written into `app/icon.svg`) |
+| `--text-ui`, `--text-h1`, `--text-chip` | `text-ui`, `text-h1`, `text-chip` | body (15px → 14px), headline (24px → 30px), chip sizes |
+| `--spacing-header` | `h-header`, `top-header`, `scroll-mt-header` | the fixed header's height (67px) |
+| `--spacing-page-top` | `pt-page-top` | space above a page's opening heading |
+
+Beside them, the site's own utilities name what the pages repeat:
+
+| Utility | Use |
+| --- | --- |
+| `frame` | the page frame: gutter, centred, up to 1920px |
+| `rail` | the two-column grid: a 28.5% left rail beside the wide column from desktop up |
+| `label` | the grey rail label |
+| `headline` | the headline every section, page and card opens with |
+| `gutter` | the side padding alone |
+
+Change the header's height, the frame or the column split in one place there, not in the components.
+
+### Accessibility
+
+Semantic landmarks, a skip link, visible focus rings, a keyboard-operable menu (Escape closes it; on phones it is a
+modal that keeps focus inside), and labelled images. `prefers-reduced-motion` turns off smooth scrolling, the custom
+cursor, the cover ripple and the transform animations. Without JavaScript every page still shows its content.
 
 ## RC Crawler multiplayer
 
@@ -61,48 +131,9 @@ The log model is also the logs' collision shape, so the truck climbs what you se
 All are adapted: one of each repeated part taken out and instanced, textures recompressed (the mountain forest's
 rocks and ground are one baked mesh and aren't used). The game credits them in Controls. `tools/rc-forest.mjs` rebuilds the kit from the downloaded models (usage at the top of the file).
 
-## Replacing the content
+## Editing the content
 
-All copy lives in **`lib/content.ts`**. Content is populated from the owner's CV: name, role, contact, projects, skills and about copy all live in `site`, `projects`, `skills` and `about`. The nav initials, footer and page title all follow it.
-
-| What | Where |
-| --- | --- |
-| Hero name placeholder, role, disciplines eyebrow, statement, contact email and profile links | `site` |
-| Projects (title, categories, description, role, palette, cover) | `projects` |
-| Case-study chapters | `defaultCaseStudy()`, or add real ones to `caseStudyOverrides[slug]` |
-| Process, About, Skills | the matching exports |
-
-The placeholders are the hero name, the contact email and the profile URLs in `site`.
-
-**Project images:** put a file in `public/images/projects/` and set `image: "/images/projects/<file>.jpg"` (plus `imageAlt`) on the project. Without an image, a generated interface composition is drawn instead (`components/ProjectCard/ProjectVisual.tsx`).
-
-**Case-study visuals:** `components/CaseStudy/CaseVisual.tsx` renders a placeholder for each chapter. Swap any of them for `<Image>`.
-
-## Architecture
-
-```
-app/                     routes (home, /work/[slug])
-components/
-  Navigation/            floating nav, active section, hide-on-scroll, mobile menu
-  Hero/                  editorial opening: display type + flat illustration
-  Projects/ ProjectCard/ showcase, tilt/drift hover, shared-element transition
-  DesignSystem/          "Design Beyond the Screen": pinned on tablet/desktop, tabs on mobile
-  Process/               horizontal scroll (desktop) / drawn path (mobile)
-  About/ Skills/ Contact/ Footer/
-  CaseStudy/             case-study page + chapter visuals
-  Illustrations/         flat SVG illustration set (hero, design system, contact) + palette
-  Animations/            TextReveal, Reveal, Magnetic, Parallax, Button
-  Cursor/                custom cursor
-  Providers/             Lenis smooth scroll, project transition
-lib/                     content, motion tokens, hooks
-styles/globals.css       design tokens (Tailwind @theme) and utilities
-```
-
-### Motion and visuals
-- Easing, durations and the hero entrance timeline are in `lib/motion.ts`.
-- Cursor states come from `data-cursor="view | cta | drag | hover"` (plus an optional `data-cursor-label`).
-- Illustrations share one palette (`components/Illustrations/palette.ts`): black, off-white, grey and a cyan accent, all flat fills and thin strokes.
-- Project covers are drawn in SVG. Add `image` to a project in `lib/content.ts` to use a real screenshot instead.
-
-### Accessibility
-The site has semantic landmarks, a skip link, visible focus rings, and a keyboard-operable menu (Esc closes it). Illustrations carry descriptive labels. `prefers-reduced-motion` disables smooth scroll, the custom cursor, parallax and transform animations.
+Once Sanity is connected (`SANITY.md`), edit at **/studio**: site settings (hero, about, contact details), projects,
+experience and posts. Any field left empty keeps the built-in text from **`lib/content.ts`**, which is also where the
+nav, approach, tools and section labels live. Project covers go in `public/projects/` for built-in projects, or are
+uploaded in the Studio.

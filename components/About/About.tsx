@@ -1,13 +1,12 @@
 import { Reveal } from "@/components/Animations/Reveal";
-import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
-import { CopySection } from "@/components/Section/Parts";
+import ScrollReveal from "@/components/effects/ScrollReveal/ScrollReveal";
 import { Section } from "@/components/Section/Section";
-import { ApproachList } from "./ApproachList";
-import { approach, approachSection, type SectionCopy } from "@/lib/content";
+import type { Content } from "@/lib/cms";
 
-type AboutProps = { aboutSection: SectionCopy; about: readonly string[]; aboutClosing: string };
+type Props = Pick<Content, "aboutSection" | "about" | "aboutClosing">;
 
-export function About({ aboutSection, about, aboutClosing }: AboutProps) {
+/** About: a headline that reads itself in as you scroll, the paragraphs, and a closing line. */
+export function About({ aboutSection, about, aboutClosing }: Props) {
   return (
     <Section id="about" title={aboutSection.label}>
       {/* the headline reads itself in as you scroll (React Bits' ScrollReveal, with the usage example's settings) */}
@@ -23,12 +22,12 @@ export function About({ aboutSection, about, aboutClosing }: AboutProps) {
         baseOffset={0}
         enableBlur
         blurStrength={4}
-        containerClassName="!mt-0 max-w-[28ch] text-[length:var(--text-h1)] text-bone"
-        textClassName="!text-[length:var(--text-h1)] !font-normal !leading-[1.1] tracking-[-0.033em]"
+        containerClassName="!mt-0 max-w-[28ch] text-h1 text-bone"
+        textClassName="!text-h1 !font-normal !leading-[1.1] tracking-[-0.033em]"
       >
         {aboutSection.headline}
       </ScrollReveal>
-      <div className="mt-14 flex max-w-[640px] flex-col gap-6 text-[length:var(--text-ui)] leading-[1.7] lg:mt-16">
+      <div className="mt-14 flex max-w-[640px] flex-col gap-6 text-ui leading-[1.7] lg:mt-16">
         {about.map((para, i) => (
           <Reveal key={i} delay={i * 0.05}>
             <p className={i === 0 ? "text-bone" : "text-soft"}>{para}</p>
@@ -39,13 +38,5 @@ export function About({ aboutSection, about, aboutClosing }: AboutProps) {
         </Reveal>
       </div>
     </Section>
-  );
-}
-
-export function Approach() {
-  return (
-    <CopySection id="approach" copy={approachSection}>
-      <ApproachList items={approach} />
-    </CopySection>
   );
 }

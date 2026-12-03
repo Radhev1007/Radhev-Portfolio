@@ -1,17 +1,18 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import ScrollFloat from "@/components/ScrollFloat/ScrollFloat";
-import StarBorder from "@/components/StarBorder/StarBorder";
+import ScrollFloat from "@/components/effects/ScrollFloat/ScrollFloat";
+import StarBorder from "@/components/effects/StarBorder/StarBorder";
+import { pillClass, pillStar } from "@/components/Section/cta";
+import { telHref } from "@/lib/content";
 
 /** WebGPU runs in the browser only, so the galaxy is never rendered on the server. */
-const SpiralGalaxy = dynamic(() => import("@/components/SpiralGalaxy/SpiralGalaxy").then((m) => m.SpiralGalaxy), {
+const SpiralGalaxy = dynamic(() => import("@/components/effects/SpiralGalaxy/SpiralGalaxy").then((m) => m.SpiralGalaxy), {
   ssr: false,
   loading: () => null,
 });
 
 const LINE = "Let's work together";
-const PHONE = "tel:+918089821700";
 
 /**
  * The display line before the contact section, written in stars: vgpu's Spiral Galaxy example with its stars
@@ -44,10 +45,11 @@ function Fallback() {
   );
 }
 
-export function FloatBand() {
+/** `phone` is the contact number from the content (the Studio's when set), so the call link follows it. */
+export function FloatBand({ phone }: { phone: string }) {
   return (
     <div className="relative h-[70svh] min-h-[420px] overflow-hidden border-t border-line bg-ink lg:h-[80svh]">
-      <div className="gutter mx-auto h-full max-w-[1920px] text-center">
+      <div className="frame h-full text-center">
         <SpiralGalaxy
           lines={[LINE]}
           narrowLines={["Let's work", "together"]}
@@ -57,16 +59,7 @@ export function FloatBand() {
       </div>
       {/* the call to action under the starry line, the same star-bordered pill as the hero's buttons */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[14%] z-10 flex justify-center lg:bottom-[18%]">
-        <StarBorder
-          as="a"
-          href={PHONE}
-          radius={999}
-          color="var(--color-bone)"
-          backgroundColor="var(--color-ink)"
-          textColor="var(--color-bone)"
-          borderColor="var(--color-line-strong)"
-          className="group pointer-events-auto h-11 gap-2.5 !px-6 !py-0 text-[length:var(--text-ui)] !leading-none"
-        >
+        <StarBorder as="a" href={telHref(phone)} {...pillStar} className={`${pillClass} pointer-events-auto`}>
           Let&apos;s Talk
           <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
         </StarBorder>

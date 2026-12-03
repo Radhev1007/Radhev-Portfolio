@@ -14,8 +14,8 @@ type Props = {
  */
 export function Section({ id, title, children, className = "" }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-[67px] border-t border-line">
-      <div className={`gutter mx-auto grid max-w-[1920px] grid-cols-1 gap-x-5 gap-y-8 py-20 lg:gap-y-6 lg:py-24 lg:grid-cols-[28.5%_1fr] ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-header border-t border-line">
+      <div className={`frame rail gap-y-8 py-20 lg:gap-y-6 lg:py-24 ${className}`}>
         <h2 id={`${id}-title`} className="label">
           {title}
         </h2>
@@ -28,7 +28,7 @@ export function Section({ id, title, children, className = "" }: Props) {
 /** A small grey tag, as the reference sets its project categories and external-link marks. */
 export function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-block rounded-[2px] bg-ink-3 px-1.5 py-[5px] text-[length:var(--text-chip)] font-medium leading-none tracking-[0.3px] text-mute">
+    <span className="inline-block rounded-[2px] bg-ink-3 px-1.5 py-[5px] text-chip font-medium leading-none tracking-[0.3px] text-mute">
       {children}
     </span>
   );

@@ -12,7 +12,7 @@ import {
   useMotionValueEvent,
   useReducedMotion,
   type AnimationPlaybackControls,
-} from "motion/react";
+} from "framer-motion"; // the site's one animation library: "motion/react" brought a second copy into every page
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUp02Icon } from "@hugeicons/core-free-icons";
 

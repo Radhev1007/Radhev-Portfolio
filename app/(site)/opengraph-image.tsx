@@ -1,10 +1,11 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/content";
 import { fullName } from "@/lib/seo";
+import { PRIMARY } from "@/lib/theme-config";
 
 /**
  * The card shown when the site is shared (LinkedIn, WhatsApp, X, Slack…):
- * name, role and positioning on the site's black, with the accent. Rendered
+ * name, role and positioning on the site's black, with the primary colour. Rendered
  * once at build time.
  */
 export const dynamic = "force-static";
@@ -12,7 +13,7 @@ export const alt = `${fullName} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#000000", BONE = "#ffffff", ACCENT = "#D60203", DIM = "rgba(255,255,255,0.55)";
+const INK = "#000000", BONE = "#ffffff", DIM = "rgba(255,255,255,0.55)";
 
 export default function Image() {
   const { greeting, tagline } = site.heroTitle;
@@ -21,7 +22,7 @@ export default function Image() {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: INK, color: BONE, padding: "72px 80px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 28, letterSpacing: 6, textTransform: "uppercase" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <div style={{ width: 18, height: 18, background: ACCENT }} />
+            <div style={{ width: 18, height: 18, background: PRIMARY }} />
             {fullName}
           </div>
           <div style={{ color: DIM, fontSize: 24 }}>{site.url.replace(/^https?:\/\//, "")}</div>

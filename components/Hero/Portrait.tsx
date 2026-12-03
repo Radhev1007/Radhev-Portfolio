@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 /** The WebGL dither is drawn in the browser only; the box keeps its size while it loads. */
-const DitherVeil = dynamic(() => import("@/components/DitherVeil/DitherVeil"), { ssr: false });
+const DitherVeil = dynamic(() => import("@/components/effects/DitherVeil/DitherVeil"), { ssr: false });
 
 /**
  * My portrait as a 1-bit dither (React Bits' DitherVeil). The pointer opens a full-colour window that knits

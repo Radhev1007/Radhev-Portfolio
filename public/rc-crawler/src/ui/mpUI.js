@@ -277,9 +277,9 @@ export class MpUI {
     const rows = [...st.players.entries()].sort((a, b) => a[1].joinedAt - b[1].joinedAt).map(([sid, p]) => {
       const self = sid === this.mp.room?.sessionId, v = this.voice.info(sid);
       const micIcon = v?.inVoice ? (v.mic ? ICON.mic : ICON.micOff) : '';
-      const ctl = !self && v?.inVoice ? `<button class="mp-ico ${v.muted ? 'on' : ''}" data-mute="${sid}" title="${v.muted ? 'Unmute' : 'Mute'} ${esc(p.name)}">${v.muted ? ICON.spkOff : ICON.spk}</button><input type="range" min="0" max="100" value="${Math.round(v.volume * 100)}" title="Volume" />` : '';
+      const ctl = !self && v?.inVoice ? `<button class="mp-ico ${v.muted ? 'on' : ''}" data-mute="${esc(sid)}" title="${v.muted ? 'Unmute' : 'Mute'} ${esc(p.name)}">${v.muted ? ICON.spkOff : ICON.spk}</button><input type="range" min="0" max="100" value="${Math.round(v.volume * 100)}" title="Volume" />` : '';
       const badge = live ? `<span class="mp-tag">${esc(p.status === 'spectating' ? 'next round' : p.status)}</span>` : p.host ? '<span class="mp-tag host">HOST</span>' : `<span class="mp-tag ${p.ready ? 'ok' : ''}">${p.ready ? 'READY' : 'NOT READY'}</span>`;
-      return `<li data-sid="${sid}" class="${p.connected ? '' : 'off'} ${v?.speaking ? 'talk' : ''}">
+      return `<li data-sid="${esc(sid)}" class="${p.connected ? '' : 'off'} ${v?.speaking ? 'talk' : ''}">
         <i class="mp-dot" style="background:${liveryCss(p.color)}"></i>
         <span class="mp-pn">${p.host ? `<b class="mp-crown" title="Host">${ICON.crown}</b>` : ''}${esc(p.name)}${self ? ' <em>(you)</em>' : ''}<small>SCX30 · ${esc(LIVERIES[p.color]?.[0] || '')}${p.connected ? (p.ping ? ` · ${p.ping} ms` : '') : ' · reconnecting…'}</small></span>
         <span class="mp-v ${v?.speaking ? 'talk' : ''}">${micIcon}</span>${v?.reach === 'relay' ? '<span class="mp-tag" title="No direct route to this player: voice goes through the game server">via server</span>' : v?.reach === 'failed' ? '<span class="mp-tag" title="No direct route to this player">no route</span>' : v?.reach === 'connecting' && !self ? '<span class="mp-tag">connecting</span>' : ''}${ctl}${badge}</li>`;
@@ -374,9 +374,11 @@ export class MpUI {
       if (st.phase === 'countdown') sess = info.name;
       if (st.phase === 'running') {
         const left = st.endAt ? Math.max(0, st.endAt - now) : 0;
-        const prog = st.mode === 'race' ? (me.finish ? `Finished ${ms(me.finish)}` : `Gate ${Math.max(0, me.cp + 1)}/${this.modes.course?.gates?.length || '?'}`)
-          : st.mode === 'coop' ? `Team gate ${st.team}/${this.modes.course?.gates?.length || '?'}`
-          : st.mode === 'checkpoint' ? `${me.score}/${this.modes.course?.points?.length || '?'} checkpoints`
+        // counts come from the server's course data: coerced to numbers before they reach innerHTML below
+        const gates = Number(this.modes.course?.gates?.length) || '?', points = Number(this.modes.course?.points?.length) || '?';
+        const prog = st.mode === 'race' ? (me.finish ? `Finished ${ms(me.finish)}` : `Gate ${Math.max(0, Number(me.cp) + 1)}/${gates}`)
+          : st.mode === 'coop' ? `Team gate ${Number(st.team)}/${gates}`
+          : st.mode === 'checkpoint' ? `${Number(me.score)}/${points} checkpoints`
           : st.mode === 'stunt' ? `${Math.round(me.score)} pts`
           : st.mode === 'timed' ? (me.best ? `Best ${ms(me.best)}` : 'No run yet') : '';
         sess = `${info.name}${prog ? ' · ' + prog : ''}${left ? ` · <b>${ms(left)}</b>` : ''}`;

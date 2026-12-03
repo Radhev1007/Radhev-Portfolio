@@ -166,6 +166,12 @@ export class RcRoom extends Room {
     console.log(`[${this.roomId}] disposed`);
   }
 
+  // Defining this makes Colyseus wrap every message handler and timer in try/catch. Without it, one malformed
+  // message that throws escapes to the socket and can stop the process, and with it every room on the instance.
+  onUncaughtException(error, methodName) {
+    console.error(`[${this.roomId}] ${methodName} threw:`, error?.message ?? error);
+  }
+
   dropSeat(sid) {
     const d = this.pending.get(sid);
     if (d) { this.pending.delete(sid); try { d.reject(new Error('replaced')); } catch { /* already settled */ } }
@@ -482,7 +488,9 @@ export class RcRoom extends Room {
   // Out: [sender slot u8][seq u16 LE][audio frame], only to the targeted players who are on direct voice too.
   onVoiceAudio(client, bytes) {
     const p = this.player(client);
-    if (!p || !p.voice || p.vmode !== 'p2p' || !bytes || bytes.length < 9 || bytes.length > 1200 || !this.allow(client, 'va', 60)) return;
+    // only raw bytes: a client can send any type under this name, and a string would pass the length checks
+    if (!(bytes instanceof Uint8Array)) return;
+    if (!p || !p.voice || p.vmode !== 'p2p' || bytes.length < 9 || bytes.length > 1200 || !this.allow(client, 'va', 60)) return;
     const mask = (bytes[0] | (bytes[1] << 8) | (bytes[2] << 16) | (bytes[3] << 24)) >>> 0;
     if (!mask) return;
     const out = new Uint8Array(bytes.length - 3);

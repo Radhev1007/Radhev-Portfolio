@@ -766,8 +766,10 @@ const FluidGlass = ({
       const key = [s.text, family, fill, s.fontWeight, s.fontSize, width, height].join('|');
       if (key === textState.key) return;
       textState.key = key;
-      textCanvas.width = width;
-      textCanvas.height = height;
+      // no text: a 1×1 texture, not a transparent one the size of the viewport (tens of MB with its mipmaps)
+      const empty = !s.text.trim();
+      textCanvas.width = empty ? 1 : width;
+      textCanvas.height = empty ? 1 : height;
       const ctx = textCanvas.getContext('2d');
       ctx.clearRect(0, 0, width, height);
       const lines = s.text.split('\n');

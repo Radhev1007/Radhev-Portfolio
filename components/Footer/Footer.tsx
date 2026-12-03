@@ -1,18 +1,23 @@
 "use client";
 
+import Link from "next/link";
+import { useSectionNav } from "@/components/Navigation/useSectionNav";
 import { useScrollTo } from "@/components/Providers/SmoothScroll";
-import SlingButton from "@/components/SlingButton/SlingButton";
-import { footerNav, site } from "@/lib/content";
+import SlingButton from "@/components/effects/SlingButton/SlingButton";
+import { footerNav, site, socialHref } from "@/lib/content";
 
 const link = "text-soft transition-colors duration-300 hover:text-bone focus-visible:text-bone";
 
-/** The footer: who I am, where to go on the page, how to reach me, and the way back to the top. */
-export function Footer() {
+/**
+ * The footer: who I am, where to go on the page, how to reach me, and the way back to the top. Its section links
+ * are real links to the homepage, so they work from a case study, the blog or the 404 as well as on the homepage.
+ */
+export function Footer({ email }: { email: string }) {
   const scrollTo = useScrollTo();
-  const social = (label: string) => site.socials.find((s) => s.label === label)!.href;
+  const { href, onClick } = useSectionNav();
   return (
     <footer className="border-t border-line">
-      <div className="gutter mx-auto grid max-w-[1920px] grid-cols-1 gap-x-5 gap-y-12 py-16 text-[length:var(--text-ui)] leading-[1.7] lg:gap-y-8 lg:py-10 lg:grid-cols-[28.5%_1fr]">
+      <div className="frame rail gap-y-12 py-16 text-ui leading-[1.7] lg:gap-y-8 lg:py-10">
         <div>
           <p className="text-bone">{site.brand}</p>
           <p className="text-soft">{site.role}</p>
@@ -24,16 +29,9 @@ export function Footer() {
             <ul className="mt-4 flex flex-col gap-3 lg:mt-3 lg:gap-0">
               {footerNav.map((n) => (
                 <li key={n.target}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      scrollTo(n.target);
-                      history.replaceState(null, "", window.location.pathname);
-                    }}
-                    className={link}
-                  >
+                  <Link href={href(n.target)} onClick={onClick(n.target)} className={link}>
                     {n.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -42,17 +40,17 @@ export function Footer() {
             <h2 className="label">Connect</h2>
             <ul className="mt-4 flex flex-col gap-3 lg:mt-3 lg:gap-0">
               <li>
-                <a href={`mailto:${site.email}`} className={link}>
+                <a href={`mailto:${email}`} className={link}>
                   Email
                 </a>
               </li>
               <li>
-                <a href={social("LinkedIn")} target="_blank" rel="noreferrer" className={link}>
+                <a href={socialHref("LinkedIn")} target="_blank" rel="noreferrer" className={link}>
                   LinkedIn
                 </a>
               </li>
               <li>
-                <a href={social("Behance")} target="_blank" rel="noreferrer" className={link}>
+                <a href={socialHref("Behance")} target="_blank" rel="noreferrer" className={link}>
                   Behance
                 </a>
               </li>
@@ -60,7 +58,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="gutter mx-auto grid max-w-[1920px] grid-cols-1 gap-x-5 gap-y-3 py-8 lg:items-center lg:gap-y-1 lg:py-6 text-[length:var(--text-ui)] leading-[1.7] text-mute lg:grid-cols-[28.5%_1fr]">
+      <div className="frame rail gap-y-3 py-8 lg:items-center lg:gap-y-1 lg:py-6 text-ui leading-[1.7] text-mute">
         <p>&copy; {new Date().getFullYear()} {site.brand}. All rights reserved.</p>
         {/* back to the top: React Bits' SlingButton. Tap it, or pull it back and let go. */}
         <div className="flex items-center gap-4 lg:justify-end">

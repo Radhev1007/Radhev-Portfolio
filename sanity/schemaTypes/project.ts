@@ -11,7 +11,6 @@ export const project = defineType({
   groups: [
     { name: "card", title: "Card", default: true },
     { name: "page", title: "Project page" },
-    { name: "look", title: "Look" },
   ],
   fields: [
     defineField({ name: "title", type: "string", group: "card", validation: (r) => r.required() }),
@@ -58,20 +57,6 @@ export const project = defineType({
         lines("decisions", "Design decisions"),
         defineField({ name: "scope", type: "text", rows: 2 }),
       ],
-    }),
-    defineField({
-      name: "visual",
-      type: "string",
-      group: "look",
-      initialValue: "dashboard",
-      options: { list: ["dashboard", "analytics", "web", "tablet", "system"] },
-    }),
-    defineField({
-      name: "palette",
-      type: "object",
-      group: "look",
-      description: "Colours for the card's glow, as hex codes.",
-      fields: [defineField({ name: "from", type: "string" }), defineField({ name: "to", type: "string" }), defineField({ name: "ink", type: "string" })],
     }),
   ],
   orderings: [{ title: "Order", name: "order", by: [{ field: "order", direction: "asc" }] }],

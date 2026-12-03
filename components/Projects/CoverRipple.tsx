@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useFinePointer, usePrefersReducedMotion } from "@/lib/hooks";
 
 /** The WebGL ripple is loaded only once a cover is first hovered. */
-const RippleDistortion = dynamic(() => import("@/components/RippleDistortion/RippleDistortion"), { ssr: false });
+const RippleDistortion = dynamic(() => import("@/components/effects/RippleDistortion/RippleDistortion"), { ssr: false });
 
 /**
  * A water-ripple layer over a project cover (React Bits' RippleDistortion, at the usage example's brush, strength,

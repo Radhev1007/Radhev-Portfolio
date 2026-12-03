@@ -1,4 +1,4 @@
-import { useTransform, type MotionValue, type Transition, type Variants } from "framer-motion";
+import type { Transition, Variants } from "framer-motion";
 
 /** Shared easing curves — keep motion consistent across the site. */
 export const ease = {
@@ -30,28 +30,4 @@ export const blurIn: Variants = {
   }),
 };
 
-export const stagger = (each = 0.08, delayChildren = 0): Variants => ({
-  hidden: {},
-  show: { transition: { staggerChildren: each, delayChildren } },
-});
-
 export const viewportOnce = { once: true, margin: "0px 0px -8% 0px" } as const;
-
-/**
- * Scroll-linked transform whose keyframes always span the full 0…1 input.
- * framer-motion accelerates scroll animations natively; partial ranges
- * (e.g. [0, 0.4]) don't clamp reliably there, so pad both ends explicitly.
- */
-export function useScrollRange<T extends number | string>(value: MotionValue<number>, input: number[], output: T[]) {
-  const i = [...input];
-  const o = [...output];
-  if (i[0] > 0) {
-    i.unshift(0);
-    o.unshift(o[0]);
-  }
-  if (i[i.length - 1] < 1) {
-    i.push(1);
-    o.push(o[o.length - 1]);
-  }
-  return useTransform(value, i, o);
-}

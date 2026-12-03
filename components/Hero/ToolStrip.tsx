@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Magnet from "@/components/Magnet/Magnet";
+import Magnet from "@/components/effects/Magnet/Magnet";
 import { tools } from "@/lib/content";
 import { iconPaths } from "./toolMarks";
 
@@ -35,11 +35,17 @@ export function ToolStrip() {
   const magnify = (x: number | null) => {
     const strip = stripRef.current;
     if (!strip || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    strip.querySelectorAll<HTMLElement>("[data-mag]").forEach((el) => {
+    // every position is read before any transform is written: interleaving the two made the browser recompute
+    // layout once per logo on every pointer move
+    const logos = [...strip.querySelectorAll<HTMLElement>("[data-mag]")];
+    const centres = x === null ? [] : logos.map((el) => {
+      const r = el.getBoundingClientRect();
+      return r.left + r.width / 2;
+    });
+    logos.forEach((el, i) => {
       let scale = 1;
       if (x !== null) {
-        const r = el.getBoundingClientRect();
-        const reach = Math.abs(x - (r.left + r.width / 2)) / REACH;
+        const reach = Math.abs(x - centres[i]) / REACH;
         if (reach < 1) scale = 1 + (PEAK - 1) * Math.cos((reach * Math.PI) / 2) ** 2;
       }
       el.style.transform = scale === 1 ? "" : `translateY(${(-(scale - 1) * 10).toFixed(1)}px) scale(${scale.toFixed(3)})`;
@@ -91,7 +97,7 @@ export function ToolStrip() {
         <span
           aria-hidden
           style={{ position: "fixed", left: tip.x, top: tip.y - 8, transform: "translate(-50%, -100%)" }}
-          className="pointer-events-none z-[60] whitespace-nowrap rounded-[4px] border border-line-strong bg-ink-3 px-2.5 py-1.5 text-[length:var(--text-ui)] leading-none text-bone"
+          className="pointer-events-none z-[60] whitespace-nowrap rounded-[4px] border border-line-strong bg-ink-3 px-2.5 py-1.5 text-ui leading-none text-bone"
         >
           {tip.name}
         </span>
