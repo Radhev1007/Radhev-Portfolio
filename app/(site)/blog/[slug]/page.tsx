@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = await getPost((await params).slug);
-  if (!post) return {};
+  if (!post) notFound(); // the 404 page then keeps its own title
   const url = `/blog/${post.slug}`;
   const cover = postImage(post.cover, 1200);
   const images = cover ? [{ url: cover, alt: post.cover?.alt || post.title }] : undefined;
