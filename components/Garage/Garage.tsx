@@ -274,7 +274,9 @@ function GameFrame({ src, onExit }: { src: string; onExit: () => void }) {
       >
         <span aria-hidden>←</span>
         <span className="hidden md:inline">Back to portfolio</span>
-        <span aria-hidden className="hidden border border-white/30 px-1.5 text-white/70 md:inline">Esc</span>
+        <span aria-hidden className="hidden border border-white/30 px-1.5 text-white/70 md:inline">
+          Esc
+        </span>
       </button>
       {confirming && (
         <div className="absolute inset-0 z-20 grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onClick={keepDriving}>

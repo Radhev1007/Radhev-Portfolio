@@ -24,9 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!project) notFound(); // the 404 page then keeps its own title
   const { seoTitle: title, seoDescription: description } = project.story;
   const url = workPath(project);
-  const images = project.image
-    ? [{ url: project.image, width: 1400, height: 1095, alt: project.imageAlt ?? project.title }]
-    : undefined;
+  const images = project.image ? [{ url: project.image, width: 1400, height: 1095, alt: project.imageAlt ?? project.title }] : undefined;
   return {
     title,
     description,

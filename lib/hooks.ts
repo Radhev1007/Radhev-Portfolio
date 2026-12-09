@@ -1,5 +1,6 @@
 "use client";
 
+// Small shared React hooks: media queries and the reduced-motion setting.
 import { useSyncExternalStore } from "react";
 import { useReducedMotion } from "framer-motion";
 

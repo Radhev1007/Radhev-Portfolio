@@ -20,13 +20,22 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) notFound(); // the 404 page then keeps its own title
   const url = `/blog/${post.slug}`;
-  const cover = postImage(post.cover, 1200);
+  const cover = postImage(post.cover);
   const images = cover ? [{ url: cover, alt: post.cover?.alt || post.title }] : undefined;
   return {
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: url },
-    openGraph: { type: "article", url, siteName: fullName, title: post.title, description: post.excerpt, publishedTime: post.publishedAt, authors: [site.url], images },
+    openGraph: {
+      type: "article",
+      url,
+      siteName: fullName,
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.publishedAt,
+      authors: [site.url],
+      images,
+    },
     twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images },
   };
 }
@@ -34,7 +43,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function PostPage({ params }: Params) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
-  const cover = postImage(post.cover, 2000);
+  const cover = postImage(post.cover);
 
   return (
     <main id="main">
@@ -48,7 +57,14 @@ export default async function PostPage({ params }: Params) {
           {post.excerpt && <Lead className="mt-3">{post.excerpt}</Lead>}
           {cover && (
             <figure className="relative mt-10 aspect-[16/10] overflow-hidden rounded-card bg-ink-2">
-              <Image src={cover} alt={post.cover?.alt || ""} fill preload sizes="(min-width: 1024px) 70vw, 100vw" className="object-cover" />
+              <Image
+                src={cover}
+                alt={post.cover?.alt || ""}
+                fill
+                preload
+                sizes="(min-width: 1024px) 70vw, 100vw"
+                className="object-cover"
+              />
             </figure>
           )}
           <div className="mt-12 max-w-[68ch]">

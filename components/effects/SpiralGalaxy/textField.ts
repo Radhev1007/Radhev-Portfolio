@@ -5,16 +5,7 @@
 // pixel of it. Its layers are `isStatic`: the stars hold their place (no stroke flow, no core spin), so the
 // example's converging intro gathers them out of the sky and settles them into the letters.
 
-import {
-  STAR_FLOATS,
-  mulberry32,
-  paletteColor,
-  PALETTE,
-  repelMass,
-  writeStar,
-  type LayerInfo,
-  type StarField,
-} from './field';
+import { STAR_FLOATS, mulberry32, paletteColor, PALETTE, repelMass, writeStar, type LayerInfo, type StarField } from "./field";
 
 export interface TextFieldOptions {
   /** Lines of text, drawn centred one under the other. */
@@ -42,23 +33,23 @@ const FONT_PX = 220;
 
 /** Inked pixels of the text, as [x, y] in canvas pixels, plus the drawn block's size. */
 function rasterize(lines: readonly string[], font: string) {
-  const probe = document.createElement('canvas').getContext('2d');
-  if (!probe) throw new Error('Spiral Galaxy text needs a 2D canvas');
+  const probe = document.createElement("canvas").getContext("2d");
+  if (!probe) throw new Error("Spiral Galaxy text needs a 2D canvas");
   probe.font = font;
   const lineHeight = FONT_PX * 1.08;
   const widths = lines.map((line) => probe.measureText(line).width);
   const width = Math.ceil(Math.max(...widths)) + 8;
   const height = Math.ceil(lineHeight * lines.length) + 8;
 
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  if (!ctx) throw new Error('Spiral Galaxy text needs a 2D canvas');
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("Spiral Galaxy text needs a 2D canvas");
   ctx.font = font;
-  ctx.fillStyle = '#fff';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  ctx.fillStyle = "#fff";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
   lines.forEach((line, i) => ctx.fillText(line, width / 2, 4 + lineHeight * (i + 0.5)));
 
   const alpha = ctx.getImageData(0, 0, width, height).data;
@@ -68,7 +59,7 @@ function rasterize(lines: readonly string[], font: string) {
       if (alpha[(y * width + x) * 4 + 3]! > 140) inked.push(x, y);
     }
   }
-  if (inked.length === 0) throw new Error('Spiral Galaxy text drew no pixels');
+  if (inked.length === 0) throw new Error("Spiral Galaxy text drew no pixels");
   return { inked, width, height };
 }
 

@@ -1,3 +1,4 @@
+// Next.js settings: the normal build and the static export, image options, and the shader loader.
 import type { NextConfig } from "next";
 import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 
@@ -23,12 +24,6 @@ import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 const STATIC = process.env.STATIC_EXPORT === "1";
 
 /**
- * The image optimiser only fetches this project's own Sanity images. Allowing all of cdn.sanity.io would let anyone
- * run images from their own Sanity project through this site's optimiser.
- */
-const SANITY_PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-
-/**
  * Sent with every response. Kept to what cannot break the site: no full Content-Security-Policy yet (Vercel
  * Analytics, the Studio and the inline JSON-LD would each need allowing), only `frame-ancestors`, so no other site
  * can frame these pages. The game frame needs the microphone (voice chat), full screen and gamepads on this origin.
@@ -38,7 +33,10 @@ const SECURITY_HEADERS = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
-  { key: "Permissions-Policy", value: "camera=(), geolocation=(), payment=(), usb=(), microphone=(self), fullscreen=(self), gamepad=(self)" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), geolocation=(), payment=(), usb=(), microphone=(self), fullscreen=(self), gamepad=(self)",
+  },
 ];
 
 const nextConfig: NextConfig = {
@@ -55,10 +53,6 @@ const nextConfig: NextConfig = {
         images: {
           formats: ["image/avif" as const, "image/webp" as const],
           qualities: [75, 90],
-          // pictures uploaded in Sanity Studio (project covers, post images), from this project only
-          remotePatterns: SANITY_PROJECT_ID
-            ? [{ protocol: "https" as const, hostname: "cdn.sanity.io", pathname: `/images/${SANITY_PROJECT_ID}/**` }]
-            : [],
         },
         // a static export has no server to send headers; the host's own settings apply there
         async headers() {

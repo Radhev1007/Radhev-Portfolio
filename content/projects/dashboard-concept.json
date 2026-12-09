@@ -1,0 +1,70 @@
+{
+  "title": "Employee Self-Service Dashboard",
+  "order": 5,
+  "client": "",
+  "status": "Concept",
+  "categories": [
+    "UI Design",
+    "Dashboard",
+    "HR"
+  ],
+  "description": "Making everyday employee tasks and workplace information easier to access.",
+  "role": "UI/UX Designer",
+  "contribution": [
+    "Dashboard UI design.",
+    "Information hierarchy.",
+    "Employee request interface.",
+    "Data presentation.",
+    "Interface organisation."
+  ],
+  "href": "https://www.behance.net/gallery/164544999/Dashboard-Concept",
+  "cover": "/projects/dashboard-concept/dashboard-concept.jpg",
+  "coverAlt": "Employee self-service dashboard: loan and leave balances, an uncovered-hours gauge, recent requests and request forms",
+  "story": {
+    "seoTitle": "Employee Self-Service Dashboard — UI Concept",
+    "seoDescription": "Employee self-service dashboard concept by Radhev R: leave and loan balances, uncovered hours, requests and forms on one desktop screen, designed in Figma.",
+    "published": "Feb 2023",
+    "year": "2023",
+    "tools": [
+      "Figma",
+      "Photoshop",
+      "Jitter"
+    ],
+    "overview": [
+      "An employee self-service dashboard concept designed to bring essential workplace information and employee requests into a single interface.",
+      "The home screen provides an overview of leave balances, uncovered hours, recent requests, and commonly used request forms.",
+      "The goal is to create a more organised employee experience by making frequently needed information and actions accessible from one place."
+    ],
+    "screens": [
+      {
+        "title": "My inquiries",
+        "body": "The first entry of the day, the loan balance and the leave balance as tiles, a + tile beside them, and absences this month against this year."
+      },
+      {
+        "title": "Uncovered hours",
+        "body": "A gauge of uncovered hours against net uncovered hours."
+      },
+      {
+        "title": "My last requests",
+        "body": "Recent requests, such as leave return, with their dates and Pending status, paged."
+      },
+      {
+        "title": "All request forms",
+        "body": "Every form in one list: leave encashment, a medical insurance card, an exceptional promotion study, a family visit request."
+      },
+      {
+        "title": "Loan balance inquiry",
+        "body": "Loan amount against the amount paid so far, as a chart."
+      },
+      {
+        "title": "Navigation",
+        "body": "Home, Delegation, Requests and Sanad across the top, and AI Assistance in the greeting row."
+      }
+    ],
+    "decisions": [
+      "The balances people check most sit first, as large figures, above the requests and forms.",
+      "Requests already made and forms to start one sit side by side, so checking a request and making a new one happen on the same screen."
+    ],
+    "scope": "A self-initiated concept, published on Behance."
+  }
+}

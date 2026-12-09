@@ -2,7 +2,7 @@
 // per-stroke lag, flow along the strokes, and the pointer-repel input the
 // compute pass consumes. Pure TypeScript with no DOM or GPU dependencies.
 
-import { LAYER_FLOATS, type StarField } from './field';
+import { LAYER_FLOATS, type StarField } from "./field";
 
 /** Seconds a repelled star takes to coast back; matches simulate.wgsl. */
 export const SETTLE_SECONDS = 6;

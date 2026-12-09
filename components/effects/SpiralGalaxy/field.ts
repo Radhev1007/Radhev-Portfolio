@@ -121,7 +121,7 @@ function strokePoint(segments: readonly CubicSegment[], t: number, out: [number,
   return out;
 }
 /** sRGB palette; converted to linear when written into the star buffer. */
-export const PALETTE = ['#6DCBF4', '#7AB1FE', '#F87915', '#FA994C', '#F5F6FB'] as const;
+export const PALETTE = ["#6DCBF4", "#7AB1FE", "#F87915", "#FA994C", "#F5F6FB"] as const;
 /** Palette seed of each stroke's hero star, so every flare source has its own tint. */
 const HERO_COLOR_SEEDS = [0.08, 0.58, 0.22, 0.68, 0.44];
 
@@ -202,18 +202,14 @@ function srgbToLinear(channel: number): number {
 }
 
 function parseColor(hex: string): [number, number, number] {
-  const value = Number.parseInt(hex.replace('#', ''), 16);
-  return [
-    srgbToLinear(((value >> 16) & 255) / 255),
-    srgbToLinear(((value >> 8) & 255) / 255),
-    srgbToLinear((value & 255) / 255),
-  ];
+  const value = Number.parseInt(hex.replace("#", ""), 16);
+  return [srgbToLinear(((value >> 16) & 255) / 255), srgbToLinear(((value >> 8) & 255) / 255), srgbToLinear((value & 255) / 255)];
 }
 
 /** Palette bands are 36 / 16 / 12 / 10 / 26 percent of the seed range. */
 export function paletteColor(seed: number, palette: readonly string[] = PALETTE): [number, number, number] {
   const index = seed < 0.36 ? 0 : seed < 0.52 ? 1 : seed < 0.64 ? 2 : seed < 0.74 ? 3 : 4;
-  return parseColor(palette[index] ?? palette[palette.length - 1] ?? '#ffffff');
+  return parseColor(palette[index] ?? palette[palette.length - 1] ?? "#ffffff");
 }
 
 /** Heavier stars resist the pointer more; matches the star size range 1–14 px. */

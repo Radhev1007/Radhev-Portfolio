@@ -1,7 +1,7 @@
 // DOM glue: dragging rotates the field, hovering feeds the repel simulation,
 // arrow keys nudge the rotation, releasing lets it spring back.
 
-import type { Animation } from './animation';
+import type { Animation } from "./animation";
 
 const DRAG_RADIANS_PER_PIXEL = 0.005;
 const KEY_STEP = 0.08;
@@ -11,22 +11,19 @@ export interface FieldInput {
 }
 
 function isMouseLike(event: PointerEvent): boolean {
-  return event.isPrimary && (event.pointerType === 'mouse' || event.pointerType === 'pen');
+  return event.isPrimary && (event.pointerType === "mouse" || event.pointerType === "pen");
 }
 
 export function installFieldInput(canvas: HTMLCanvasElement, animation: Animation): FieldInput {
   let drag: { id: number; x: number; y: number } | undefined;
   const previousTouchAction = canvas.style.touchAction;
   // Portfolio change: vertical swipes keep scrolling the page on touch screens; sideways drags rotate the field.
-  canvas.style.touchAction = 'pan-y';
+  canvas.style.touchAction = "pan-y";
 
   const pointerNdc = (event: { clientX: number; clientY: number }): [number, number] | undefined => {
     const rect = canvas.getBoundingClientRect();
     if (!(rect.width > 0) || !(rect.height > 0)) return undefined;
-    return [
-      ((event.clientX - rect.left) / rect.width) * 2 - 1,
-      1 - ((event.clientY - rect.top) / rect.height) * 2,
-    ];
+    return [((event.clientX - rect.left) / rect.width) * 2 - 1, 1 - ((event.clientY - rect.top) / rect.height) * 2];
   };
 
   const down = (event: PointerEvent) => {
@@ -45,10 +42,7 @@ export function installFieldInput(canvas: HTMLCanvasElement, animation: Animatio
     if (!event.isPrimary) return;
     if (drag) {
       if (event.pointerId !== drag.id) return;
-      animation.rotate(
-        (event.clientY - drag.y) * DRAG_RADIANS_PER_PIXEL,
-        (event.clientX - drag.x) * DRAG_RADIANS_PER_PIXEL,
-      );
+      animation.rotate((event.clientY - drag.y) * DRAG_RADIANS_PER_PIXEL, (event.clientX - drag.x) * DRAG_RADIANS_PER_PIXEL);
       drag.x = event.clientX;
       drag.y = event.clientY;
       const ndc = pointerNdc(event);
@@ -77,18 +71,22 @@ export function installFieldInput(canvas: HTMLCanvasElement, animation: Animatio
 
   const keydown = (event: KeyboardEvent) => {
     const step =
-      event.key === 'ArrowDown' ? [KEY_STEP, 0]
-      : event.key === 'ArrowUp' ? [-KEY_STEP, 0]
-      : event.key === 'ArrowRight' ? [0, KEY_STEP]
-      : event.key === 'ArrowLeft' ? [0, -KEY_STEP]
-      : undefined;
+      event.key === "ArrowDown"
+        ? [KEY_STEP, 0]
+        : event.key === "ArrowUp"
+          ? [-KEY_STEP, 0]
+          : event.key === "ArrowRight"
+            ? [0, KEY_STEP]
+            : event.key === "ArrowLeft"
+              ? [0, -KEY_STEP]
+              : undefined;
     if (!step) return;
     event.preventDefault();
     animation.rotate(step[0]!, step[1]!);
   };
 
   const keyup = (event: KeyboardEvent) => {
-    if (event.key.startsWith('Arrow')) animation.release();
+    if (event.key.startsWith("Arrow")) animation.release();
   };
 
   const blur = () => {
@@ -97,25 +95,25 @@ export function installFieldInput(canvas: HTMLCanvasElement, animation: Animatio
     animation.release();
   };
 
-  canvas.addEventListener('pointerdown', down);
-  canvas.addEventListener('pointermove', move);
-  canvas.addEventListener('pointerup', finish);
-  canvas.addEventListener('pointercancel', finish);
-  canvas.addEventListener('pointerleave', leave);
-  canvas.addEventListener('keydown', keydown);
-  canvas.addEventListener('keyup', keyup);
-  canvas.addEventListener('blur', blur);
+  canvas.addEventListener("pointerdown", down);
+  canvas.addEventListener("pointermove", move);
+  canvas.addEventListener("pointerup", finish);
+  canvas.addEventListener("pointercancel", finish);
+  canvas.addEventListener("pointerleave", leave);
+  canvas.addEventListener("keydown", keydown);
+  canvas.addEventListener("keyup", keyup);
+  canvas.addEventListener("blur", blur);
 
   return {
     dispose() {
-      canvas.removeEventListener('pointerdown', down);
-      canvas.removeEventListener('pointermove', move);
-      canvas.removeEventListener('pointerup', finish);
-      canvas.removeEventListener('pointercancel', finish);
-      canvas.removeEventListener('pointerleave', leave);
-      canvas.removeEventListener('keydown', keydown);
-      canvas.removeEventListener('keyup', keyup);
-      canvas.removeEventListener('blur', blur);
+      canvas.removeEventListener("pointerdown", down);
+      canvas.removeEventListener("pointermove", move);
+      canvas.removeEventListener("pointerup", finish);
+      canvas.removeEventListener("pointercancel", finish);
+      canvas.removeEventListener("pointerleave", leave);
+      canvas.removeEventListener("keydown", keydown);
+      canvas.removeEventListener("keyup", keyup);
+      canvas.removeEventListener("blur", blur);
       if (drag !== undefined && canvas.hasPointerCapture?.(drag.id)) canvas.releasePointerCapture(drag.id);
       drag = undefined;
       canvas.style.touchAction = previousTouchAction;

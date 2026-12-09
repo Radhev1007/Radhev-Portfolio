@@ -1,7 +1,7 @@
 # Portfolio
 
 The portfolio of Radhev R (www.radhev.in), built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion,
-GSAP and Lenis. Content comes from Sanity when it is connected and from `lib/content.ts` otherwise; the contact form
+GSAP and Lenis. Content is edited in an admin at /keystatic (Keystatic, saved as files in `content/`) with `lib/content.ts` as the fallback; the contact form
 sends through Resend; Vercel hosts it. A few visuals run on the GPU, all loaded only in the browser and skipped for
 touch screens or reduced motion where noted: the glass cursor and the project-cover ripple (WebGL), the dithered
 portrait (WebGL), the "Let's work together" star field (WebGPU, with a text fallback), and the RC Crawler game
@@ -19,22 +19,35 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
 npm run typecheck
+npm run lint        # ESLint (eslint-config-next)
+npm run format      # Prettier: rewrites files; format:check only reports
 npm run test:game  # RC Crawler unit tests
 ```
 
 Node was installed locally at `~/.local/node` for this project. Add it to your PATH with `export PATH=$HOME/.local/node/bin:$PATH`.
 
-Settings and secrets are listed in `.env.example`; the one-time setup of Sanity, Resend and Vercel Analytics is in
-`SANITY.md`. Without them the site runs on its built-in content and the form asks visitors to email instead.
+Settings and secrets are listed in `.env.example`; the admin is explained in
+`CMS.md`. Without Resend the form asks visitors to email instead.
+
+## Code conventions
+
+One style, enforced by tools: `.prettierrc.json` (formatting: double quotes, semicolons, 140 columns, trailing commas),
+`.editorconfig` (2 spaces, LF) and `eslint.config.mjs`. Run `npm run format` and `npm run lint` before committing.
+
+- TypeScript everywhere in the site (`.ts`, `.tsx`); no plain JavaScript under `app/`, `components/` or `lib/`.
+- Imports use the `@/` alias (`@/lib/cms`), not `../..` paths.
+- Components are PascalCase files with named exports (`export function Hero`); the effects in `components/effects/` are the
+  exception and use a default export, as they are loaded with `dynamic()`. Next.js route files (`page`, `layout`, `route`) use default exports.
+- Other modules (`lib/`, helpers beside components) are camelCase: `themeConfig.ts`, `toolMarks.ts`, `useSectionNav.ts`.
+- Colours, spacing and type come from the tokens in `styles/globals.css`, not literals.
 
 ## Architecture
 
 ```
 app/
   (site)/                 the public site: layout (header, footer, cursor), home, /work/[slug], /blog, 404
-  studio/                 Sanity Studio at /studio (its own root layout)
+  keystatic/              the admin at /keystatic (its own root layout); api/keystatic/ saves and signs in
   api/contact/            the contact form → Resend, with spam and rate guards
-  api/revalidate/         Sanity's publish webhook → refreshes the cached content
   robots.ts, sitemap.ts
 components/
   Navigation/             header and menu, Logo, useSectionNav (section links shared with the footer)
@@ -54,11 +67,12 @@ components/
                           SpiralGalaxy. Lowercase because it is a group, not a component; site code stays outside it.
 lib/
   content.ts              the built-in content and its types
-  cms.ts                  reads Sanity, falling back to content.ts field by field
+  cms.ts                  reads content/ (the admin's files), falling back to content.ts field by field
+  keystaticMode.ts        where the admin saves: local files, or GitHub on the live site
   seo.ts                  titles, descriptions and JSON-LD
   format.ts               dates as the site writes them
   motion.ts hooks.ts
-sanity/                   Sanity client, image URLs and schemas
+content/                  what the admin edits: settings, projects, experience, posts (keystatic.config.tsx defines the forms)
 styles/globals.css        design tokens and the site's own utilities (below)
 public/rc-crawler/        the game (static files); multiplayer-server/ is its separately deployed server
 ```
@@ -69,7 +83,7 @@ Tokens live in the `@theme` block of `styles/globals.css`, so Tailwind turns eac
 
 | Token | Utilities | What it is |
 | --- | --- | --- |
-| `--color-primary` | `bg-primary`, `fill-primary`, `border-primary`… | the brand colour, #d1fe17: the logo's foot and the social icons' hover (also `PRIMARY` in `lib/theme-config.ts`, and written into `app/icon.svg`) |
+| `--color-primary` | `bg-primary`, `fill-primary`, `border-primary`… | the brand colour, #d1fe17: the logo's foot and the social icons' hover (also `PRIMARY` in `lib/themeConfig.ts`, and written into `app/icon.svg`) |
 | `--text-ui`, `--text-h1`, `--text-chip` | `text-ui`, `text-h1`, `text-chip` | body (15px → 14px), headline (24px → 30px), chip sizes |
 | `--spacing-header` | `h-header`, `top-header`, `scroll-mt-header` | the fixed header's height (67px) |
 | `--spacing-page-top` | `pt-page-top` | space above a page's opening heading |
@@ -133,7 +147,6 @@ rocks and ground are one baked mesh and aren't used). The game credits them in C
 
 ## Editing the content
 
-Once Sanity is connected (`SANITY.md`), edit at **/studio**: site settings (hero, about, contact details), projects,
-experience and posts. Any field left empty keeps the built-in text from **`lib/content.ts`**, which is also where the
-nav, approach, tools and section labels live. Project covers go in `public/projects/` for built-in projects, or are
-uploaded in the Studio.
+Run `npm run dev`, open **/keystatic**, and edit site settings (hero, about, contact details), projects, experience and
+posts; each save writes a file in `content/`. Any field left empty keeps the built-in text from **`lib/content.ts`**, which is also
+where the nav, approach, tools and section labels live. Project covers are uploaded in the admin. Full guide: `CMS.md`.

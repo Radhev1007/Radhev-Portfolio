@@ -91,7 +91,9 @@
 }
 
 .sling-button__pad:focus-visible .sling-button__face {
-  box-shadow: 0 0 0 2px var(--sl-well), 0 0 0 4px var(--sl-accent);
+  box-shadow:
+    0 0 0 2px var(--sl-well),
+    0 0 0 4px var(--sl-accent);
 }
 
 .sling-button__pad::after {

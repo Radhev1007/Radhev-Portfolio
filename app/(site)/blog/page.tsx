@@ -25,15 +25,13 @@ export default async function BlogPage() {
       <section className="frame rail gap-y-8 pb-24 pt-page-top">
         <h1 className="label">Writing</h1>
         <div>
-          <p className="max-w-[28ch] headline">
-            Notes on design, process and the work behind the work.
-          </p>
+          <p className="max-w-[28ch] headline">Notes on design, process and the work behind the work.</p>
           {posts.length === 0 ? (
             <Lead className="mt-12">Nothing published yet. Check back soon.</Lead>
           ) : (
             <ul className="mt-14 border-b border-line text-ui leading-[1.7]">
               {posts.map((p) => {
-                const cover = postImage(p.cover, 640);
+                const cover = postImage(p.cover);
                 return (
                   <li key={p.slug} className="border-t border-line">
                     <Link

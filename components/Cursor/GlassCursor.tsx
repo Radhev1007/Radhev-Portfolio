@@ -23,16 +23,7 @@ export function GlassCursor() {
     <div aria-hidden className="pointer-events-none fixed inset-0 z-40">
       {/* spin 0: the lens shape never turns, so the component's default spin only kept it redrawing every frame.
           morphOnClick off: by default each click turned the cursor into the next shape (blob, cube, torus…). */}
-      <FluidGlass
-        text=""
-        shape="lens"
-        size={80}
-        refraction={1}
-        dispersion={0.35}
-        interaction="follow"
-        spin={0}
-        morphOnClick={false}
-      />
+      <FluidGlass text="" shape="lens" size={80} refraction={1} dispersion={0.35} interaction="follow" spin={0} morphOnClick={false} />
     </div>
   );
 }

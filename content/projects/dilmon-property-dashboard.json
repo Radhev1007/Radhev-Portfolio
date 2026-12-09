@@ -1,0 +1,70 @@
+{
+  "title": "Dilmon Property Management Dashboard",
+  "order": 1,
+  "client": "Dilmon",
+  "status": "project",
+  "categories": [
+    "UI/UX Design",
+    "Dashboard",
+    "Real Estate"
+  ],
+  "description": "Bringing real estate investment data into one clear, connected experience.",
+  "role": "UI/UX Designer",
+  "contribution": [
+    "Dashboard interface design.",
+    "Information hierarchy.",
+    "Data visualisation.",
+    "Portfolio overview experience.",
+    "Responsive interface considerations."
+  ],
+  "href": "https://www.behance.net/gallery/257441355/Dilmon-Property-management-Admin-Dashboard",
+  "cover": "/projects/dilmon-property-dashboard/cover.jpg",
+  "coverAlt": "Dilmon property dashboard on a tablet: portfolio value, debt and equity cards, portfolio allocation, capital structure, a performance snapshot and a geographic exposure map",
+  "story": {
+    "seoTitle": "Dilmon Property Management Dashboard — UI/UX",
+    "seoDescription": "Property portfolio dashboard by Radhev R: portfolio value, capital structure, geographic exposure and each asset's loans on a tablet admin app, in Figma.",
+    "published": "Oct 2026",
+    "year": "2026",
+    "tools": [
+      "Figma"
+    ],
+    "overview": [
+      "Dilmon is a property management dashboard concept designed to simplify the way real estate investment portfolios are monitored and managed.",
+      "The experience brings essential investment information into a centralised interface, helping users understand portfolio value, capital structure, geographic exposure, asset performance, and associated loans.",
+      "The dashboard focuses on presenting complex financial and property information through a structured, accessible interface."
+    ],
+    "screens": [
+      {
+        "title": "Overview",
+        "body": "Four insight cards, portfolio value, debt outstanding, equity value and number of assets, over portfolio allocation by sector, capital structure, a revenue, EBITDA and NOI snapshot, and a world map of geographic exposure."
+      },
+      {
+        "title": "Filters",
+        "body": "Asset class, portfolio, region and currency across the top of the overview and the explorer, with a search by asset in the header."
+      },
+      {
+        "title": "Portfolio explorer",
+        "body": "Every asset as a row, with its value, debt, equity, occupancy and LTV, country, type and status, beside a filter panel for asset type, status, performance against budget, financing and documents."
+      },
+      {
+        "title": "Asset detail",
+        "body": "One asset, Claridge's in the example: its value, debt, equity, LTV and acquisition date, and a performance chart that switches between revenue, EBITDA, NOI, occupancy, ADR, RevPAR and valuation, with its documents and financing a click away."
+      },
+      {
+        "title": "Capital structure",
+        "body": "The asset's loan facilities in a sortable table: lender, type, currency, balance, limit, interest, maturity and LTV, with upcoming maturities picked out in the accent colour."
+      },
+      {
+        "title": "Geographic context",
+        "body": "A map of where the asset sits, with its region, country, city and coordinates."
+      }
+    ],
+    "decisions": [
+      "The overview runs from the portfolio's totals to its make-up to where it is, so each section answers the question the one above it raises.",
+      "Every row in the explorer carries the same five figures, so assets can be compared down the list without opening each one.",
+      "The filters are about money and paperwork as well as place: above or below budget, refinancing due, overdue valuation, missing report.",
+      "Gold is kept for the active state and for what needs attention, such as a maturing loan, on an otherwise near-black interface."
+    ],
+    "scope": "Published on Behance, where the full set of screens lives."
+  }
+}

@@ -24,7 +24,7 @@
   will-change: transform;
 }
 
-.fluid-glass[data-interaction='drag'] .fluid-glass__handle {
+.fluid-glass[data-interaction="drag"] .fluid-glass__handle {
   pointer-events: auto;
   cursor: grab;
   touch-action: none;
@@ -34,7 +34,7 @@
   cursor: grabbing;
 }
 
-.fluid-glass[data-interaction='static'][data-clickable] .fluid-glass__handle {
+.fluid-glass[data-interaction="static"][data-clickable] .fluid-glass__handle {
   pointer-events: auto;
   cursor: pointer;
 }

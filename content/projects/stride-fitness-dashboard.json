@@ -1,0 +1,72 @@
+{
+  "title": "Stride Health & Fitness Dashboard",
+  "order": 4,
+  "client": "Stride",
+  "status": "Concept",
+  "categories": [
+    "UI/UX Design",
+    "Dashboard",
+    "Health & Fitness"
+  ],
+  "description": "Helping fitness trainers understand client progress through meaningful health insights.",
+  "role": "UI/UX Designer",
+  "contribution": [
+    "Dashboard UX/UI design.",
+    "Health information hierarchy.",
+    "Data visualisation.",
+    "Client monitoring experience.",
+    "Workout analytics presentation."
+  ],
+  "href": "https://www.behance.net/gallery/166160121/Stride-Health-Fitness-Case-Study",
+  "cover": "/projects/stride-fitness-dashboard/stride-health-fitness.jpg",
+  "coverAlt": "Stride health and fitness dashboard cover: the Health & Fitness Dashboard title beside a trainer, with heart-rate, weekly compliance and attention-required callouts",
+  "story": {
+    "seoTitle": "Stride Health & Fitness Dashboard — UI/UX Case Study",
+    "seoDescription": "Health and fitness dashboard concept by Radhev R: consolidated KPIs, prioritised client health alerts, heart-rate trends and weekly workout compliance.",
+    "published": "Mar 2023",
+    "year": "2023",
+    "tools": [
+      "Figma",
+      "Photoshop"
+    ],
+    "overview": [
+      "Stride is a health and fitness dashboard concept designed for gym trainers and fitness coaches who need a clearer view of their clients' health information and progress.",
+      "The dashboard brings together health alerts, workout analytics, and weekly compliance information, helping trainers monitor multiple clients from a centralised workspace.",
+      "The experience prioritises clear data presentation and a structured overview of the information trainers need during their daily work."
+    ],
+    "screens": [
+      {
+        "title": "Overview dashboard",
+        "body": "Four KPI cards across the top: total clients, activity today, health metrics recorded this week, and how many clients need attention. Below them the day's fitness insight, the heart-rate chart and weekly workout compliance."
+      },
+      {
+        "title": "Client health alerts",
+        "body": "Clients with abnormal readings, each with the reading that triggered it and a severity label, High or Medium, that sets the order of follow-ups."
+      },
+      {
+        "title": "Workout analytics",
+        "body": "Heart rate, calories burned and workout duration as three series on one chart, with weekly compliance beside it as completed, scheduled and missed."
+      },
+      {
+        "title": "Client progress",
+        "body": "Recent activity and per-client progress indicators side by side: who logged what, and how far each client is through their goal."
+      },
+      {
+        "title": "Wearable sync",
+        "body": "Heart rate streams from the client's watch during a session, so readings land in Health Metrics and raise alerts without anyone entering them."
+      },
+      {
+        "title": "Navigation",
+        "body": "Overview, Clients, Health Metrics, Workout Analytics, Fitness Insights, Progress Reports and Workout Plans down the left, with filter and export pinned below them."
+      }
+    ],
+    "decisions": [
+      "The roster's status reads from the first four KPI cards, so a trainer can see the whole caseload before opening any one client.",
+      "Health alerts are ranked by severity rather than by time, which puts the clients who need attention above the ones who only need a look.",
+      "Heart rate, calories and duration share one chart instead of three, because the change a trainer is looking for is the relationship between them.",
+      "Weekly compliance separates missed sessions into their own colour, so a gap in the plan is visible without counting.",
+      "The interface is built on one typeface, Archivo, and a four-colour palette — coral #F35746 for action and alerts, a lime accent, greyscale and white — on a 1920px grid with 40px margins."
+    ],
+    "scope": "A self-initiated concept, published on Behance, with role-based personas built from the brief and outcomes stated as goals."
+  }
+}

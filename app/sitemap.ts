@@ -15,6 +15,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/`, changeFrequency: "monthly", priority: 1 },
     ...projects.map((p) => ({ url: `${site.url}${workPath(p)}`, changeFrequency: "yearly" as const, priority: 0.8 })),
     ...(posts.length > 0 ? [{ url: `${site.url}/blog`, changeFrequency: "weekly" as const, priority: 0.6 }] : []),
-    ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}`, lastModified: p.publishedAt, changeFrequency: "yearly" as const, priority: 0.6 })),
+    ...posts.map((p) => ({
+      url: `${site.url}/blog/${p.slug}`,
+      lastModified: p.publishedAt,
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
   ];
 }

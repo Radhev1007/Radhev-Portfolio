@@ -76,7 +76,9 @@ export function ApproachList({ items }: { items: readonly Item[] }) {
               >
                 {it.title}
               </span>
-              <span className={`col-start-2 transition-colors duration-300 sm:col-start-auto ${on ? "text-bone" : "text-soft"}`}>{it.body}</span>
+              <span className={`col-start-2 transition-colors duration-300 sm:col-start-auto ${on ? "text-bone" : "text-soft"}`}>
+                {it.body}
+              </span>
             </li>
           );
         })}

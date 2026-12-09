@@ -1,8 +1,8 @@
 /**
  * ─────────────────────────────────────────────────────────────
  *  SITE CONTENT
- *  The built-in copy. When Sanity is connected (SANITY.md), lib/cms.ts
- *  reads the editable parts from the Studio and falls back to these
+ *  The built-in copy. lib/cms.ts reads the editable parts from the admin's
+ *  files (/content, edited at /keystatic) and falls back to these
  *  values field by field; nav items, approach, tools and section
  *  labels always come from here.
  * ─────────────────────────────────────────────────────────────
@@ -126,13 +126,12 @@ export type Project = {
   /** What I did on it, as a short list. */
   contribution: string[];
   story: CaseStudy;
-  /** The cover: a file in /public/projects, or a Sanity image URL. Without one, the card keeps an empty frame. */
+  /** The cover: a file in /public/projects. Without one, the card keeps an empty frame. */
   image?: string;
   imageAlt?: string;
 };
 
-const conceptScope =
-  "A self-initiated concept, published on Behance.";
+const conceptScope = "A self-initiated concept, published on Behance.";
 
 export const projects: Project[] = [
   {
@@ -151,11 +150,26 @@ export const projects: Project[] = [
         "The dashboard focuses on presenting complex financial and property information through a structured, accessible interface.",
       ],
       screens: [
-        { title: "Overview", body: "Four insight cards, portfolio value, debt outstanding, equity value and number of assets, over portfolio allocation by sector, capital structure, a revenue, EBITDA and NOI snapshot, and a world map of geographic exposure." },
-        { title: "Filters", body: "Asset class, portfolio, region and currency across the top of the overview and the explorer, with a search by asset in the header." },
-        { title: "Portfolio explorer", body: "Every asset as a row, with its value, debt, equity, occupancy and LTV, country, type and status, beside a filter panel for asset type, status, performance against budget, financing and documents." },
-        { title: "Asset detail", body: "One asset, Claridge's in the example: its value, debt, equity, LTV and acquisition date, and a performance chart that switches between revenue, EBITDA, NOI, occupancy, ADR, RevPAR and valuation, with its documents and financing a click away." },
-        { title: "Capital structure", body: "The asset's loan facilities in a sortable table: lender, type, currency, balance, limit, interest, maturity and LTV, with upcoming maturities picked out in the accent colour." },
+        {
+          title: "Overview",
+          body: "Four insight cards, portfolio value, debt outstanding, equity value and number of assets, over portfolio allocation by sector, capital structure, a revenue, EBITDA and NOI snapshot, and a world map of geographic exposure.",
+        },
+        {
+          title: "Filters",
+          body: "Asset class, portfolio, region and currency across the top of the overview and the explorer, with a search by asset in the header.",
+        },
+        {
+          title: "Portfolio explorer",
+          body: "Every asset as a row, with its value, debt, equity, occupancy and LTV, country, type and status, beside a filter panel for asset type, status, performance against budget, financing and documents.",
+        },
+        {
+          title: "Asset detail",
+          body: "One asset, Claridge's in the example: its value, debt, equity, LTV and acquisition date, and a performance chart that switches between revenue, EBITDA, NOI, occupancy, ADR, RevPAR and valuation, with its documents and financing a click away.",
+        },
+        {
+          title: "Capital structure",
+          body: "The asset's loan facilities in a sortable table: lender, type, currency, balance, limit, interest, maturity and LTV, with upcoming maturities picked out in the accent colour.",
+        },
         { title: "Geographic context", body: "A map of where the asset sits, with its region, country, city and coordinates." },
       ],
       decisions: [
@@ -164,11 +178,11 @@ export const projects: Project[] = [
         "The filters are about money and paperwork as well as place: above or below budget, refinancing due, overdue valuation, missing report.",
         "Gold is kept for the active state and for what needs attention, such as a maturing loan, on an otherwise near-black interface.",
       ],
-      scope:
-        "Published on Behance, where the full set of screens lives.",
+      scope: "Published on Behance, where the full set of screens lives.",
     },
-    image: "/projects/dilmon-property-dashboard.jpg",
-    imageAlt: "Dilmon property dashboard on a tablet: portfolio value, debt and equity cards, portfolio allocation, capital structure, a performance snapshot and a geographic exposure map",
+    image: "/projects/dilmon-property-dashboard/cover.jpg",
+    imageAlt:
+      "Dilmon property dashboard on a tablet: portfolio value, debt and equity cards, portfolio allocation, capital structure, a performance snapshot and a geographic exposure map",
     href: "https://www.behance.net/gallery/257441355/Dilmon-Property-management-Admin-Dashboard",
     number: "01",
     title: "Dilmon Property Management Dashboard",
@@ -200,23 +214,41 @@ export const projects: Project[] = [
         "The content structure focuses on making institutional information easier to discover while maintaining a professional digital presence.",
       ],
       screens: [
-        { title: "Hero", body: "“Safeguarding Kuwait's Wealth for Future Generations” over the Kuwait Towers, with Explore our Investments and a note that it is the world's first sovereign wealth fund, established in 1953." },
-        { title: "About", body: "One sentence on what KIA is, with three figures beside it: 1953, two funds, and four offices in Kuwait City, London, Shanghai and Beijing." },
-        { title: "What brings you here?", body: "Three paths for three kinds of visit: what KIA does, its investments, and its governance, labelled Understand, Explore and Verify." },
-        { title: "Two funds, two mandates", body: "The General Reserve Fund and the Future Generations Fund side by side, each with its own card and action." },
-        { title: "Seven decades of growth", body: "A timeline from the Kuwait Investment Board in London in 1953 to today, drawn as bars over the city skyline and labelled as an illustrative profile, since KIA does not publish its assets under management." },
-        { title: "FAQ and opportunities", body: "Investor questions in an accordion, then training programmes, careers, scholarships and tenders, each with how many are open." },
+        {
+          title: "Hero",
+          body: "“Safeguarding Kuwait's Wealth for Future Generations” over the Kuwait Towers, with Explore our Investments and a note that it is the world's first sovereign wealth fund, established in 1953.",
+        },
+        {
+          title: "About",
+          body: "One sentence on what KIA is, with three figures beside it: 1953, two funds, and four offices in Kuwait City, London, Shanghai and Beijing.",
+        },
+        {
+          title: "What brings you here?",
+          body: "Three paths for three kinds of visit: what KIA does, its investments, and its governance, labelled Understand, Explore and Verify.",
+        },
+        {
+          title: "Two funds, two mandates",
+          body: "The General Reserve Fund and the Future Generations Fund side by side, each with its own card and action.",
+        },
+        {
+          title: "Seven decades of growth",
+          body: "A timeline from the Kuwait Investment Board in London in 1953 to today, drawn as bars over the city skyline and labelled as an illustrative profile, since KIA does not publish its assets under management.",
+        },
+        {
+          title: "FAQ and opportunities",
+          body: "Investor questions in an accordion, then training programmes, careers, scholarships and tenders, each with how many are open.",
+        },
       ],
       decisions: [
         "Visitors are sorted by what they came for, with three paths near the top, rather than by the organisation's own structure.",
         "The growth chart says plainly that it is illustrative, because the real figure is not public.",
         "Gold is held back for the funds' actions and the timeline's year; the rest of the page is blue, sand and black.",
       ],
-      scope:
-        "A concept published on Behance, not the Kuwait Investment Authority's live website.",
+      scope: "A concept published on Behance, not the Kuwait Investment Authority's live website.",
     },
-    image: "/projects/kia-landing-page.jpg",
-    imageAlt: "Kuwait Investment Authority landing page concept on a laptop: the line Safeguarding Kuwait's Wealth for Future Generations over the Kuwait Towers",
+    image: "/projects/kia-landing-page/kia-landing-page.jpg",
+    imageAlt:
+      "Kuwait Investment Authority landing page concept on a laptop: the line Safeguarding Kuwait's Wealth for Future Generations over the Kuwait Towers",
     href: "https://www.behance.net/gallery/205427461/KIA-Concept-landing-page",
     number: "02",
     title: "Kuwait Investment Authority Landing Page",
@@ -248,12 +280,30 @@ export const projects: Project[] = [
         "The concept also explores AI-assisted pre-checks and audit trails to support a more organised request management process.",
       ],
       screens: [
-        { title: "Brand", body: "A new mark and wordmark built on one set of guides, shown as an app icon, a notification, a profile, a store listing and a student ID card." },
-        { title: "Student home", body: "Credit progress as a gauge, 90 of 120, with GPA and semester, quick actions to register, request a certificate or ask the AI assistant, and today's schedule." },
-        { title: "Schedule and assignments", body: "Class cards with Live and Upcoming chips, room codes and times; due work grouped by day, with High priority chips." },
-        { title: "Certificates & records", body: "Requests by type with status chips, from transcripts to degree certificates, and a New Request flow that branches on payment into submitted, failed and retry, or ready with a notification." },
-        { title: "Courses and profile", body: "AI-recommended courses with the seats left, and a profile with GPA, credits, courses, achievements and settings." },
-        { title: "Admin dashboard", body: "The approver's desktop view: work items against the SLA, the certificate approval queue, exceptions flagged by the AI pre-check, record verification by document ID or QR code, and the audit trail." },
+        {
+          title: "Brand",
+          body: "A new mark and wordmark built on one set of guides, shown as an app icon, a notification, a profile, a store listing and a student ID card.",
+        },
+        {
+          title: "Student home",
+          body: "Credit progress as a gauge, 90 of 120, with GPA and semester, quick actions to register, request a certificate or ask the AI assistant, and today's schedule.",
+        },
+        {
+          title: "Schedule and assignments",
+          body: "Class cards with Live and Upcoming chips, room codes and times; due work grouped by day, with High priority chips.",
+        },
+        {
+          title: "Certificates & records",
+          body: "Requests by type with status chips, from transcripts to degree certificates, and a New Request flow that branches on payment into submitted, failed and retry, or ready with a notification.",
+        },
+        {
+          title: "Courses and profile",
+          body: "AI-recommended courses with the seats left, and a profile with GPA, credits, courses, achievements and settings.",
+        },
+        {
+          title: "Admin dashboard",
+          body: "The approver's desktop view: work items against the SLA, the certificate approval queue, exceptions flagged by the AI pre-check, record verification by document ID or QR code, and the audit trail.",
+        },
       ],
       decisions: [
         "What a student checks between lectures, credits, today's classes and what is due, sits on one home screen rather than behind separate tabs.",
@@ -262,11 +312,11 @@ export const projects: Project[] = [
         "Blue #0CACE2 and yellow #F9D633 from the mark carry the interface, with amber, green and red kept for status.",
         "The case study closes with its own usability review of the screens, listing what still needs fixing, such as figures that disagree between screens and a payment step that asks for a bank PIN inside the app.",
       ],
-      scope:
-        "A self-initiated concept, published on Behance, with provisional personas and an expert usability review of the screens.",
+      scope: "A self-initiated concept, published on Behance, with provisional personas and an expert usability review of the screens.",
     },
-    image: "/projects/kw-university-dashboard-app.jpg",
-    imageAlt: "Kuwait University dashboard and mobile cover: the student app's home screen, with credit progress and today's schedule, on a phone between dark rocks",
+    image: "/projects/university-admin-dashboard/kw-university-dashboard-app.jpg",
+    imageAlt:
+      "Kuwait University dashboard and mobile cover: the student app's home screen, with credit progress and today's schedule, on a phone between dark rocks",
     href: "https://www.behance.net/gallery/205423733/KW-University-Admin-Dashboard-Concept",
     number: "03",
     title: "KW University Admin Dashboard & Student App",
@@ -299,12 +349,30 @@ export const projects: Project[] = [
         "The experience prioritises clear data presentation and a structured overview of the information trainers need during their daily work.",
       ],
       screens: [
-        { title: "Overview dashboard", body: "Four KPI cards across the top: total clients, activity today, health metrics recorded this week, and how many clients need attention. Below them the day's fitness insight, the heart-rate chart and weekly workout compliance." },
-        { title: "Client health alerts", body: "Clients with abnormal readings, each with the reading that triggered it and a severity label, High or Medium, that sets the order of follow-ups." },
-        { title: "Workout analytics", body: "Heart rate, calories burned and workout duration as three series on one chart, with weekly compliance beside it as completed, scheduled and missed." },
-        { title: "Client progress", body: "Recent activity and per-client progress indicators side by side: who logged what, and how far each client is through their goal." },
-        { title: "Wearable sync", body: "Heart rate streams from the client's watch during a session, so readings land in Health Metrics and raise alerts without anyone entering them." },
-        { title: "Navigation", body: "Overview, Clients, Health Metrics, Workout Analytics, Fitness Insights, Progress Reports and Workout Plans down the left, with filter and export pinned below them." },
+        {
+          title: "Overview dashboard",
+          body: "Four KPI cards across the top: total clients, activity today, health metrics recorded this week, and how many clients need attention. Below them the day's fitness insight, the heart-rate chart and weekly workout compliance.",
+        },
+        {
+          title: "Client health alerts",
+          body: "Clients with abnormal readings, each with the reading that triggered it and a severity label, High or Medium, that sets the order of follow-ups.",
+        },
+        {
+          title: "Workout analytics",
+          body: "Heart rate, calories burned and workout duration as three series on one chart, with weekly compliance beside it as completed, scheduled and missed.",
+        },
+        {
+          title: "Client progress",
+          body: "Recent activity and per-client progress indicators side by side: who logged what, and how far each client is through their goal.",
+        },
+        {
+          title: "Wearable sync",
+          body: "Heart rate streams from the client's watch during a session, so readings land in Health Metrics and raise alerts without anyone entering them.",
+        },
+        {
+          title: "Navigation",
+          body: "Overview, Clients, Health Metrics, Workout Analytics, Fitness Insights, Progress Reports and Workout Plans down the left, with filter and export pinned below them.",
+        },
       ],
       decisions: [
         "The roster's status reads from the first four KPI cards, so a trainer can see the whole caseload before opening any one client.",
@@ -313,11 +381,11 @@ export const projects: Project[] = [
         "Weekly compliance separates missed sessions into their own colour, so a gap in the plan is visible without counting.",
         "The interface is built on one typeface, Archivo, and a four-colour palette — coral #F35746 for action and alerts, a lime accent, greyscale and white — on a 1920px grid with 40px margins.",
       ],
-      scope:
-        "A self-initiated concept, published on Behance, with role-based personas built from the brief and outcomes stated as goals.",
+      scope: "A self-initiated concept, published on Behance, with role-based personas built from the brief and outcomes stated as goals.",
     },
-    image: "/projects/stride-health-fitness.jpg",
-    imageAlt: "Stride health and fitness dashboard cover: the Health & Fitness Dashboard title beside a trainer, with heart-rate, weekly compliance and attention-required callouts",
+    image: "/projects/stride-fitness-dashboard/stride-health-fitness.jpg",
+    imageAlt:
+      "Stride health and fitness dashboard cover: the Health & Fitness Dashboard title beside a trainer, with heart-rate, weekly compliance and attention-required callouts",
     href: "https://www.behance.net/gallery/166160121/Stride-Health-Fitness-Case-Study",
     number: "04",
     title: "Stride Health & Fitness Dashboard",
@@ -348,10 +416,16 @@ export const projects: Project[] = [
         "The goal is to create a more organised employee experience by making frequently needed information and actions accessible from one place.",
       ],
       screens: [
-        { title: "My inquiries", body: "The first entry of the day, the loan balance and the leave balance as tiles, a + tile beside them, and absences this month against this year." },
+        {
+          title: "My inquiries",
+          body: "The first entry of the day, the loan balance and the leave balance as tiles, a + tile beside them, and absences this month against this year.",
+        },
         { title: "Uncovered hours", body: "A gauge of uncovered hours against net uncovered hours." },
         { title: "My last requests", body: "Recent requests, such as leave return, with their dates and Pending status, paged." },
-        { title: "All request forms", body: "Every form in one list: leave encashment, a medical insurance card, an exceptional promotion study, a family visit request." },
+        {
+          title: "All request forms",
+          body: "Every form in one list: leave encashment, a medical insurance card, an exceptional promotion study, a family visit request.",
+        },
         { title: "Loan balance inquiry", body: "Loan amount against the amount paid so far, as a chart." },
         { title: "Navigation", body: "Home, Delegation, Requests and Sanad across the top, and AI Assistance in the greeting row." },
       ],
@@ -361,7 +435,7 @@ export const projects: Project[] = [
       ],
       scope: conceptScope,
     },
-    image: "/projects/dashboard-concept.jpg",
+    image: "/projects/dashboard-concept/dashboard-concept.jpg",
     imageAlt: "Employee self-service dashboard: loan and leave balances, an uncovered-hours gauge, recent requests and request forms",
     href: "https://www.behance.net/gallery/164544999/Dashboard-Concept",
     number: "05",
@@ -393,9 +467,18 @@ export const projects: Project[] = [
         "The concept focuses on making essential actions straightforward and reducing friction during situations where clarity and accessibility matter.",
       ],
       screens: [
-        { title: "Elder's home", body: "A welcome with the elder's name, age and area; a large SOS button (“Emergency help needed?”); blood pressure across the week; the next companion visit and the days it happens; and two actions, I am okay and Call attender." },
-        { title: "Responder's home", body: "The responder's name and role, Call attender, the admin helpline, and four tiles for the job: En route, On scene, Contact family, Submit summary." },
-        { title: "Emergency dispatch", body: "The elder's name, distance and address with View on map, Accept or Cancel, then Started and Call family." },
+        {
+          title: "Elder's home",
+          body: "A welcome with the elder's name, age and area; a large SOS button (“Emergency help needed?”); blood pressure across the week; the next companion visit and the days it happens; and two actions, I am okay and Call attender.",
+        },
+        {
+          title: "Responder's home",
+          body: "The responder's name and role, Call attender, the admin helpline, and four tiles for the job: En route, On scene, Contact family, Submit summary.",
+        },
+        {
+          title: "Emergency dispatch",
+          body: "The elder's name, distance and address with View on map, Accept or Cancel, then Started and Call family.",
+        },
         { title: "Navigation", body: "Home, Responders, My vitals, Notifications and Profile." },
       ],
       decisions: [
@@ -403,11 +486,11 @@ export const projects: Project[] = [
         "The daily check-in is two large buttons, I am okay and Call attender, rather than a form.",
         "The responder's job is laid out as four steps in the order they happen, from en route to the summary.",
       ],
-      scope:
-        "Published on Behance, where the full set of screens lives.",
+      scope: "Published on Behance, where the full set of screens lives.",
     },
-    image: "/projects/thuna-mobile-ui.jpg",
-    imageAlt: "Thuna.Care mobile app screens: splash, an elder's home screen with an SOS button and vitals, and an emergency responder's dispatch",
+    image: "/projects/thuna-mobile-ui/thuna-mobile-ui.jpg",
+    imageAlt:
+      "Thuna.Care mobile app screens: splash, an elder's home screen with an SOS button and vitals, and an emergency responder's dispatch",
     href: "https://www.behance.net/gallery/128315087/UI-UX-Design-Thuna-Mobile-UI",
     number: "06",
     title: "Thuna Care Mobile App",
@@ -465,7 +548,8 @@ export const specialisms: Specialism[] = [
   {
     id: "product",
     title: "Product Design",
-    blurb: "Designing end-to-end digital experiences for enterprise platforms and business applications, translating requirements into user flows, wireframes, and interactive prototypes.",
+    blurb:
+      "Designing end-to-end digital experiences for enterprise platforms and business applications, translating requirements into user flows, wireframes, and interactive prototypes.",
   },
   {
     id: "systems",
@@ -475,17 +559,20 @@ export const specialisms: Specialism[] = [
   {
     id: "research",
     title: "UX Research & Usability",
-    blurb: "Applying user research, usability testing, heuristic evaluations, competitive analysis, and analytical insights to inform design decisions.",
+    blurb:
+      "Applying user research, usability testing, heuristic evaluations, competitive analysis, and analytical insights to inform design decisions.",
   },
   {
     id: "visual",
     title: "Visual & Interaction Design",
-    blurb: "Creating structured, intuitive, and visually engaging interfaces with a focus on information hierarchy, interaction patterns, responsive layouts, and accessibility.",
+    blurb:
+      "Creating structured, intuitive, and visually engaging interfaces with a focus on information hierarchy, interaction patterns, responsive layouts, and accessibility.",
   },
   {
     id: "handoff",
     title: "Design to Development",
-    blurb: "Bridging design and implementation through clear documentation, developer-ready specifications, design QA, and an understanding of front-end technologies.",
+    blurb:
+      "Bridging design and implementation through clear documentation, developer-ready specifications, design QA, and an understanding of front-end technologies.",
   },
 ];
 
@@ -498,12 +585,36 @@ export const approachSection: SectionCopy = {
 };
 /** Each step carries an illustration of that step (public/approach) that follows the pointer while its row is hovered. */
 export const approach: (Numbered & { image: string })[] = [
-  { title: "Discover", body: "Understand the product, business requirements, user needs, and project constraints before exploring solutions.", image: "/approach/discover.svg" },
-  { title: "Structure", body: "Organise information architecture, define user journeys, and create clear flows that connect different parts of the experience.", image: "/approach/structure.svg" },
-  { title: "Prototype", body: "Translate ideas into wireframes and interactive prototypes to explore structure, functionality, and user interactions.", image: "/approach/prototype.svg" },
-  { title: "Systemise", body: "Create consistent interface patterns and reusable components that support the product as it evolves.", image: "/approach/systemise.svg" },
-  { title: "Validate", body: "Review usability, evaluate interface consistency, gather feedback, and refine design decisions through iteration.", image: "/approach/validate.svg" },
-  { title: "Deliver", body: "Prepare clear design specifications, collaborate with developers, and support implementation through design QA.", image: "/approach/deliver.svg" },
+  {
+    title: "Discover",
+    body: "Understand the product, business requirements, user needs, and project constraints before exploring solutions.",
+    image: "/approach/discover.svg",
+  },
+  {
+    title: "Structure",
+    body: "Organise information architecture, define user journeys, and create clear flows that connect different parts of the experience.",
+    image: "/approach/structure.svg",
+  },
+  {
+    title: "Prototype",
+    body: "Translate ideas into wireframes and interactive prototypes to explore structure, functionality, and user interactions.",
+    image: "/approach/prototype.svg",
+  },
+  {
+    title: "Systemise",
+    body: "Create consistent interface patterns and reusable components that support the product as it evolves.",
+    image: "/approach/systemise.svg",
+  },
+  {
+    title: "Validate",
+    body: "Review usability, evaluate interface consistency, gather feedback, and refine design decisions through iteration.",
+    image: "/approach/validate.svg",
+  },
+  {
+    title: "Deliver",
+    body: "Prepare clear design specifications, collaborate with developers, and support implementation through design QA.",
+    image: "/approach/deliver.svg",
+  },
 ];
 
 /* Experience */

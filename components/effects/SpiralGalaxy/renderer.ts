@@ -4,12 +4,12 @@
 // the spiral (textField.ts), the view zooms out when the words would not fit, and the navy ambient glow is
 // off so the band stays the page's black. Everything else is the
 // example's own code.
-import { clock, frameLoop, init, surface, type Gpu, type Surface } from 'vgpu';
+import { clock, frameLoop, init, surface, type Gpu, type Surface } from "vgpu";
 
-import { createAnimation, type Animation } from './animation';
-import { generateField, type StarField } from './field';
-import { generateTextField } from './textField';
-import { installFieldInput, type FieldInput } from './input';
+import { createAnimation, type Animation } from "./animation";
+import { generateField, type StarField } from "./field";
+import { generateTextField } from "./textField";
+import { installFieldInput, type FieldInput } from "./input";
 import {
   bakeDirt,
   createEffects,
@@ -26,7 +26,7 @@ import {
   type Effects,
   type Resources,
   type Targets,
-} from './pipeline';
+} from "./pipeline";
 
 interface RendererOptions {
   readonly canvas: HTMLCanvasElement;
@@ -71,7 +71,7 @@ export function createRenderer({ canvas, text }: RendererOptions) {
   let resizeFrame = 0;
   let pendingSize: RenderSize | undefined;
   let pixelRatio = 1;
-  let lastDpr = typeof window === 'undefined' ? 1 : window.devicePixelRatio;
+  let lastDpr = typeof window === "undefined" ? 1 : window.devicePixelRatio;
   const settings: Settings = {
     lensFlare: DEFAULT_LOOK.lensFlare.enabled,
     dirtyGlass: DEFAULT_LOOK.dirtyGlass.enabled,
@@ -152,7 +152,7 @@ export function createRenderer({ canvas, text }: RendererOptions) {
     for (const cleanup of [
       () => observer?.disconnect(),
       () => {
-        if (typeof window !== 'undefined') window.removeEventListener('resize', onWindowResize);
+        if (typeof window !== "undefined") window.removeEventListener("resize", onWindowResize);
       },
       () => input?.dispose(),
       () => gpu?.dispose(),
@@ -175,9 +175,7 @@ export function createRenderer({ canvas, text }: RendererOptions) {
     gpu = nextGpu;
     canvasSurface = surface(gpu, canvas, { dpr: [1, MAX_DPR] });
     pixelRatio = Math.min(MAX_DPR, Math.max(1, window.devicePixelRatio || 1));
-    const reducedMotion =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (text) {
       // Draw the letters in the page's own font once it has loaded.
       await document.fonts?.ready;
@@ -188,7 +186,7 @@ export function createRenderer({ canvas, text }: RendererOptions) {
       const narrow = frame[0] / frame[1] < 1.15;
       const textField = generateTextField({
         lines: narrow && text.narrowLines ? text.narrowLines : text.lines,
-        fontFamily: getComputedStyle(canvas).fontFamily || 'sans-serif',
+        fontFamily: getComputedStyle(canvas).fontFamily || "sans-serif",
         width: worldSize(frame, 1)[0] * (narrow ? 0.86 : 0.8),
         centerY: DEFAULT_LOOK.cameraY,
       });
@@ -215,9 +213,9 @@ export function createRenderer({ canvas, text }: RendererOptions) {
     applySettings();
 
     input = installFieldInput(canvas, animation);
-    observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure);
+    observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
     observer?.observe(canvas);
-    window.addEventListener('resize', onWindowResize);
+    window.addEventListener("resize", onWindowResize);
     measure();
 
     const gpuClock = clock(gpu);

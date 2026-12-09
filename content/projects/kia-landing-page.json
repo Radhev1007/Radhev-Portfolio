@@ -1,0 +1,69 @@
+{
+  "title": "Kuwait Investment Authority Landing Page",
+  "order": 2,
+  "client": "Kuwait Investment Authority",
+  "status": "Concept",
+  "categories": [
+    "UI/UX Design",
+    "Website",
+    "Government"
+  ],
+  "description": "A digital introduction to one of Kuwait's most significant investment institutions.",
+  "role": "UI/UX Designer",
+  "contribution": [
+    "Website interface design.",
+    "Content hierarchy.",
+    "Information organisation.",
+    "Visual design.",
+    "Responsive layout considerations."
+  ],
+  "href": "https://www.behance.net/gallery/205427461/KIA-Concept-landing-page",
+  "cover": "/projects/kia-landing-page/kia-landing-page.jpg",
+  "coverAlt": "Kuwait Investment Authority landing page concept on a laptop: the line Safeguarding Kuwait's Wealth for Future Generations over the Kuwait Towers",
+  "story": {
+    "seoTitle": "Kuwait Investment Authority Landing Page — UI Concept",
+    "seoDescription": "Kuwait Investment Authority landing page concept by Radhev R: the two funds, seven decades of history, investor FAQs and opportunities, designed in Figma.",
+    "published": "Aug 2024",
+    "year": "2024",
+    "tools": [
+      "Figma"
+    ],
+    "overview": [
+      "A landing page concept for Kuwait Investment Authority, designed to communicate the organisation's identity, history, investment structure, and institutional information through a clear digital experience.",
+      "The concept brings important information together, including its two funds, history spanning seven decades, and opportunities to engage with the organisation.",
+      "The content structure focuses on making institutional information easier to discover while maintaining a professional digital presence."
+    ],
+    "screens": [
+      {
+        "title": "Hero",
+        "body": "“Safeguarding Kuwait's Wealth for Future Generations” over the Kuwait Towers, with Explore our Investments and a note that it is the world's first sovereign wealth fund, established in 1953."
+      },
+      {
+        "title": "About",
+        "body": "One sentence on what KIA is, with three figures beside it: 1953, two funds, and four offices in Kuwait City, London, Shanghai and Beijing."
+      },
+      {
+        "title": "What brings you here?",
+        "body": "Three paths for three kinds of visit: what KIA does, its investments, and its governance, labelled Understand, Explore and Verify."
+      },
+      {
+        "title": "Two funds, two mandates",
+        "body": "The General Reserve Fund and the Future Generations Fund side by side, each with its own card and action."
+      },
+      {
+        "title": "Seven decades of growth",
+        "body": "A timeline from the Kuwait Investment Board in London in 1953 to today, drawn as bars over the city skyline and labelled as an illustrative profile, since KIA does not publish its assets under management."
+      },
+      {
+        "title": "FAQ and opportunities",
+        "body": "Investor questions in an accordion, then training programmes, careers, scholarships and tenders, each with how many are open."
+      }
+    ],
+    "decisions": [
+      "Visitors are sorted by what they came for, with three paths near the top, rather than by the organisation's own structure.",
+      "The growth chart says plainly that it is illustrative, because the real figure is not public.",
+      "Gold is held back for the funds' actions and the timeline's year; the rest of the page is blue, sand and black."
+    ],
+    "scope": "A concept published on Behance, not the Kuwait Investment Authority's live website."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Thuna Care Mobile App",
+  "order": 6,
+  "client": "Thuna.Care",
+  "status": "project",
+  "categories": [
+    "UI/UX Design",
+    "Mobile",
+    "Healthcare"
+  ],
+  "description": "Making everyday elder care and emergency assistance more connected.",
+  "role": "UI/UX Designer",
+  "contribution": [
+    "Mobile application UX/UI.",
+    "User flow design.",
+    "Emergency interaction design.",
+    "Daily check-in experience.",
+    "Interface design."
+  ],
+  "href": "https://www.behance.net/gallery/128315087/UI-UX-Design-Thuna-Mobile-UI",
+  "cover": "/projects/thuna-mobile-ui/thuna-mobile-ui.jpg",
+  "coverAlt": "Thuna.Care mobile app screens: splash, an elder's home screen with an SOS button and vitals, and an emergency responder's dispatch",
+  "story": {
+    "seoTitle": "Thuna Care Mobile App — Elder-Care UI/UX",
+    "seoDescription": "Thuna.Care mobile app UI by Radhev R: an elder-care app with an SOS button, vitals, companion visits and an emergency responder flow, designed in Figma.",
+    "published": "Sep 2021",
+    "year": "2021",
+    "tools": [
+      "Figma",
+      "Photoshop"
+    ],
+    "overview": [
+      "Thuna Care is a mobile application concept focused on supporting elderly individuals and their caregivers.",
+      "The experience explores two important interactions: a simple daily check-in and a one-tap SOS feature for the elderly user, alongside an emergency response flow for the responder.",
+      "The concept focuses on making essential actions straightforward and reducing friction during situations where clarity and accessibility matter."
+    ],
+    "screens": [
+      {
+        "title": "Elder's home",
+        "body": "A welcome with the elder's name, age and area; a large SOS button (“Emergency help needed?”); blood pressure across the week; the next companion visit and the days it happens; and two actions, I am okay and Call attender."
+      },
+      {
+        "title": "Responder's home",
+        "body": "The responder's name and role, Call attender, the admin helpline, and four tiles for the job: En route, On scene, Contact family, Submit summary."
+      },
+      {
+        "title": "Emergency dispatch",
+        "body": "The elder's name, distance and address with View on map, Accept or Cancel, then Started and Call family."
+      },
+      {
+        "title": "Navigation",
+        "body": "Home, Responders, My vitals, Notifications and Profile."
+      }
+    ],
+    "decisions": [
+      "On the elder's screen the SOS button is the largest target and the first thing on the screen.",
+      "The daily check-in is two large buttons, I am okay and Call attender, rather than a form.",
+      "The responder's job is laid out as four steps in the order they happen, from en route to the summary."
+    ],
+    "scope": "Published on Behance, where the full set of screens lives."
+  }
+}

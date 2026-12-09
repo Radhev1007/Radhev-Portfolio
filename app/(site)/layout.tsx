@@ -11,7 +11,7 @@ import { SmoothScroll } from "@/components/Providers/SmoothScroll";
 import { getContent, getPosts } from "@/lib/cms";
 import { site } from "@/lib/content";
 import { fullName, seoDescription, seoKeywords, seoTitle } from "@/lib/seo";
-import { THEME_COLOR } from "@/lib/theme-config";
+import { THEME_COLOR } from "@/lib/themeConfig";
 import "@/styles/globals.css";
 
 const sans = Host_Grotesk({ subsets: ["latin"], variable: "--font-host-grotesk", display: "swap" });
@@ -29,9 +29,22 @@ export const metadata: Metadata = {
   category: "design",
   alternates: { canonical: "/" },
   // the share image comes from app/opengraph-image.tsx
-  openGraph: { type: "profile", url: "/", siteName: fullName, locale: "en_IN", title: seoTitle, description: seoDescription, firstName: site.name.first, lastName: site.name.last },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: fullName,
+    locale: "en_IN",
+    title: seoTitle,
+    description: seoDescription,
+    firstName: site.name.first,
+    lastName: site.name.last,
+  },
   twitter: { card: "summary_large_image", title: seoTitle, description: seoDescription },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   formatDetection: { telephone: false, email: false, address: false },
   // Google Search Console ownership (URL-prefix property https://www.radhev.in/); keep it, or the property unverifies
   verification: { google: "YifXl9A4K9ljMZd9yQOb6AVcJcJu_xLoIV0ysDQIWpM" },
@@ -57,17 +70,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </noscript>
         {/* Open every page on its hero so entrance choreography plays in full. */}
         <Script id="scroll-restoration" strategy="beforeInteractive">{`history.scrollRestoration='manual'`}</Script>
-        <a
-          href="#main"
-          className="fixed left-4 top-4 z-[200] -translate-y-24 bg-bone px-4 py-2 text-ui text-ink focus:translate-y-0"
-        >
+        <a href="#main" className="fixed left-4 top-4 z-[200] -translate-y-24 bg-bone px-4 py-2 text-ui text-ink focus:translate-y-0">
           Skip to content
         </a>
         <SmoothScroll>
-            <Navigation email={content.email} hasPosts={posts.length > 0} />
-            {children}
-            <Footer email={content.email} />
-            <GlassCursor />
+          <Navigation email={content.email} hasPosts={posts.length > 0} />
+          {children}
+          <Footer email={content.email} />
+          <GlassCursor />
         </SmoothScroll>
         {/* Vercel Web Analytics: visits, pages, referrers, countries and devices, without cookies (vercel.com →
             project → Analytics). Sends nothing outside Vercel, e.g. on localhost or the static build. */}

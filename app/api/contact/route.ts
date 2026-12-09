@@ -1,5 +1,6 @@
+// The contact form's server side: checks the message and sends it to my inbox through Resend.
 import { Resend } from "resend";
-import { site } from "@/lib/content";
+import { getContent } from "@/lib/cms";
 
 /**
  * The contact form's endpoint: checks the message, then emails it to me through Resend.
@@ -26,8 +27,7 @@ const MAX_PER_WINDOW = 5;
 const MAX_TRACKED = 1000;
 const recent = new Map<string, number[]>();
 
-const escape = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** One line, no control characters: the name also goes into the email's subject. */
 const oneLine = (s: string) => s.replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
@@ -85,6 +85,8 @@ export async function POST(request: Request) {
   const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
   if (limited(ip)) return fail("Too many messages in a short time. Please try again later.", 429);
 
+  // the address edited in the admin, not the built-in one
+  const { site } = await getContent();
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.error("[contact] RESEND_API_KEY is not set");

@@ -31,12 +31,7 @@ export function TextReveal({ text, as: Tag = "p", className, delay = 0, stagger 
 
   return (
     <Tag className={className}>
-      <motion.span
-        className="inline"
-        initial="hidden"
-        {...trigger}
-        transition={{ staggerChildren: stagger, delayChildren: delay }}
-      >
+      <motion.span className="inline" initial="hidden" {...trigger} transition={{ staggerChildren: stagger, delayChildren: delay }}>
         {words.map((word, i) => (
           <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom leading-[inherit]">
             <motion.span

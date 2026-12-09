@@ -38,10 +38,13 @@ export function ToolStrip() {
     // every position is read before any transform is written: interleaving the two made the browser recompute
     // layout once per logo on every pointer move
     const logos = [...strip.querySelectorAll<HTMLElement>("[data-mag]")];
-    const centres = x === null ? [] : logos.map((el) => {
-      const r = el.getBoundingClientRect();
-      return r.left + r.width / 2;
-    });
+    const centres =
+      x === null
+        ? []
+        : logos.map((el) => {
+            const r = el.getBoundingClientRect();
+            return r.left + r.width / 2;
+          });
     logos.forEach((el, i) => {
       let scale = 1;
       if (x !== null) {
@@ -130,6 +133,7 @@ function Mark({ mark }: { mark: string }) {
   }
   if (mark === "jitter") {
     // Jitter's own app icon, as it publishes it (a PNG)
+    // eslint-disable-next-line @next/next/no-img-element -- a 32px icon: nothing for the image optimiser to do
     return <img src="/tools/jitter.png" alt="" width={32} height={32} className="size-8 rounded-[7px]" />;
   }
   if (mark === "figma") {

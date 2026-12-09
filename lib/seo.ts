@@ -43,7 +43,7 @@ const creativeWork = (p: Project) => ({
   url: abs(workPath(p)),
   ...(p.image ? { image: abs(p.image) } : {}),
   genre: p.categories,
-  datePublished: p.story.year,   // when it was published on Behance
+  datePublished: p.story.year, // when it was published on Behance
   creator: { "@id": personId },
   // the full case study on Behance is the same work (left out when the project has no Behance link)
   ...(p.href ? { sameAs: p.href } : {}),
@@ -92,7 +92,16 @@ export function homeJsonLd({ site: content, projects, experience }: Pick<Content
         email: `mailto:${content.email}`,
         address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
         ...(current ? { worksFor: { "@type": "Organization", name: current.company } } : {}),
-        knowsAbout: [...specialisms.map((s) => s.title), "UI design", "UX design", "Figma", "Enterprise SaaS", "Dashboard design", "Usability testing", "Fintech"],
+        knowsAbout: [
+          ...specialisms.map((s) => s.title),
+          "UI design",
+          "UX design",
+          "Figma",
+          "Enterprise SaaS",
+          "Dashboard design",
+          "Usability testing",
+          "Fintech",
+        ],
         sameAs: site.socials.map((s) => s.href),
         workExample: projects.map(creativeWork),
       },

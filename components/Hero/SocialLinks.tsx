@@ -3,9 +3,7 @@ import { site } from "@/lib/content";
 import { SocialGlyph, type SocialIcon } from "./SocialIcons";
 
 /** The profiles that carry an icon, in the order the content lists them. */
-const profiles = site.socials.flatMap((s) =>
-  "icon" in s ? [{ ...s, icon: s.icon as SocialIcon }] : [],
-);
+const profiles = site.socials.flatMap((s) => ("icon" in s ? [{ ...s, icon: s.icon as SocialIcon }] : []));
 
 /**
  * Profile links as round hairline buttons that fill with the primary colour on hover, set at the top of the hero's left rail:

@@ -1,0 +1,22 @@
+{
+  "company": "Beinex Consulting Pvt Ltd",
+  "title": "UI/UX Designer",
+  "location": "Infopark, Kochi, India",
+  "from": "April 2023",
+  "to": "November 2024",
+  "order": 2,
+  "summary": [
+    "At Beinex, I worked on Aurex, an AI-powered enterprise Governance, Risk, and Compliance platform.",
+    "My work focused on simplifying complex enterprise workflows and designing data-heavy dashboards and reporting experiences across web, tablet, and mobile."
+  ],
+  "points": [
+    "Contributed to the complete UX/UI redesign of Aurex.",
+    "Worked across 21 product modules.",
+    "Designed dashboard and reporting experiences for enterprise users.",
+    "Built and maintained a scalable Figma design system.",
+    "Worked with design tokens, variables, and reusable components.",
+    "Conducted usability testing and heuristic evaluations.",
+    "Used Hotjar analytics and competitive analysis to inform design iterations.",
+    "Collaborated with developers on responsive and accessible interfaces."
+  ]
+}

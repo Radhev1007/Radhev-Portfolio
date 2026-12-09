@@ -16,21 +16,21 @@ import {
   type StorageBuffer,
   type Surface,
   type Target,
-} from 'vgpu';
+} from "vgpu";
 
-import type { Animation } from './animation';
-import { LAYER_FLOATS, MAX_FLARE_SOURCES, PROJECTED_FLOATS, type StarField } from './field';
-import blurWgsl from './blur.wgsl';
-import brightWgsl from './bright.wgsl';
-import compositeWgsl from './composite.wgsl';
-import dirtWgsl from './dirt.wgsl';
-import simulateWgsl from './simulate.wgsl';
-import starsWgsl from './stars.wgsl';
+import type { Animation } from "./animation";
+import { LAYER_FLOATS, MAX_FLARE_SOURCES, PROJECTED_FLOATS, type StarField } from "./field";
+import blurWgsl from "./blur.wgsl";
+import brightWgsl from "./bright.wgsl";
+import compositeWgsl from "./composite.wgsl";
+import dirtWgsl from "./dirt.wgsl";
+import simulateWgsl from "./simulate.wgsl";
+import starsWgsl from "./stars.wgsl";
 
 type Output = Surface | Target;
 
 const CLEAR = [0, 0, 0, 1] as const;
-const SCENE_FORMAT = 'rgba16float' as const;
+const SCENE_FORMAT = "rgba16float" as const;
 const WORKGROUP_SIZE = 64;
 export const DIRT_SIZE = [256, 192] as const;
 
@@ -96,7 +96,7 @@ export const DEFAULT_LOOK: Look = {
   },
   // Calibrated against the launch page's own pixels. Its gradient box spans the whole
   // article, so inside the hero viewport the ramp is steeper than a viewport-sized box.
-  ambient: { color: '#23435F', opacity: 0.62, start: 0.2 },
+  ambient: { color: "#23435F", opacity: 0.62, start: 0.2 },
   dirtyGlass: { enabled: true, distortion: 0.68, grain: 0.031, procedural: 0.35, texture: 0, drift: 0.28 },
 };
 
@@ -118,18 +118,18 @@ export function createResources(gpu: Gpu, field: StarField): Resources {
     return created;
   };
   try {
-    const stars = own(storage(gpu, field.stars.byteLength, 'read'));
+    const stars = own(storage(gpu, field.stars.byteLength, "read"));
     stars.write(field.stars);
-    const paths = own(storage(gpu, Math.max(16, field.paths.byteLength), 'read'));
+    const paths = own(storage(gpu, Math.max(16, field.paths.byteLength), "read"));
     if (field.paths.byteLength > 0) paths.write(field.paths);
-    const layers = own(storage(gpu, Math.max(1, field.layers.length) * LAYER_FLOATS * 4, 'read'));
+    const layers = own(storage(gpu, Math.max(1, field.layers.length) * LAYER_FLOATS * 4, "read"));
     const motionClear = new Float32Array(field.count * 4);
-    const motion = own(storage(gpu, motionClear.byteLength, 'read-write'));
+    const motion = own(storage(gpu, motionClear.byteLength, "read-write"));
     motion.write(motionClear);
-    const projected = own(storage(gpu, field.count * PROJECTED_FLOATS * 4, 'read-write'));
-    const flares = own(storage(gpu, MAX_FLARE_SOURCES * 16, 'read-write'));
+    const projected = own(storage(gpu, field.count * PROJECTED_FLOATS * 4, "read-write"));
+    const flares = own(storage(gpu, MAX_FLARE_SOURCES * 16, "read-write"));
     flares.write(new Float32Array(MAX_FLARE_SOURCES * 4));
-    const dirt = own(target(gpu, { size: DIRT_SIZE, format: 'rgba8unorm', label: 'spiral-galaxy-dirt' }));
+    const dirt = own(target(gpu, { size: DIRT_SIZE, format: "rgba8unorm", label: "spiral-galaxy-dirt" }));
     return { stars, paths, layers, motion, projected, flares, motionClear, dirt };
   } catch (error) {
     for (const created of owned.reverse()) destroy(created);
@@ -149,18 +149,18 @@ export function destroyResources(resources: Resources): void {
 
 export function createEffects(gpu: Gpu, field: StarField, resources: Resources, look: Look = DEFAULT_LOOK) {
   const samp = sampler(gpu, {
-    minFilter: 'linear',
-    magFilter: 'linear',
-    addressModeU: 'clamp-to-edge',
-    addressModeV: 'clamp-to-edge',
+    minFilter: "linear",
+    magFilter: "linear",
+    addressModeU: "clamp-to-edge",
+    addressModeV: "clamp-to-edge",
   });
   const additive = {
-    color: { src: 'src-alpha', dst: 'one' },
-    alpha: { src: 'one', dst: 'one-minus-src-alpha' },
+    color: { src: "src-alpha", dst: "one" },
+    alpha: { src: "one", dst: "one-minus-src-alpha" },
   } as const;
   return {
     simulate: compute(gpu, simulateWgsl, {
-      label: 'spiral-galaxy-simulate',
+      label: "spiral-galaxy-simulate",
       set: {
         stars: resources.stars,
         paths: resources.paths,
@@ -199,11 +199,11 @@ export function createEffects(gpu: Gpu, field: StarField, resources: Resources, 
       vertices: 6,
       instances: field.count,
       blend: additive,
-      label: 'spiral-galaxy-stars',
+      label: "spiral-galaxy-stars",
       set: { projected: resources.projected, view: { resolution: [1, 1] } },
     }),
     bright: effect(gpu, brightWgsl, {
-      label: 'spiral-galaxy-bright',
+      label: "spiral-galaxy-bright",
       set: { samp, bright: { threshold: look.bloomThreshold, smoothing: look.bloomSmoothing } },
     }),
     // Initial struct values must be complete; setBindings replaces the texel
@@ -211,9 +211,9 @@ export function createEffects(gpu: Gpu, field: StarField, resources: Resources, 
     blur: BLURS.map((options, i) =>
       effect(gpu, blurWgsl, { label: `spiral-galaxy-blur-${i}`, set: { samp, blur: { ...options, texelSize: [1, 1] } } }),
     ),
-    dirt: effect(gpu, dirtWgsl, { label: 'spiral-galaxy-dirt', set: { dirt: { size: DIRT_SIZE } } }),
+    dirt: effect(gpu, dirtWgsl, { label: "spiral-galaxy-dirt", set: { dirt: { size: DIRT_SIZE } } }),
     composite: effect(gpu, compositeWgsl, {
-      label: 'spiral-galaxy-composite',
+      label: "spiral-galaxy-composite",
       set: {
         samp,
         flares: resources.flares,
@@ -269,14 +269,14 @@ export function createTargets(gpu: Gpu, size: readonly [number, number]) {
     const half = scaled(2);
     const quarter = scaled(4);
     return {
-      scene: own(target(gpu, { size, format: SCENE_FORMAT, label: 'spiral-galaxy-scene' })),
+      scene: own(target(gpu, { size, format: SCENE_FORMAT, label: "spiral-galaxy-scene" })),
       near: [
-        own(target(gpu, { size: half, format: SCENE_FORMAT, label: 'spiral-galaxy-near-a' })),
-        own(target(gpu, { size: half, format: SCENE_FORMAT, label: 'spiral-galaxy-near-b' })),
+        own(target(gpu, { size: half, format: SCENE_FORMAT, label: "spiral-galaxy-near-a" })),
+        own(target(gpu, { size: half, format: SCENE_FORMAT, label: "spiral-galaxy-near-b" })),
       ] as const,
       far: [
-        own(target(gpu, { size: quarter, format: SCENE_FORMAT, label: 'spiral-galaxy-far-a' })),
-        own(target(gpu, { size: quarter, format: SCENE_FORMAT, label: 'spiral-galaxy-far-b' })),
+        own(target(gpu, { size: quarter, format: SCENE_FORMAT, label: "spiral-galaxy-far-a" })),
+        own(target(gpu, { size: quarter, format: SCENE_FORMAT, label: "spiral-galaxy-far-b" })),
       ] as const,
     };
   } catch (error) {
@@ -301,7 +301,7 @@ function destroy(resource: unknown): void {
 
 /** Hex to 0-1 sRGB. The ambient glow is composited in display space, so it stays sRGB. */
 function srgbColor(hex: string): [number, number, number] {
-  const value = Number.parseInt(hex.replace('#', ''), 16);
+  const value = Number.parseInt(hex.replace("#", ""), 16);
   return [((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
 }
 
@@ -322,12 +322,7 @@ export interface ViewOptions {
   readonly worldScale?: number;
 }
 
-export function setBindings(
-  effects: Effects,
-  targets: Targets,
-  resources: Resources,
-  view: ViewOptions,
-): void {
+export function setBindings(effects: Effects, targets: Targets, resources: Resources, view: ViewOptions): void {
   const size = targets.scene.size;
   const world = worldSize(size, view.worldScale ?? 1);
   effects.simulate.set({

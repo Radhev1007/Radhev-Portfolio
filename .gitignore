@@ -19,5 +19,3 @@ multiplayer-server/.env
 # multiplayer server: saved course leaderboards
 multiplayer-server/data/
 
-# Sanity import file (npm run sanity:seed); it holds local file paths
-sanity/seed.ndjson

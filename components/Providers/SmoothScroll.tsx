@@ -1,5 +1,6 @@
 "use client";
 
+// Smooth scrolling for the whole site (Lenis), shared through a context so other parts can pause it.
 import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";

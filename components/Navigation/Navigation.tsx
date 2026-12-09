@@ -36,10 +36,9 @@ export function Navigation({ email, hasPosts }: Props) {
   useEffect(() => {
     if (!isHome) return;
     const els = navItems.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id as SectionId)),
-      { rootMargin: "-35% 0px -60% 0px" },
-    );
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id as SectionId)), {
+      rootMargin: "-35% 0px -60% 0px",
+    });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [isHome]);
@@ -148,7 +147,10 @@ export function Navigation({ email, hasPosts }: Props) {
                 <li className="border-b border-line md:border-0">
                   <Link
                     href="/blog"
-                    onClick={() => { setMenuOpen(false); lenis?.start(); }}
+                    onClick={() => {
+                      setMenuOpen(false);
+                      lenis?.start();
+                    }}
                     className="block py-5 text-h1 leading-none tracking-[-0.033em] text-soft transition-colors duration-300 hover:text-bone focus-visible:text-bone md:py-0 md:text-[13px] md:font-bold md:uppercase md:leading-[1.35] md:tracking-[0.03em]"
                   >
                     Writing

@@ -59,13 +59,25 @@ export function Hero({ site }: { site: SiteContent }) {
               <Magnet padding={100} magnetStrength={2}>
                 <StarBorder as="a" href={`#${site.heroCtas.primary.target}`} {...star} className={pillClass}>
                   {site.heroCtas.primary.label}
-                  <span aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+                  <span aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5">
+                    ↓
+                  </span>
                 </StarBorder>
               </Magnet>
               <Magnet padding={100} magnetStrength={2}>
-                <StarBorder as="a" href={site.resume} target="_blank" rel="noreferrer" {...star} direction="counterclockwise" className={pillClass}>
+                <StarBorder
+                  as="a"
+                  href={site.resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  {...star}
+                  direction="counterclockwise"
+                  className={pillClass}
+                >
                   Download Resume
-                  <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                  <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                    ↗
+                  </span>
                   <Ext />
                 </StarBorder>
               </Magnet>

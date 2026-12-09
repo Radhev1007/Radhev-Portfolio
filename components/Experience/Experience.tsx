@@ -1,5 +1,6 @@
 "use client";
 
+// The experience list: one row per role, each opening to show what I did there.
 import { useState } from "react";
 import { Reveal } from "@/components/Animations/Reveal";
 import { CopySection } from "@/components/Section/Parts";
@@ -49,9 +50,7 @@ export function Experience({ experience }: { experience: Role[] }) {
                         className={`absolute left-1/2 top-0 h-full w-px bg-current transition-transform duration-300 ${isOpen ? "scale-y-0" : ""}`}
                       />
                     </span>
-                    <span className="col-span-2 text-soft sm:col-span-1">
-                      {r.title}
-                    </span>
+                    <span className="col-span-2 text-soft sm:col-span-1">{r.title}</span>
                     <span className="col-span-2 text-mute sm:col-span-1 sm:text-right">
                       {r.from} – {r.to}
                     </span>

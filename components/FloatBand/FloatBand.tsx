@@ -61,7 +61,9 @@ export function FloatBand({ phone }: { phone: string }) {
       <div className="pointer-events-none absolute inset-x-0 bottom-[14%] z-10 flex justify-center lg:bottom-[18%]">
         <StarBorder as="a" href={telHref(phone)} {...pillStar} className={`${pillClass} pointer-events-auto`}>
           Let&apos;s Talk
-          <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+          <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+            ↗
+          </span>
         </StarBorder>
       </div>
     </div>

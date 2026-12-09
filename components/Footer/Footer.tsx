@@ -59,7 +59,9 @@ export function Footer({ email }: { email: string }) {
         </div>
       </div>
       <div className="frame rail gap-y-3 py-8 lg:items-center lg:gap-y-1 lg:py-6 text-ui leading-[1.7] text-mute">
-        <p>&copy; {new Date().getFullYear()} {site.brand}. All rights reserved.</p>
+        <p>
+          &copy; {new Date().getFullYear()} {site.brand}. All rights reserved.
+        </p>
         {/* back to the top: React Bits' SlingButton. Tap it, or pull it back and let go. */}
         <div className="flex items-center gap-4 lg:justify-end">
           <span aria-hidden className="text-bone">

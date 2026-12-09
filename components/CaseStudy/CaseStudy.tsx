@@ -42,9 +42,7 @@ export function CaseStudy({ project, next }: Props) {
                 Project {project.number}
                 {project.status && <Chip>{project.status}</Chip>}
               </p>
-              <h1 className="mt-3 max-w-[26ch] headline">
-                {project.title}
-              </h1>
+              <h1 className="mt-3 max-w-[26ch] headline">{project.title}</h1>
               <Lead className="mt-3">{project.description}</Lead>
             </div>
           </div>
@@ -137,18 +135,14 @@ export function CaseStudy({ project, next }: Props) {
                 ))}
               </ol>
             )}
-            {story.scope && (
-              <p className="mt-8 max-w-[640px] border-t border-line pt-5 text-ui leading-[1.7] text-mute">{story.scope}</p>
-            )}
+            {story.scope && <p className="mt-8 max-w-[640px] border-t border-line pt-5 text-ui leading-[1.7] text-mute">{story.scope}</p>}
           </Section>
         )}
 
         {project.href && (
           <Section id="behance" title="On Behance">
             <p className="max-w-[26ch] headline">Every screen, on Behance.</p>
-            <Lead className="mt-3">
-              The full {project.title} case study, with the complete set of screens and flows.
-            </Lead>
+            <Lead className="mt-3">The full {project.title} case study, with the complete set of screens and flows.</Lead>
             <p className="mt-5 text-ui leading-[1.7]">
               <a href={project.href} target="_blank" rel="noreferrer" className={linkClass}>
                 View on Behance

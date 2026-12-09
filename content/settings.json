@@ -1,0 +1,41 @@
+{
+  "greeting": "Hi, I’m Radhev",
+  "tagline": "Senior UI/UX & Product Designer crafting intuitive and visually engaging digital experiences.",
+  "intro": "For 5 years I've been turning complex requirements into intuitive digital products across enterprise SaaS, fintech and government, through thoughtful UX, refined interfaces and scalable design systems.",
+  "highlights": [
+    {
+      "value": "5 Years",
+      "label": "of Experience"
+    },
+    {
+      "value": "18+",
+      "label": "Client Projects"
+    },
+    {
+      "value": "400+",
+      "label": "Screens Designed"
+    },
+    {
+      "value": "Enterprise",
+      "label": "& Product Design"
+    }
+  ],
+  "resume": "https://drive.google.com/file/d/1aZVd8yCqh1uFCw_0ubPjlkxiKlwqtgYv/view?usp=sharing",
+  "aboutHeadline": "I turn complex problems into thoughtful digital experiences.",
+  "about": [
+    "I'm Radhev, a UI/UX Designer passionate about creating digital experiences that bring clarity to complexity.",
+    "Over the past five years, I've worked across enterprise SaaS, fintech, government, education, and technology, designing products for different business needs and user groups.",
+    "My experience spans the complete design process, from understanding requirements and structuring user journeys to creating wireframes, interactive prototypes, and polished interfaces.",
+    "At Appstation, I've contributed to digital products for Qatar and GCC clients across multiple industries. Previously, at Beinex Consulting, I worked on Aurex, an enterprise Governance, Risk, and Compliance platform, where I explored complex workflows, data-heavy dashboards, and scalable design systems.",
+    "I believe good design goes beyond visual appearance. It should make information easier to understand, interactions easier to navigate, and products more meaningful to the people who use them."
+  ],
+  "aboutClosing": "I'm always interested in exploring new challenges, improving my design approach, and creating digital products that make a difference.",
+  "contactHeadline": "Have an interesting challenge? Let's create something meaningful.",
+  "contactDescription": [
+    "I'm interested in opportunities where I can contribute to meaningful digital products, solve complex design problems, and collaborate with teams that value thoughtful user experiences.",
+    "If you're looking for a designer who brings together UX thinking, visual design, and product understanding, I'd be happy to connect."
+  ],
+  "email": "radhev1999@gmail.com",
+  "phone": "+91 808 982 1700",
+  "location": "Kerala, India"
+}

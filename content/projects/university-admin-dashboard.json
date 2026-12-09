@@ -1,0 +1,72 @@
+{
+  "title": "KW University Admin Dashboard & Student App",
+  "order": 3,
+  "client": "Kuwait University",
+  "status": "Concept",
+  "categories": [
+    "UI/UX Design",
+    "Dashboard & Mobile",
+    "Education"
+  ],
+  "description": "Connecting the student experience with streamlined academic administration.",
+  "role": "UI/UX Designer",
+  "contribution": [
+    "Student application interface design.",
+    "Administrative dashboard design.",
+    "User flow organisation.",
+    "Request management workflows.",
+    "Information architecture.",
+    "Interface consistency across platforms."
+  ],
+  "href": "https://www.behance.net/gallery/205423733/KW-University-Admin-Dashboard-Concept",
+  "cover": "/projects/university-admin-dashboard/kw-university-dashboard-app.jpg",
+  "coverAlt": "Kuwait University dashboard and mobile cover: the student app's home screen, with credit progress and today's schedule, on a phone between dark rocks",
+  "story": {
+    "seoTitle": "KW University Admin Dashboard & Student App — UI/UX Case Study",
+    "seoDescription": "Kuwait University student app and admin dashboard concept by Radhev R: classes, credits, courses and certificate requests, with AI-checked staff approvals.",
+    "published": "Aug 2024",
+    "year": "2024",
+    "tools": [
+      "Figma"
+    ],
+    "overview": [
+      "An education platform concept designed around two connected experiences: a student-facing mobile application and an administrative dashboard.",
+      "The student application provides access to classes, credits, courses, and certificate requests. The administrative experience supports staff in reviewing and approving requests through structured workflows.",
+      "The concept also explores AI-assisted pre-checks and audit trails to support a more organised request management process."
+    ],
+    "screens": [
+      {
+        "title": "Brand",
+        "body": "A new mark and wordmark built on one set of guides, shown as an app icon, a notification, a profile, a store listing and a student ID card."
+      },
+      {
+        "title": "Student home",
+        "body": "Credit progress as a gauge, 90 of 120, with GPA and semester, quick actions to register, request a certificate or ask the AI assistant, and today's schedule."
+      },
+      {
+        "title": "Schedule and assignments",
+        "body": "Class cards with Live and Upcoming chips, room codes and times; due work grouped by day, with High priority chips."
+      },
+      {
+        "title": "Certificates & records",
+        "body": "Requests by type with status chips, from transcripts to degree certificates, and a New Request flow that branches on payment into submitted, failed and retry, or ready with a notification."
+      },
+      {
+        "title": "Courses and profile",
+        "body": "AI-recommended courses with the seats left, and a profile with GPA, credits, courses, achievements and settings."
+      },
+      {
+        "title": "Admin dashboard",
+        "body": "The approver's desktop view: work items against the SLA, the certificate approval queue, exceptions flagged by the AI pre-check, record verification by document ID or QR code, and the audit trail."
+      }
+    ],
+    "decisions": [
+      "What a student checks between lectures, credits, today's classes and what is due, sits on one home screen rather than behind separate tabs.",
+      "A request shows its live status in the app, the gap the case study's review found in the portals, email and group chats students use now.",
+      "Any certificate can be verified by document ID or QR code, so an employer can check it without a stamped letter.",
+      "Blue #0CACE2 and yellow #F9D633 from the mark carry the interface, with amber, green and red kept for status.",
+      "The case study closes with its own usability review of the screens, listing what still needs fixing, such as figures that disagree between screens and a payment step that asks for a bank PIN inside the app."
+    ],
+    "scope": "A self-initiated concept, published on Behance, with provisional personas and an expert usability review of the screens."
+  }
+}
