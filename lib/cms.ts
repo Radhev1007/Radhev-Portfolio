@@ -59,10 +59,11 @@ export const getContent = cache(async () => {
     heroTitle: { greeting: text(st?.greeting, base.heroTitle.greeting), tagline: text(st?.tagline, base.heroTitle.tagline) },
     intro: st?.intro?.trim() ? [st.intro] : base.intro,
     highlights: has(st?.highlights) ? st.highlights.map((h) => ({ value: h.value, label: h.label })) : base.highlights,
-    resume: text(st?.resume, base.resume),
+    resume: st?.resumeFile || text(st?.resume, base.resume),
     email: text(st?.email, base.email),
     phone: text(st?.phone, base.phone),
     location: text(st?.location, base.location),
+    tagline: text(st?.footerTagline, base.tagline),
   };
 
   const projects: Project[] = projectFiles.sort(byOrder).map(({ slug, entry: d }, i) => {
@@ -121,6 +122,9 @@ export const getContent = cache(async () => {
 });
 
 export type Content = Awaited<ReturnType<typeof getContent>>;
+
+/** The picture uploaded for the social share card ("Social share image" in Site settings), or null. */
+export const getShareImage = cache(async () => (await reader.singletons.settings.read())?.shareImage ?? null);
 
 export async function getProjectBySlug(slug: string) {
   const { projects } = await getContent();

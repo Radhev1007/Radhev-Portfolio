@@ -76,7 +76,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <SmoothScroll>
           <Navigation email={content.email} hasPosts={posts.length > 0} />
           {children}
-          <Footer email={content.email} />
+          <Footer email={content.email} tagline={content.tagline} />
           <GlassCursor />
         </SmoothScroll>
         {/* Vercel Web Analytics: visits, pages, referrers, countries and devices, without cookies (vercel.com →

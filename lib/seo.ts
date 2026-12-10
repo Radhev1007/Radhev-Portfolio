@@ -90,7 +90,7 @@ export function homeJsonLd({ site: content, projects, experience }: Pick<Content
         jobTitle: site.role,
         description: site.statement,
         email: `mailto:${content.email}`,
-        address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
+        address: { "@type": "PostalAddress", addressLocality: content.location },
         ...(current ? { worksFor: { "@type": "Organization", name: current.company } } : {}),
         knowsAbout: [
           ...specialisms.map((s) => s.title),

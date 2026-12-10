@@ -1,4 +1,7 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
+import { getContent, getShareImage } from "@/lib/cms";
 import { site } from "@/lib/content";
 import { fullName } from "@/lib/seo";
 import { PRIMARY } from "@/lib/themeConfig";
@@ -17,8 +20,25 @@ const INK = "#000000",
   BONE = "#ffffff",
   DIM = "rgba(255,255,255,0.55)";
 
-export default function Image() {
-  const { greeting, tagline } = site.heroTitle;
+/** The uploaded share picture as a data address, or null when none is set or it is not a PNG or JPG. */
+async function uploadedCard(src: string | null) {
+  const type = src && { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" }[src.split(".").pop()?.toLowerCase() ?? ""];
+  if (!src || !type) return null;
+  try {
+    const file = await readFile(path.join(process.cwd(), "public", src));
+    return `data:${type};base64,${file.toString("base64")}`;
+  } catch {
+    return null; // the file is missing: show the built-in card instead
+  }
+}
+
+export default async function Image() {
+  // the uploaded picture wins; otherwise the card shows the greeting and tagline set in the admin
+  const uploaded = await uploadedCard(await getShareImage());
+  if (uploaded) {
+    return new ImageResponse(<img src={uploaded} width={size.width} height={size.height} style={{ objectFit: "cover" }} alt="" />, size);
+  }
+  const { greeting, tagline } = (await getContent()).site.heroTitle;
   return new ImageResponse(
     <div
       style={{

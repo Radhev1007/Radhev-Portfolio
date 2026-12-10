@@ -40,6 +40,8 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // Keystatic opens its GitHub sign-in on 127.0.0.1; without this the dev server blocks the admin page there
+  allowedDevOrigins: ["127.0.0.1"],
   reactStrictMode: true,
   // vgpu: .wgsl imports are prepared at build time into ShaderSource objects (typed in wgsl-env.d.ts)
   turbopack: {

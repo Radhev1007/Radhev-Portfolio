@@ -22,7 +22,7 @@ Nothing goes online until you publish the changes (see below).
 
 | Section | What you edit |
 | --- | --- |
-| **Site settings** | The hero greeting, tagline and intro, the four highlights, the résumé link, the About text, and your contact details. |
+| **Site settings** | The hero greeting, tagline and intro, the four highlights, the résumé (upload a PDF, or keep a link), the About text, your contact details and location, the footer tagline, and the picture shown when the site is shared (PNG or JPG, 1200 × 630 px). |
 | **Projects** | Each project card and its page: title, client, description, cover picture, what you did, tools, screens and design decisions. **Order** decides the position (1 comes first). |
 | **Experience** | Each job: company, title, dates, summary and key contributions. Give the current job **Order** 1. |
 | **Blog posts** | Articles and case studies, written in an editor with headings, lists, links and pictures. A post shows on the site once its **Published** date has arrived. |

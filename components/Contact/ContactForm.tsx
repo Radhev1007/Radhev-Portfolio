@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import StarBorder from "@/components/effects/StarBorder/StarBorder";
 import { pillClass, pillStar } from "@/components/Section/cta";
 
@@ -15,7 +15,7 @@ const field =
  */
 export function ContactForm({ email }: { email: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const startedAt = useRef(Date.now());
+  const [startedAt] = useState(() => Date.now());
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -26,7 +26,7 @@ export function ContactForm({ email }: { email: string }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, startedAt: startedAt.current }),
+        body: JSON.stringify({ ...data, startedAt }),
       });
       const out = await res.json().catch(() => ({}));
       if (res.ok && out.ok) setStatus({ kind: "sent" });

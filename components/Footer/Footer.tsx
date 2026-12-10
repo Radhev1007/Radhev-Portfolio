@@ -12,7 +12,7 @@ const link = "text-soft transition-colors duration-300 hover:text-bone focus-vis
  * The footer: who I am, where to go on the page, how to reach me, and the way back to the top. Its section links
  * are real links to the homepage, so they work from a case study, the blog or the 404 as well as on the homepage.
  */
-export function Footer({ email }: { email: string }) {
+export function Footer({ email, tagline }: { email: string; tagline: string }) {
   const scrollTo = useScrollTo();
   const { href, onClick } = useSectionNav();
   return (
@@ -23,7 +23,7 @@ export function Footer({ email }: { email: string }) {
           <p className="text-soft">{site.role}</p>
         </div>
         <div className="grid grid-cols-1 gap-x-5 gap-y-12 sm:grid-cols-3 sm:gap-y-8">
-          <p className="max-w-[28ch] text-mute">{site.tagline}</p>
+          <p className="max-w-[28ch] text-mute">{tagline}</p>
           <nav aria-label="Footer">
             <h2 className="label">Navigation</h2>
             <ul className="mt-4 flex flex-col gap-3 lg:mt-3 lg:gap-0">
